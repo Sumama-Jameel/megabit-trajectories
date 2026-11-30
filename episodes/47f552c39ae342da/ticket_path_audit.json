@@ -1,0 +1,23 @@
+{
+  "base_commit": "5fb4c01fb3a54b86dd7937c3e0ad8fbd71363072",
+  "hints": {
+    "allowed_path_count": 51,
+    "forbidden_path_count": 1,
+    "forbidden_paths": [],
+    "paths": [],
+    "result": "pass",
+    "source": "hints.md",
+    "unknown_paths": []
+  },
+  "result": "pass",
+  "target_commit": "506e4e7f4eb72f83739feb700ab1f82c3cc91c70",
+  "ticket": {
+    "allowed_path_count": 51,
+    "forbidden_path_count": 1,
+    "forbidden_paths": [],
+    "paths": [],
+    "result": "pass",
+    "source": "ticket.md",
+    "unknown_paths": []
+  }
+}

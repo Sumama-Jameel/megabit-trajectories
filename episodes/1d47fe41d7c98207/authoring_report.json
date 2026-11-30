@@ -1,0 +1,12 @@
+{
+ "bytes": 221241,
+ "contract_sha256": "3ce611edca8fcbf31a4082dc4443b96310cfe7c8e7dbb16793e5e4a94f7d210e",
+ "digest": "90835b15b48f7ba3cd71220761944fd5e5ce038d09b253629e0eb0b2f076ba68",
+ "files": 54,
+ "path": "/home/sumama/Private/MegaBit/megabit-data/episodes/1d47fe41d7c98207/authoring",
+ "sanitized": true,
+ "schema": 2,
+ "skipped_other": 0,
+ "skipped_seeded": 0,
+ "source": "/home/sumama/Private/MegaBit/megabit-data/episodes/1d47fe41d7c98207/workspace"
+}

@@ -1,0 +1,18 @@
+{
+ "findings": [
+  {
+   "count": 1,
+   "kind": "paraphrase",
+   "severity": "low",
+   "token": "# Auto truncate short help instead of hiding it."
+  }
+ ],
+ "gold_only_tokens": 13,
+ "high": 0,
+ "low": 1,
+ "medium": 0,
+ "ok": true,
+ "schema": 2,
+ "score": 1,
+ "whitelist_terms": 327
+}

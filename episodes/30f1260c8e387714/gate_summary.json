@@ -1,0 +1,54 @@
+{
+ "contract_sha256": "55b9ee297ffef22e285ed2dd8369354e84aaf696968792ec5c395498e6c56963",
+ "coverage": {
+  "ok": true,
+  "ratio": 1.0,
+  "verified": true
+ },
+ "environment": {
+  "cpus": 2.0,
+  "exec_timeout": 300,
+  "image": "megabit/sandbox:latest",
+  "image_digest": "sha256:3a1210a5e8ae1a5d0ffc05c273ad525d0679603ab944f6eb2c5c117d8f5cf443",
+  "mem_limit": "3g",
+  "toolchains": {
+   "bikeshed": "6.1.1",
+   "bun": "1.4.5",
+   "c": "cc (Debian 14.2.0-19) 14.2.0",
+   "cmake": "cmake version 3.31.6",
+   "cpp": "c++ (Debian 14.2.0-19) 14.2.0",
+   "go": "go version go1.23.4 linux/amd64",
+   "java": "javac 21.0.5",
+   "maven": "\u001b[1mApache Maven 3.9.9\u001b[m",
+   "node": "v22.11.0",
+   "python": "Python 3.12.16",
+   "rust": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+   "sbt": "copying runtime jar...",
+   "scala": "[info] [launcher] getting org.scala-sbt sbt 1.10.5  (this may take some time)..."
+  }
+ },
+ "leakage": {
+  "high": 0,
+  "medium": 0,
+  "ok": true,
+  "score": 1
+ },
+ "promises": 5,
+ "schema": 2,
+ "seeded_tests": [
+  {
+   "bytes": 949,
+   "path": "tests/test_commands.py",
+   "sha256": "68ae6bd9c0b777dd7f4f8ef0aa2c0822fcb919b2dc4ec800647bebbf765fcf67"
+  }
+ ],
+ "solvability": {
+  "enforced": false,
+  "status": "not_run",
+  "tier": "B"
+ },
+ "task_id": "30f1260c8e387714",
+ "template_version": 2,
+ "tier": "B",
+ "v2_ready": true
+}

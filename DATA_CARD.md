@@ -1,7 +1,7 @@
 # MegaBit Trajectories — Data Card
 
 Last updated: 2026-11-20
-Corpus: 66 episodes (samples rebuilt 2026-11-12; remediated in place 2026-11-17; raw episode files unchanged)
+Corpus: 70 episodes (66 legacy samples rebuilt 2026-11-12 and remediated in place 2026-11-17; four contract-engine v2 episodes added 2026-11-30; legacy raw episode files unchanged)
 Generator: MegaBit (private factory)
 License of this packaging: MIT. Upstream source code remains under its original license.
 
@@ -19,22 +19,23 @@ That is the part most public trajectory corpora drop.
 
 | Item | Value |
 |---|---|
-| Episodes | 66 |
+| Episodes | 70 |
 | Repositories | packaging (21), click (20), attrs (18), tenacity (6), cli (1) |
 | Languages | Python |
-| Tool calls (raw log events) | 2,541 |
-| Tool-call attempts at export | 2,312 |
+| Tool calls (raw log events) | 2,634 |
+| Tool-call attempts at export | 2,405 |
+| Tool calls present in training rows | 2,404 |
 | Rejected at export (preserved) | 1 |
 | Tool-call records in published samples | 2,311 |
 | Authentic calls restored from failed attempts | 221 (`failure_recovery`) |
 | Median tool calls per episode | 29 (range 11–100) |
-| Tests passing at end | 66 / 66 |
+| Tests passing at end | 70 / 70 |
 | Review rounds | 1 round: 64 episodes; 3 rounds: 2 |
 | Attempts | 1: 61; 2: 3; 3: 2 |
 | Terminal state | final_answer: 64; iteration_cap: 2 |
-| Plan detected before first edit | 60 of 66 (plan_detector_v1); 6 `legacy_unplanned` |
-| Composite similarity | present on 66; median 0.6593, range 0.4517–1.0000 (see the note below) |
-| Line similarity | 66 episodes, range 0.3107–1.0000, median 0.5723 |
+| Plan detected before first edit | 60 of 66 legacy (`plan_detector_v1`); 6 `legacy_unplanned`; 4 v2 rows carry plan evidence |
+| Composite similarity | present on all 70; legacy median 0.6593, range 0.4517–1.0000; v2 similarity is reported only, not a ship gate |
+| Line similarity | legacy 66 episodes, range 0.3107–1.0000, median 0.5723; four v2 rows reported separately |
 | Splits | action_only: 56, legacy_unplanned: 6, network_dependent: 1, quarantine_test_only: 1, research_only: 2 |
 | /tmp write denials (raw / sample) | 39 events in 36 episodes / 35 events in 35 episodes |
 | v2 diff score | not recomputable: target diffs are not published; every manifest records `v1_not_recomputed` |
@@ -62,7 +63,7 @@ This is a missing input, not a passing score. New episodes record v2.
 
 ### Briefing defect in 20 v1 prompts
 
-20 of 66 episodes were run with a prompt that called `git status`, `git diff`
+20 of 66 legacy episodes were run with a prompt that called `git status`, `git diff`
 and `git log` useless. The statement was wrong for inspecting the agent's own
 work. The archived prompt bytes are unchanged, because they are the record of
 what the agent actually saw. Each episode carries
@@ -71,7 +72,7 @@ what the agent actually saw. Each episode carries
 trainable list. The current engine template allows `git status` and `git diff`
 and a unit test forbids the old sentence from returning.
 
-All 66 episodes carry `composite_similarity` today: in the `verification` block of
+All 70 episodes carry `composite_similarity` today: in the `verification` block of
 each raw footer and in `metadata` of each sample. The median is 0.6593, and every
 sample also carries a full `similarity_breakdown`. The 2026-11-12 sample rebuild
 filled `metadata.composite_similarity` for episodes whose export predates the field
@@ -98,7 +99,7 @@ Remediation (2026-11-17) added machine-readable evidence per episode under
 episodes/<task_id>/evidence/: manifest.json (v2 manifest with hashes, split,
 plan, reasoning, harness round, provenance), calls.json (per-call dispositions),
 plan.json, reasoning.json, harness.json, review.json, ticket_path_audit.json
-(66/66 pass), restore_*.jsonl, file_match_report.json, upstream.json, and any
+(70/70 pass), restore_*.jsonl, file_match_report.json, upstream.json, reasoning_segments for the four v2 rows, and any
 applicable markers (harness_friction.jsonl, network_attempt_failed.json,
 model_uncertainty.json, segments.jsonl for a066c3d9cbcb7e18). a066c3d9cbcb7e18
 additionally ships episode.clean.jsonl, a derived view excluding the degenerate
@@ -182,7 +183,7 @@ the tool actually emitted, so the full output is never lost.
 
 - `metadata.split` is one of:
   - `action_only` (56) — real action/observation data with no captured
-    reasoning. v1 disabled reasoning in all 132 provider configs. Fingerprints
+    reasoning. v1 disabled reasoning in all 132 legacy provider configs; the four v2 rows captured native reasoning. Fingerprints
     are preserved; the label is honest about what the record contains.
   - `research_only` (2) — the iteration-cap episodes, kept for failure research.
   - `legacy_unplanned` (6) — no plan detected before the first edit by

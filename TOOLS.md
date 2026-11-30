@@ -38,8 +38,8 @@ arguments. `convert_formats.py` maps a kept call to an honest text note in
 OpenAI format so a strict chat loader never crashes on the broken JSON.
 
 `training_manifest.json` names the canonical training file and sha256 for all
-66 episodes, and `verify.py` checks those checksums. Old readers that glob
-`*.sample.jsonl` still see exactly 66 samples.
+70 episodes, and `verify.py` checks those checksums. Old readers that glob
+`*.sample.jsonl` now see exactly 70 samples.
 
 ---
 
@@ -164,7 +164,7 @@ On a corpus built by an older exporter:
 python3 merge_parallel_calls.py --corpus . --check      # 1. are there split turns?
 python3 merge_parallel_calls.py --corpus . --out ../fixed
 python3 check_shape.py --corpus ../fixed                # expect 0 violations
-python3 verify.py                                       # expect 66/66
+python3 verify.py                                       # expect 70/70
 ```
 
 Then, if your harness needs different tool names, run `retag_tools.py` on the

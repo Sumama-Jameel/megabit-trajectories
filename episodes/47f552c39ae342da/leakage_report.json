@@ -1,0 +1,11 @@
+{
+ "findings": [],
+ "gold_only_tokens": 18,
+ "high": 0,
+ "low": 0,
+ "medium": 0,
+ "ok": true,
+ "schema": 2,
+ "score": 0,
+ "whitelist_terms": 323
+}

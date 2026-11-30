@@ -1,0 +1,10 @@
+{
+ "attempts": [],
+ "enforced": false,
+ "passes": 0,
+ "required": 2,
+ "schema": 2,
+ "ship_ok": true,
+ "status": "not_run",
+ "tier": "B"
+}

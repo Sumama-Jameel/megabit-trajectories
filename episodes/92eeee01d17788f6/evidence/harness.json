@@ -1,0 +1,33 @@
+{
+ "canonical_context": "attempt:1",
+ "canonical_run_ids": [
+  "dd0be8de73bb4bf0",
+  "afd2a2d70a08a887",
+  "a819d55e29516eb6"
+ ],
+ "green": true,
+ "run_count": 3,
+ "runs": [
+  {
+   "cmd": "python -m pytest",
+   "exit": 0,
+   "kind": "substantive",
+   "timed_out": false
+  },
+  {
+   "cmd": "python -m pytest",
+   "exit": 0,
+   "kind": "substantive",
+   "timed_out": false
+  },
+  {
+   "cmd": "python -m pytest",
+   "exit": 0,
+   "kind": "substantive",
+   "timed_out": false
+  }
+ ],
+ "schema": 1,
+ "source": "v2_retry_journal",
+ "three_sequential_passes": true
+}

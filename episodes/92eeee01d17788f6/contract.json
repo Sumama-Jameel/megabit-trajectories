@@ -1,0 +1,143 @@
+{
+ "about_project": "click is a Python package for creating beautiful command line interfaces in a composable way with as little amount of code as necessary. It's the \"Command Line Interface Creation Kit\". It's highly configurable but comes with good defaults out of the box",
+ "current_behavior": "The behavior described below is not available today. The project keeps doing what it already did, and users cannot rely on any of these outcomes yet.",
+ "desired_behavior": "After the work is finished, all of the following are true:\n- Added support for object ensuring.\n- You can now ensure object directly, and it behaves the way you expect.\n- You can now make pass decorator directly, and it behaves the way you expect.\n- You can now init directly, and it behaves the way you expect.\n- You can now test ensure context objects directly, and it behaves the way you expect.",
+ "environment": "The project uses C++, Python, c. The work is done on Linux inside a container that provides python Python 3.12.16, c cc (Debian 14.2.0-19) 14.2.0, cmake cmake version 3.31.6, cpp c++ (Debian 14.2.0-19) 14.2.0.",
+ "experience": "Today a user gets the current behavior and has to work around what is missing. After the change the user gets this instead: Added support for object ensuring.",
+ "impact": "correctness, usability of how the project behaves",
+ "meta": {
+  "added_names": [
+   "ensure_object",
+   "make_pass_decorator",
+   "__init__",
+   "test_ensure_context_objects",
+   "Foo",
+   "cli",
+   "test",
+   "test_get_context_objects",
+   "test_get_context_objects_no_ensuring",
+   "test_get_context_objects_missing"
+  ],
+  "files_changed": [
+   "click/core.py",
+   "click/decorators.py",
+   "docs/complex.rst",
+   "tests/test_context.py"
+  ],
+  "languages": [
+   "python",
+   "c",
+   "cpp"
+  ]
+ },
+ "problem": "The current version does not give users the outcomes below, so people have to work around the gap or stop using the project for this job.",
+ "promises": [
+  {
+   "id": "P1",
+   "statement": "Added support for object ensuring.",
+   "terms": [
+    "added",
+    "support",
+    "object",
+    "ensuring"
+   ],
+   "test_ids": []
+  },
+  {
+   "id": "P2",
+   "statement": "You can now ensure object directly, and it behaves the way you expect.",
+   "terms": [
+    "ensure",
+    "object",
+    "directly",
+    "behaves",
+    "way",
+    "expect"
+   ],
+   "test_ids": []
+  },
+  {
+   "id": "P3",
+   "statement": "You can now make pass decorator directly, and it behaves the way you expect.",
+   "terms": [
+    "pass",
+    "decorator",
+    "directly",
+    "behaves",
+    "way",
+    "expect"
+   ],
+   "test_ids": []
+  },
+  {
+   "id": "P4",
+   "statement": "You can now init directly, and it behaves the way you expect.",
+   "terms": [
+    "init",
+    "directly",
+    "behaves",
+    "way",
+    "expect"
+   ],
+   "test_ids": []
+  },
+  {
+   "id": "P5",
+   "statement": "You can now test ensure context objects directly, and it behaves the way you expect.",
+   "terms": [
+    "test",
+    "ensure",
+    "context",
+    "objects",
+    "directly",
+    "behaves",
+    "way",
+    "expect"
+   ],
+   "test_ids": []
+  }
+ ],
+ "public_terms": [
+  "added",
+  "amount",
+  "beautiful",
+  "behaves",
+  "click",
+  "code",
+  "comes",
+  "command",
+  "composable",
+  "configurable",
+  "context",
+  "creating",
+  "creation",
+  "decorator",
+  "defaults",
+  "directly",
+  "ensure",
+  "ensuring",
+  "expect",
+  "good",
+  "highly",
+  "init",
+  "interface",
+  "interfaces",
+  "line",
+  "little",
+  "necessary",
+  "object",
+  "objects",
+  "package",
+  "pass",
+  "python",
+  "support",
+  "test"
+ ],
+ "schema": 2,
+ "source": "derived",
+ "task_id": "92eeee01d17788f6",
+ "title": "Added support for object ensuring",
+ "upstream_message": "Added support for object ensuring\n\n",
+ "what_changed": "Previously the outcomes above were missing. Now users get them, and nothing outside this ticket changes.",
+ "what_i_ran": "I did not run any commands. The outcomes above come from the project's own change record."
+}

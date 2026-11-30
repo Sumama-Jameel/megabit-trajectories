@@ -1,0 +1,39 @@
+{
+ "bindings": {
+  "P1": [
+   "tests/test_context.py"
+  ],
+  "P2": [
+   "tests/test_context.py"
+  ],
+  "P3": [
+   "tests/test_context.py"
+  ],
+  "P4": [
+   "tests/test_context.py"
+  ],
+  "P5": [
+   "tests/test_context.py"
+  ]
+ },
+ "ok": true,
+ "promises_bound": 5,
+ "promises_total": 5,
+ "ratio": 1.0,
+ "schema": 2,
+ "suite_red": true,
+ "test_to_promises": {
+  "tests/test_context.py": [
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P5"
+  ]
+ },
+ "tests_mapped": 1,
+ "tests_total": 1,
+ "unbound_promises": [],
+ "unmapped_tests": [],
+ "verified": true
+}

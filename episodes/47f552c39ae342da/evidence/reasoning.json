@@ -1,0 +1,104 @@
+{
+ "available": true,
+ "kind": "native",
+ "schema": 1,
+ "segments": [
+  {
+   "request_id": "96915301ca079bf6"
+  },
+  {
+   "request_id": "d9575b421f5cf492"
+  },
+  {
+   "request_id": "eb011d1b65a34070"
+  },
+  {
+   "request_id": "974fba3d68939057"
+  },
+  {
+   "request_id": "cd58bd45bf35da1f"
+  },
+  {
+   "request_id": "9a9faa16f87807b1"
+  },
+  {
+   "request_id": "9db5fc3a3e586173"
+  },
+  {
+   "request_id": "8f418377f833d12b"
+  },
+  {
+   "request_id": "946377d4fb59027e"
+  },
+  {
+   "request_id": "175017f2acd691a9"
+  },
+  {
+   "request_id": "eda0894a5530f671"
+  },
+  {
+   "request_id": "db669f0f96189132"
+  },
+  {
+   "request_id": "3afb8c2f34a50ff3"
+  },
+  {
+   "request_id": "e810184e0ac7f526"
+  },
+  {
+   "request_id": "a23b22116cb00491"
+  },
+  {
+   "request_id": "023e89fe3ca82fa8"
+  },
+  {
+   "request_id": "16dfda4faeb0fab2"
+  },
+  {
+   "request_id": "623307222e66cf67"
+  },
+  {
+   "request_id": "a2860d26587cff41"
+  },
+  {
+   "request_id": "325233aec1c88a3e"
+  },
+  {
+   "request_id": "b9d09aa13591f933"
+  },
+  {
+   "request_id": "6296cad5ee52b4ba"
+  },
+  {
+   "request_id": "656458dfbe0ba1db"
+  },
+  {
+   "request_id": "4ec77c685cd57bee"
+  },
+  {
+   "request_id": "20af608cb056615c"
+  },
+  {
+   "request_id": "2679a21019299070"
+  },
+  {
+   "request_id": "11ab73b107390c34"
+  },
+  {
+   "request_id": "12cdce78e02027d1"
+  },
+  {
+   "request_id": "5b95a10cc036880c"
+  },
+  {
+   "request_id": "b0e64a955a3282f9"
+  },
+  {
+   "request_id": "d4eac4e11f02a476"
+  }
+ ],
+ "sha256": "771c70891f2719432248aa60106bd531d6aac9126ce8a019a5fad8e0d6994408",
+ "source": "megabit.reasoning_capture",
+ "tokens": 0,
+ "unrecoverable": false
+}

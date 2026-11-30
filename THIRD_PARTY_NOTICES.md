@@ -1,7 +1,7 @@
 # Third-Party Notices
 
 This file records the upstream repositories and recorded SPDX licenses for
-the 66 published trajectories. It covers notice disclosure only; no upstream
+the 70 published trajectories. It covers notice disclosure only; no upstream
 source code is redistributed by this file. The license texts of the upstream
 projects remain available from the repositories linked below.
 

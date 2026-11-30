@@ -1,0 +1,59 @@
+{
+ "available": true,
+ "kind": "native",
+ "schema": 1,
+ "segments": [
+  {
+   "request_id": "7373ce7e82329833"
+  },
+  {
+   "request_id": "50a42a1970f55ee5"
+  },
+  {
+   "request_id": "238df2d219ba02d0"
+  },
+  {
+   "request_id": "725c0aaeb70b53dd"
+  },
+  {
+   "request_id": "44a5ea20629388fd"
+  },
+  {
+   "request_id": "b02f0bae20be2d2a"
+  },
+  {
+   "request_id": "b9475f82e37dba03"
+  },
+  {
+   "request_id": "9e640a4ad53d7198"
+  },
+  {
+   "request_id": "aaefd72e89f03e79"
+  },
+  {
+   "request_id": "8b09cd9240e8903f"
+  },
+  {
+   "request_id": "3168321a9afc515b"
+  },
+  {
+   "request_id": "16a1a38367701cbb"
+  },
+  {
+   "request_id": "a8c46cfa2e575fa8"
+  },
+  {
+   "request_id": "2537fb63ac8118cc"
+  },
+  {
+   "request_id": "5a35bc348d00b3d1"
+  },
+  {
+   "request_id": "4d6a02c20d484104"
+  }
+ ],
+ "sha256": "81e60a34ce1e7f947693bf0f791594bce08528ba7879c355a841017ff74d3d3d",
+ "source": "megabit.reasoning_capture",
+ "tokens": 0,
+ "unrecoverable": false
+}

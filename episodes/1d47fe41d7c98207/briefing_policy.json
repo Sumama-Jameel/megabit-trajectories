@@ -1,0 +1,9 @@
+{
+ "briefing_sha256": "95b0d339259917d18b00101a49af140d7abd52ade5f715aed522426fae54d5bc",
+ "git_guidance": "correct",
+ "policy_version": "2026-11-19",
+ "schema": 1,
+ "sft_eligible": true,
+ "source": "live_template",
+ "template_sha256": "4ef2262cd7f029457952917a9ad1c60daac6555cd70d76ed29dcf25cf1185571"
+}

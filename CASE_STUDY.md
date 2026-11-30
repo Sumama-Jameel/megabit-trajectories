@@ -1,3 +1,7 @@
+## Addendum 2026-11-30
+
+The study below describes the 66-episode remediation release. Four contract-engine v2 click episodes were added on 2026-11-30; the corpus now verifies 70/70 with 2,634 raw tool calls. The two experiments and their limits still apply to the 66 legacy rows they measured, and no new fine-tuning claim is made for the v2 rows.
+
 # Proof of work: same corpus, two recipes, opposite behavior
 
 This is the evidence file for one narrow claim: **MegaBit Trajectories carries proof of work for what the dataset says it teaches.** It is not a model launch and it does not claim general model improvement.
