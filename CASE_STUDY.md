@@ -1,6 +1,6 @@
 ## Addendum 2026-11-30
 
-The study below describes the 66-episode remediation release. Four contract-engine v2 click episodes were added on 2026-11-30; the corpus now verifies 70/70 with 2,634 raw tool calls. The two experiments and their limits still apply to the 66 legacy rows they measured, and no new fine-tuning claim is made for the v2 rows.
+The study below describes the 66-episode remediation release. Four newer click rows labelled `v2` were added on 2026-11-30; the corpus now verifies 70/70 with 2,634 raw tool calls. The two experiments and their limits still apply to the 66 legacy rows they measured, and no new fine-tuning claim is made for the four newer rows.
 
 # Proof of work: same corpus, two recipes, opposite behavior
 

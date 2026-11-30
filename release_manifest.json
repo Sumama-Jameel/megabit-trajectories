@@ -21,14 +21,14 @@
       "sha256": "d4e84e2d1d63646a8e0b4b53864d43030960549d6db9b0af2cfa428460b3cd56"
     },
     {
-      "bytes": 5860,
+      "bytes": 5865,
       "path": "CASE_STUDY.md",
-      "sha256": "b695bf82c24880139e87acc2c4954aac0845902a13e8995f105a92d1830fb014"
+      "sha256": "ae98fe2dbe629678bfb075d83ef8cdc4bb84811b87efb2e7127d240f69a4dfd3"
     },
     {
-      "bytes": 12033,
+      "bytes": 12293,
       "path": "DATA_CARD.md",
-      "sha256": "2016170ede709e0e39671dccc0c242a037fedba5dbc703969c5334e6f42a6114"
+      "sha256": "999a1efe60c277e2e8ac1b8d0f0e708202615ff43ce2d3451c3f3e7eb6ceb156"
     },
     {
       "bytes": 1070,
@@ -36,9 +36,9 @@
       "sha256": "92d31c2cece55b8bd232b1d11846eefe5228b11cb0b1de7840ee0ac7d918b48f"
     },
     {
-      "bytes": 29206,
+      "bytes": 29583,
       "path": "README.md",
-      "sha256": "29e05697c6835bf9dc8c4e6e0eac1ef8262858605fb3e11a35b5d73511184d07"
+      "sha256": "dc519584f80e329c5f024b0e6b67112e4bc4c3ba1f7034ccac40e421d1c25d04"
     },
     {
       "bytes": 18536,
@@ -12471,13 +12471,13 @@
       "sha256": "a302a61adc3fc638fb00f78b73f28bc0bda73d9e53dbd0ab24a10a650ba0c680"
     }
   ],
-  "generated_at": "2026-11-30T18:18:14Z",
+  "generated_at": "2026-11-30T18:51:52Z",
   "kind": "megabit.release.manifest",
   "remediation_version": "2026-11-17-r2",
   "root": "/home/sumama/Private/megabit-trajectories",
   "schema": 1,
-  "signature": "6dd7c4bec13d2e6e5030d988c761c37e5f6665c7ed01d414d71a08726b1fb31a",
-  "total_bytes": 75909544,
-  "tree_sha256": "f9fae188dd84aa0083541f20744bec106a2471fc0a42e09a37542d321f6aea68",
+  "signature": "e8d1dbdd0caed23c6e19d9fa36cc4c197105220196af80f29a3a00d8ce8c620e",
+  "total_bytes": 75910186,
+  "tree_sha256": "a920062769f2d9296eec9e5fa394098497a983308cbce9aca21c0398bef70204",
   "v2_root": "/home/sumama/Private/megabit-trajectories"
 }

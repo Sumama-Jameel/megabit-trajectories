@@ -1,9 +1,11 @@
 # MegaBit Trajectories — Data Card
 
 Last updated: 2026-11-20
-Corpus: 70 episodes (66 legacy samples rebuilt 2026-11-12 and remediated in place 2026-11-17; four contract-engine v2 episodes added 2026-11-30; legacy raw episode files unchanged)
+Corpus: 70 episodes (66 legacy samples rebuilt 2026-11-12 and remediated in place 2026-11-17; four newer click rows labelled `v2` added 2026-11-30; legacy raw episode files unchanged)
 Generator: MegaBit (private factory)
 License of this packaging: MIT. Upstream source code remains under its original license.
+
+The `v2` label is a generation marker for four newer rows. It is not a second public dataset and it does not imply that the private engine is open. These rows are released as ordinary trajectories with the same sample and episode files as every other row.
 
 ## What this is
 

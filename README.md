@@ -82,6 +82,8 @@ Every row is dense. The model sees the tool schema before the call, the exact ou
 | License | MIT for the packaging, upstream licenses kept per row |
 | Size | about 1.17M tokens in the 66 legacy rows plus four v2 rows |
 
+Four rows are labelled `v2`. That label only means they were produced by a newer internal way of preparing the request given to the agent. The recordings and scores are ordinary trajectory data, like the other 66 rows. The engine, its prompts, rules and gates are private; this repo publishes the sessions, not the method. There is no recipe here for rebuilding the pipeline.
+
 The four audited checks are ticket path, provenance, license, and tests.
 
 One row carries the model's malformed `grep` call exactly as issued, with `parse_status: error`, its raw argument text, and the rejection it received. It is kept on purpose. Clean-call data teaches the happy path. This row teaches the rest.
