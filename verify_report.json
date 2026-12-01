@@ -58,7 +58,7 @@
   "schema": 1,
   "secret_scan": {
     "findings": [],
-    "scanned_files": 2578
+    "scanned_files": 2579
   },
   "sft_count": 6,
   "splits": {

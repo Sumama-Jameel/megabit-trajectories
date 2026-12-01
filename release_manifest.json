@@ -36,9 +36,9 @@
    "sha256": "92d31c2cece55b8bd232b1d11846eefe5228b11cb0b1de7840ee0ac7d918b48f"
   },
   {
-   "bytes": 24260,
+   "bytes": 24570,
    "path": "README.md",
-   "sha256": "659b5e80424b6fc23c586bee45201e3ccaa3d405359b8d4cea80468e076f8f7b"
+   "sha256": "d9a991fcd2babdac0bc06d052359299edd3179f69cc47477de2f257141616130"
   },
   {
    "bytes": 18536,
@@ -12906,13 +12906,13 @@
    "sha256": "a302a61adc3fc638fb00f78b73f28bc0bda73d9e53dbd0ab24a10a650ba0c680"
   }
  ],
- "generated_at": "2026-12-01T12:52:53Z",
+ "generated_at": "2026-12-01T12:58:51Z",
  "kind": "megabit.release.manifest",
  "remediation_version": "2026-11-17-r2",
  "root": "/home/sumama/Private/megabit-trajectories",
  "schema": 1,
- "signature": "4070897528ef09389d1add8089d7fb8b471f589612323f6985bd48f6ced413a0",
- "total_bytes": 79060507,
- "tree_sha256": "b2f36fae765fd58c8fce60188b9e166d78b989d118b7edd277e8a9e408a7f914",
+ "signature": "ecafcaf880004f48a8aa77c5fd09fd5e934c7b550dc3edc7b6c2ac0cdbede2cf",
+ "total_bytes": 79060817,
+ "tree_sha256": "c59b009f36dd7b05c5c0e3023f7a8bf98a306039d3f1d5365dfb0aef92d48ad1",
  "v2_root": "/home/sumama/Private/megabit-trajectories"
 }
