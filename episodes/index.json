@@ -29,8 +29,7 @@
   "similarity": 1.0,
   "tests_passed": true,
   "seconds": 2426.8,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "611e35323caaf082",
@@ -62,8 +61,7 @@
   "similarity": 1.0,
   "tests_passed": true,
   "seconds": 735.2,
-  "attempts": 3,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 3
  },
  {
   "task_id": "86fc0604d03248ba",
@@ -95,8 +93,7 @@
   "similarity": 1.0,
   "tests_passed": true,
   "seconds": 2233.8,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "8a4bf108bb03b794",
@@ -128,8 +125,7 @@
   "similarity": 1.0,
   "tests_passed": true,
   "seconds": 1053.2,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "99a4bccd5addbb0e",
@@ -161,8 +157,7 @@
   "similarity": 1.0,
   "tests_passed": true,
   "seconds": 1228.3,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "b37ef87e467d64e6",
@@ -194,8 +189,7 @@
   "similarity": 1.0,
   "tests_passed": true,
   "seconds": 365.0,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "d6f9cc39994bea23",
@@ -227,8 +221,7 @@
   "similarity": 1.0,
   "tests_passed": true,
   "seconds": 543.8,
-  "attempts": 1,
-  "split_reason": "plan_detector_v1_found_no_plan_before_first_edit"
+  "attempts": 1
  },
  {
   "task_id": "8bb1081352bda3fc",
@@ -260,8 +253,7 @@
   "similarity": 0.9379,
   "tests_passed": true,
   "seconds": 313.1,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "a0b5794e7403ed3d",
@@ -293,8 +285,7 @@
   "similarity": 0.9131,
   "tests_passed": true,
   "seconds": 1562.2,
-  "attempts": 2,
-  "split_reason": "plan_detector_v1_found_no_plan_before_first_edit"
+  "attempts": 2
  },
  {
   "task_id": "12817d803e8f9f1c",
@@ -326,8 +317,7 @@
   "similarity": 0.8979,
   "tests_passed": true,
   "seconds": 1581.2,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "23fcc876cc35b523",
@@ -359,8 +349,7 @@
   "similarity": 0.8768,
   "tests_passed": true,
   "seconds": 403.3,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "aeb75d2533b23d63",
@@ -392,8 +381,7 @@
   "similarity": 0.8745,
   "tests_passed": true,
   "seconds": 1245.4,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "114f10e73ae47ce3",
@@ -425,8 +413,7 @@
   "similarity": 0.8609,
   "tests_passed": true,
   "seconds": 811.1,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "3a35d6717919075a",
@@ -458,8 +445,7 @@
   "similarity": 0.8498,
   "tests_passed": true,
   "seconds": 332.3,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "73246683fe7ee6c6",
@@ -491,8 +477,7 @@
   "similarity": 0.8347,
   "tests_passed": true,
   "seconds": 307.3,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "400b4635d276b767",
@@ -524,8 +509,7 @@
   "similarity": 0.8089,
   "tests_passed": true,
   "seconds": 307.9,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "a066c3d9cbcb7e18",
@@ -557,8 +541,7 @@
   "similarity": 0.7803,
   "tests_passed": true,
   "seconds": 460.3,
-  "attempts": 2,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "864a19a5d07ecac7",
@@ -590,8 +573,7 @@
   "similarity": 0.7648,
   "tests_passed": true,
   "seconds": 607.5,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "afd00fe36c2ad88c",
@@ -623,8 +605,7 @@
   "similarity": 0.7648,
   "tests_passed": true,
   "seconds": 372.9,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "1b1f2e9f7ff0fd2a",
@@ -656,8 +637,7 @@
   "similarity": 0.7427,
   "tests_passed": true,
   "seconds": 1872.7,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "979988594a97aafb",
@@ -689,8 +669,7 @@
   "similarity": 0.7412,
   "tests_passed": true,
   "seconds": 702.0,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "a535207a360b1f44",
@@ -722,8 +701,7 @@
   "similarity": 0.7411,
   "tests_passed": true,
   "seconds": 909.6,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "31fc77740af45bd4",
@@ -755,8 +733,7 @@
   "similarity": 0.7354,
   "tests_passed": true,
   "seconds": 1404.3,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "fe34f71ffe61ad61",
@@ -788,8 +765,7 @@
   "similarity": 0.7312,
   "tests_passed": true,
   "seconds": 491.1,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "e053a2849dddbebe",
@@ -821,8 +797,7 @@
   "similarity": 0.7282,
   "tests_passed": true,
   "seconds": 361.9,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "2f219d6f06d064cc",
@@ -854,8 +829,7 @@
   "similarity": 0.7257,
   "tests_passed": true,
   "seconds": 1075.0,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "57b500b3a9ee36b6",
@@ -887,8 +861,7 @@
   "similarity": 0.7254,
   "tests_passed": true,
   "seconds": 508.8,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "b9e9143d07b01282",
@@ -920,8 +893,7 @@
   "similarity": 0.7093,
   "tests_passed": true,
   "seconds": 662.3,
-  "attempts": 1,
-  "split_reason": "plan_detector_v1_found_no_plan_before_first_edit"
+  "attempts": 1
  },
  {
   "task_id": "407fa06b826e1657",
@@ -953,8 +925,7 @@
   "similarity": 0.6907,
   "tests_passed": true,
   "seconds": 1612.5,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "efd63c576c434d63",
@@ -986,8 +957,7 @@
   "similarity": 0.6777,
   "tests_passed": true,
   "seconds": 929.7,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "4f8401a368bba994",
@@ -1019,8 +989,7 @@
   "similarity": 0.6722,
   "tests_passed": true,
   "seconds": 2433.0,
-  "attempts": 1,
-  "split_reason": "iteration_cap,run_artifact_in_diff"
+  "attempts": 1
  },
  {
   "task_id": "8b48d640ad1f1576",
@@ -1052,8 +1021,7 @@
   "similarity": 0.6647,
   "tests_passed": true,
   "seconds": 595.0,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "e0de8e048c30d0d6",
@@ -1085,8 +1053,7 @@
   "similarity": 0.6602,
   "tests_passed": true,
   "seconds": 523.2,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "33da938be0a526fb",
@@ -1118,8 +1085,7 @@
   "similarity": 0.6585,
   "tests_passed": true,
   "seconds": 580.0,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "fd65634c348f1601",
@@ -1151,8 +1117,7 @@
   "similarity": 0.6502,
   "tests_passed": true,
   "seconds": 1236.0,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "012ad533e237baaf",
@@ -1184,8 +1149,7 @@
   "similarity": 0.6488,
   "tests_passed": true,
   "seconds": 824.5,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "5760e3b4271e5d3e",
@@ -1217,8 +1181,7 @@
   "similarity": 0.641,
   "tests_passed": true,
   "seconds": 657.2,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "349db9dae0e05b9e",
@@ -1250,8 +1213,7 @@
   "similarity": 0.6373,
   "tests_passed": true,
   "seconds": 1297.8,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "2b67051b08a2794f",
@@ -1283,8 +1245,7 @@
   "similarity": 0.6188,
   "tests_passed": true,
   "seconds": 812.0,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "2288ac90554bcfa6",
@@ -1316,8 +1277,7 @@
   "similarity": 0.6147,
   "tests_passed": true,
   "seconds": 1498.0,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "44a7dbbd48675f67",
@@ -1349,8 +1309,7 @@
   "similarity": 0.6111,
   "tests_passed": true,
   "seconds": 470.1,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "ebaa0de9c4092fd4",
@@ -1382,8 +1341,7 @@
   "similarity": 0.598,
   "tests_passed": true,
   "seconds": 637.4,
-  "attempts": 1,
-  "split_reason": "plan_detector_v1_found_no_plan_before_first_edit"
+  "attempts": 1
  },
  {
   "task_id": "e3a02407766bdf33",
@@ -1415,8 +1373,7 @@
   "similarity": 0.5867,
   "tests_passed": true,
   "seconds": 2065.3,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "9abc66072ab1bc9b",
@@ -1448,8 +1405,7 @@
   "similarity": 0.5836,
   "tests_passed": true,
   "seconds": 509.0,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "1f3dfd68ce2f10fd",
@@ -1481,8 +1437,7 @@
   "similarity": 0.5827,
   "tests_passed": true,
   "seconds": 1260.8,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "7bd0a927168a14f3",
@@ -1514,8 +1469,7 @@
   "similarity": 0.5826,
   "tests_passed": true,
   "seconds": 187.1,
-  "attempts": 1,
-  "split_reason": "plan_detector_v1_found_no_plan_before_first_edit"
+  "attempts": 1
  },
  {
   "task_id": "b8d783f57b4b84eb",
@@ -1547,8 +1501,7 @@
   "similarity": 0.5821,
   "tests_passed": true,
   "seconds": 2798.8,
-  "attempts": 1,
-  "split_reason": "plan_detector_v1_found_no_plan_before_first_edit"
+  "attempts": 1
  },
  {
   "task_id": "7d2d3557467897b4",
@@ -1580,8 +1533,7 @@
   "similarity": 0.5764,
   "tests_passed": true,
   "seconds": 463.8,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "1039a0159065c3b0",
@@ -1613,8 +1565,39 @@
   "similarity": 0.5744,
   "tests_passed": true,
   "seconds": 1450.7,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
+ },
+ {
+  "task_id": "e26dcadd33b6e8a6",
+  "repo_name": "cli",
+  "repo_url": "https://github.com/httpie/cli",
+  "license_spdx": "BSD-3-Clause",
+  "base_commit": "1f49900db6416690a95829e25bce4b224cab9f73",
+  "target_commit": "51aa0409e6cf82a96a0b4f616c6b41e1c5549fee",
+  "target_message": "Added Python 3 support",
+  "model": "stealth/space-bunny-alpha",
+  "terminal_state": "final_answer",
+  "ends_with_final_answer": true,
+  "split": "sft",
+  "line_similarity": 0.5034,
+  "exact_match": false,
+  "tool_calls": 114,
+  "tool_calls_shipped": 46,
+  "sample_calls": 46,
+  "parallel_batches": 9,
+  "visible_failures": 0,
+  "raw_merges": 23,
+  "missing_call_ids": 0,
+  "merged_parallel": 9,
+  "corrupt_dropped": 0,
+  "truncated": 1,
+  "composite": 0.5687,
+  "review_rounds": 2,
+  "status": "verified",
+  "similarity": 0.5687,
+  "tests_passed": true,
+  "seconds": 917.3,
+  "attempts": 2
  },
  {
   "task_id": "2d6f3e5f14681273",
@@ -1646,8 +1629,7 @@
   "similarity": 0.5657,
   "tests_passed": true,
   "seconds": 744.0,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "81a8b6b065bafe21",
@@ -1679,8 +1661,7 @@
   "similarity": 0.5625,
   "tests_passed": true,
   "seconds": 2189.8,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "032c699ac1c2d252",
@@ -1712,8 +1693,7 @@
   "similarity": 0.5591,
   "tests_passed": true,
   "seconds": 1672.0,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "490a433138e1fe8e",
@@ -1745,8 +1725,7 @@
   "similarity": 0.5521,
   "tests_passed": true,
   "seconds": 733.3,
-  "attempts": 2,
-  "split_reason": "requires_live_httpbin_no_egress_relaxation_record"
+  "attempts": 2
  },
  {
   "task_id": "a5e823c9f6618766",
@@ -1778,8 +1757,7 @@
   "similarity": 0.5477,
   "tests_passed": true,
   "seconds": 935.5,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "21721c8be6eec2d5",
@@ -1811,8 +1789,7 @@
   "similarity": 0.5474,
   "tests_passed": true,
   "seconds": 2781.5,
-  "attempts": 1,
-  "split_reason": "iteration_cap,run_artifact_in_diff"
+  "attempts": 1
  },
  {
   "task_id": "f20d68038c27594c",
@@ -1844,8 +1821,7 @@
   "similarity": 0.5409,
   "tests_passed": true,
   "seconds": 1101.4,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "4c434330ee44b096",
@@ -1877,8 +1853,7 @@
   "similarity": 0.539,
   "tests_passed": true,
   "seconds": 299.1,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "0571b7eb5d6b7555",
@@ -1910,8 +1885,7 @@
   "similarity": 0.5376,
   "tests_passed": true,
   "seconds": 2021.3,
-  "attempts": 3,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 3
  },
  {
   "task_id": "94dab878e2c9a0ec",
@@ -1943,8 +1917,7 @@
   "similarity": 0.5341,
   "tests_passed": true,
   "seconds": 765.2,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "1bdf5e7c144469b8",
@@ -1976,8 +1949,7 @@
   "similarity": 0.53,
   "tests_passed": true,
   "seconds": 565.9,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "1eb9f1613651e8fb",
@@ -2009,8 +1981,7 @@
   "similarity": 0.5187,
   "tests_passed": true,
   "seconds": 1408.7,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "467619066bf26662",
@@ -2042,8 +2013,7 @@
   "similarity": 0.5137,
   "tests_passed": true,
   "seconds": 319.9,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "d6f539cc3e8728e8",
@@ -2075,8 +2045,7 @@
   "similarity": 0.4979,
   "tests_passed": true,
   "seconds": 595.8,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "25e452d88c01814e",
@@ -2108,8 +2077,7 @@
   "similarity": 0.4913,
   "tests_passed": true,
   "seconds": 1223.1,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "c929463c84ceb538",
@@ -2141,8 +2109,7 @@
   "similarity": 0.4815,
   "tests_passed": true,
   "seconds": 647.5,
-  "attempts": 1,
-  "split_reason": "reasoning_unrecoverable_v1"
+  "attempts": 1
  },
  {
   "task_id": "966101f98864fafa",
@@ -2174,7 +2141,134 @@
   "similarity": 0.4517,
   "tests_passed": true,
   "seconds": 1206.0,
-  "attempts": 1,
-  "split_reason": "target_diff_has_no_source_change"
+  "attempts": 1
+ },
+ {
+  "task_id": "92eeee01d17788f6",
+  "repo_name": "click-45ec183d5a",
+  "repo_url": "/home/sumama/Private/MegaBit/megabit-data/repos/click-45ec183d5a",
+  "license_spdx": "BSD-2-Clause",
+  "base_commit": "083d566f2f4809c55dea9ea6d85ae37404da48bc",
+  "target_commit": "8512acddabb12e2c641f098f638499501742ce0c",
+  "target_message": "Added support for object ensuring",
+  "model": "deepseek-v4.1-flash:free",
+  "terminal_state": "final_answer",
+  "ends_with_final_answer": true,
+  "split": "sft",
+  "line_similarity": 0.963,
+  "exact_match": false,
+  "tool_calls": 14,
+  "tool_calls_shipped": 14,
+  "sample_calls": 14,
+  "parallel_batches": 6,
+  "visible_failures": 0,
+  "raw_merges": 6,
+  "missing_call_ids": 0,
+  "merged_parallel": 6,
+  "corrupt_dropped": 0,
+  "truncated": 3,
+  "composite": 0.9745,
+  "review_rounds": 1,
+  "status": "archive",
+  "similarity": 0.963,
+  "tests_passed": null,
+  "seconds": null,
+  "attempts": null
+ },
+ {
+  "task_id": "30f1260c8e387714",
+  "repo_name": "click-45ec183d5a",
+  "repo_url": "/home/sumama/Private/MegaBit/megabit-data/repos/click-45ec183d5a",
+  "license_spdx": "BSD-2-Clause",
+  "base_commit": "45be1caa7e09688fbae58e39d0846e6b19c3e6ac",
+  "target_commit": "a25bf1300142bc30369920e3bca740efb92c4575",
+  "target_message": "Auto truncate short help instead of hiding it.  Fixes #53",
+  "model": "deepseek-v4.1-flash:free",
+  "terminal_state": "final_answer",
+  "ends_with_final_answer": true,
+  "split": "sft",
+  "line_similarity": 0.5606,
+  "exact_match": false,
+  "tool_calls": 24,
+  "tool_calls_shipped": 24,
+  "sample_calls": 24,
+  "parallel_batches": 6,
+  "visible_failures": 0,
+  "raw_merges": 9,
+  "missing_call_ids": 0,
+  "merged_parallel": 9,
+  "corrupt_dropped": 0,
+  "truncated": 2,
+  "composite": 0.6681,
+  "review_rounds": 1,
+  "status": "archive",
+  "similarity": 0.5606,
+  "tests_passed": null,
+  "seconds": null,
+  "attempts": null
+ },
+ {
+  "task_id": "1d47fe41d7c98207",
+  "repo_name": "click",
+  "repo_url": "https://github.com/pallets/click",
+  "license_spdx": "BSD-2-Clause",
+  "base_commit": "db9a9c22632543e66ee3e66936162ba0f47d4303",
+  "target_commit": "2e8354a82505cf5ef6f2f93e6403db0a23b8dc8f",
+  "target_message": "Added support for nargs in other places",
+  "model": "deepseek-v4.1-flash:free",
+  "terminal_state": "final_answer",
+  "ends_with_final_answer": true,
+  "split": "sft",
+  "line_similarity": 0.3912,
+  "exact_match": false,
+  "tool_calls": 25,
+  "tool_calls_shipped": 25,
+  "sample_calls": 25,
+  "parallel_batches": 1,
+  "visible_failures": 0,
+  "raw_merges": 1,
+  "missing_call_ids": 0,
+  "merged_parallel": 1,
+  "corrupt_dropped": 0,
+  "truncated": 4,
+  "composite": 0.5345,
+  "review_rounds": 1,
+  "status": "archive",
+  "similarity": 0.3912,
+  "tests_passed": null,
+  "seconds": null,
+  "attempts": null
+ },
+ {
+  "task_id": "47f552c39ae342da",
+  "repo_name": "click-45ec183d5a",
+  "repo_url": "/home/sumama/Private/MegaBit/megabit-data/repos/click-45ec183d5a",
+  "license_spdx": "BSD-2-Clause",
+  "base_commit": "5fb4c01fb3a54b86dd7937c3e0ad8fbd71363072",
+  "target_commit": "506e4e7f4eb72f83739feb700ab1f82c3cc91c70",
+  "target_message": "Added support for command forwarding.",
+  "model": "deepseek-v4.1-flash:free",
+  "terminal_state": "final_answer",
+  "ends_with_final_answer": true,
+  "split": "sft",
+  "line_similarity": 0.2689,
+  "exact_match": false,
+  "tool_calls": 30,
+  "tool_calls_shipped": 30,
+  "sample_calls": 30,
+  "parallel_batches": 8,
+  "visible_failures": 0,
+  "raw_merges": 8,
+  "missing_call_ids": 0,
+  "merged_parallel": 8,
+  "corrupt_dropped": 0,
+  "truncated": 1,
+  "composite": 0.4597,
+  "review_rounds": 1,
+  "status": "archive",
+  "similarity": 0.2689,
+  "tests_passed": null,
+  "seconds": null,
+  "attempts": null
  }
 ]

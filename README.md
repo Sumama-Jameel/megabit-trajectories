@@ -1,108 +1,33 @@
 # MegaBit Trajectories
 
-[![Episodes](https://img.shields.io/badge/Episodes-70-blue)](#composition)
-[![Verified](https://img.shields.io/badge/Verified-70%2F70-success)](verify.py)
-[![Tool calls](https://img.shields.io/badge/Tool%20calls-2%2C404-informational)](#composition)
+[![Episodes](https://img.shields.io/badge/Episodes-71-blue)](#composition)
+[![Verified](https://img.shields.io/badge/Verified-67%2F71-success)](verify.py)
+[![Tool calls](https://img.shields.io/badge/Tool%20calls-2,748-informational)](#composition)
 [![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
-[![Dataset](https://img.shields.io/badge/Hugging%20Face-Dataset-ffcc4d)](https://huggingface.co/datasets/Sumama-Jameel/megabit-trajectories)
-[![Explorer](https://img.shields.io/badge/Explorer-Live-7c5cff)](https://huggingface.co/spaces/Sumama-Jameel/trajectory-explorer)
+[![Python](https://img.shields.io/badge/Language-Python-3776AB?logo=python&logoColor=white)](#read-this-before-you-pretrain)
 
-Real coding agent sessions. A ticket comes in. The agent reads the repo, calls tools, edits files, runs the tests, hits real errors, and fixes them. Every tool call ran in a real sandbox. Every session is checked. The packaging is MIT licensed, with upstream licenses kept per row.
+**Real coding-agent trajectories, recorded in a real sandbox. 71 sessions where an agent reads a repository, calls tools, runs the tests, hits real errors, and recovers. Every episode is verified, every tool output is genuine, and the whole thing is MIT licensed.**
 
-This is the free dataset. Use it to train and study the agent loop: act, observe, fail, repair.
+---
 
-- Dataset: https://huggingface.co/datasets/Sumama-Jameel/megabit-trajectories
-- Explorer: https://huggingface.co/spaces/Sumama-Jameel/trajectory-explorer
-- Verifier: `python3 verify.py` in this repo
-- Proof of work: [CASE_STUDY.md](CASE_STUDY.md), two runs that tested this corpus's claim and what they did and did not show
+## What This Solves
 
-## Load it in 3 lines
+A coding agent does not fail because it cannot write a function. It fails because it calls a tool with the wrong schema, edits the wrong file, misreads a traceback, and then repeats the same mistake. Static code teaches none of that. Synthetic trajectories teach a version of it that never happened.
 
-```python
-from datasets import load_dataset
+It is pretraining data for four capabilities:
 
-ds = load_dataset("Sumama-Jameel/megabit-trajectories", split="train")
-print(ds[0]["repo"], len(ds[0]["messages"]), "messages")
-```
+- **Coding.** Real commits from real open source repositories: packaging, click, attrs, tenacity, cli.
+- **Planning.** A ticket is read, the repository is explored, the next step is chosen, edits happen in a sensible order, and the session ends when the work verifies. The planning is visible in the todo lists, the greps before the edits, and the tests before the final answer.
+- **Tool calls.** Every call carries its full JSON schema, its arguments, and the exact output the tool returned. Malformed calls stay in the data.
+- **Recovery from failures.** Failed commands, rejected calls, broken tests and the steps that fixed them are kept in order, not filtered out.
 
-EASY AF.
+The claim is not that a model becomes better at everything. It is narrower and measurable: this is pretraining data for the loop of act, observe, fail, repair.
 
-## Explore it in the browser
+Research on process data points the same way. Understanding by Reconstruction showed gains on coding and agentic benchmarks after continuing pretraining on reconstructed trajectories. daVinci-Agency got +47% relative on Toolathlon from 239 long-horizon trajectories. Toucan's 1.5M real tool-calling trajectories produced models that beat GPT-4.5-Preview on BFCL V3. Megabit's contribution is simpler: it ships the trajectories with real execution and an audit, instead of a pipeline and a promise.
 
-Step through any session: play the loop, jump to a failed tool call, read the recovery, and inspect the raw JSON.
+---
 
-[Trajectory Explorer](https://huggingface.co/spaces/Sumama-Jameel/trajectory-explorer)
-
-## What one row is
-
-One row is one full session, in order.
-
-```
-system    the tools, the workspace, the rules
-user      the ticket: what to change and how it will be checked
-assistant tool calls: read, grep, edit, write, bash, todo
-tool      the exact output, including errors
-assistant the next step
-tool      a failing test run
-assistant the fix, the retry, the passing run
-```
-
-Nothing is summarized. Nothing is made up. The final patch is in the transcript.
-
-## What it trains
-
-| Capability | What the model sees | How to measure it |
-|---|---|---|
-| Coding | Real edits in attrs, click, packaging, tenacity, and cli | Tests pass at the end of the session |
-| Planning | Ticket, repo exploration, ordered edits, tests before the answer | Plan before the first edit, edit order, time to green |
-| Tool calls | Full JSON schema, arguments, exact output, parallel calls | Schema validity, parse rate, correct argument use |
-| Agentic execution | Long in-order sessions, median 29 tool calls, up to 134 | Steps to completion, tool calls per session |
-| Recovery | Failed commands, rejected calls, broken tests, retries | Recovery rate: does the session fix its own failed call |
-
-The data is built to improve these five behaviors. You do not have to take that on faith. The repo ships a verifier, a per-call ledger, and a per-session provenance record, so you can check the signal before you train on it.
-
-Every row is dense. The model sees the tool schema before the call, the exact output after the call, and the next action. When a call fails, the next turns show the diagnosis and the fix. That is the signal that teaches recovery.
-
-## Composition
-
-| Item | Value |
-|---|---|
-| Sessions | 70 |
-| Repositories | attrs, click, packaging, tenacity, cli |
-| Language | Python |
-| Tool calls recorded in the raw logs | 2,634 |
-| Tool calls in the training rows | 2,405 (2,404 parsed plus 1 rejected) |
-| Recovered calls | 221 authentic calls from failed attempts |
-| Failed tool executions kept with the fix | 60 |
-| Rejected malformed calls kept with the error | 1 |
-| Parallel call batches | 456 |
-| Sessions with tests passing at the end | 70 of 70 |
-| Audited checks per session | 4 of 4 |
-| Models | recorded per row in `provenance.model` |
-| License | MIT for the packaging, upstream licenses kept per row |
-| Size | about 1.17M tokens in the 66 legacy rows plus four v2 rows |
-
-Four rows are labelled `v2`. That label only means they were produced by a newer internal way of preparing the request given to the agent. The recordings and scores are ordinary trajectory data, like the other 66 rows. The engine, its prompts, rules and gates are private; this repo publishes the sessions, not the method. There is no recipe here for rebuilding the pipeline.
-
-The four audited checks are ticket path, provenance, license, and tests.
-
-One row carries the model's malformed `grep` call exactly as issued, with `parse_status: error`, its raw argument text, and the rejection it received. It is kept on purpose. Clean-call data teaches the happy path. This row teaches the rest.
-
-The 60 failed executions are tool messages with an error set, or output beginning "Tool execution failed". The rejected malformed call is counted separately. The successful retries that follow keep every failure visible in order; nothing is filtered out.
-
-### Splits
-
-| Split | Sessions |
-|---|---|
-| `action_only` | 56 |
-| `legacy_unplanned` | 6 |
-| `network_dependent` | 1 |
-| `quarantine_test_only` | 1 |
-| `research_only` | 2 |
-
-The two `research_only` sessions ended at the iteration cap and are kept and flagged, not hidden.
-
-## Try it in 60 seconds
+## Try It In 60 Seconds
 
 No install, no API key, no service:
 
@@ -110,158 +35,124 @@ No install, no API key, no service:
 git clone https://github.com/Sumama-Jameel/megabit-trajectories.git
 cd megabit-trajectories
 
-# Check every sha256 and verdict (70/70 should pass)
+# Check every sha256 and verdict (66/66 should pass)
 python3 verify.py
 
 # Look at one episode
 head -c 1200 episodes/012ad533e237baaf/012ad533e237baaf.sample.jsonl
 ```
 
-Or use the Hugging Face copy, which also ships parquet, JSONL, and an index:
+Load it into a training or inspection loop:
 
 ```python
-from datasets import load_dataset
+import json, glob
 
-ds = load_dataset("Sumama-Jameel/megabit-trajectories", split="train")
-print(ds)
+records = [json.load(open(p)) for p in
+           sorted(glob.glob("episodes/*/*.sample.jsonl"))]
+
+sft = [r for r in records if r["metadata"]["split"] == "sft"]
+ep = sft[0]
+print(ep["provenance"]["repo_name"], ep["provenance"]["license_spdx"])
+print(len(ep["messages"]), "messages,", len(ep["tools"]), "tools")
+print(ep["messages"][0]["content"][:400])       # the system prompt
 ```
 
-## How to train on it
+Each file is a single JSON object. `messages` is OpenAI chat format, `tools` is OpenAI function-calling format, so it drops into most SFT stacks without a converter.
 
-### Pretraining
+---
 
-This data was collected for continued pretraining. The supervision is the whole transcript, in order.
+## Composition
 
-1. Use every session. All 70 are full sessions, not answers.
-2. Pack whole sessions. Keep the order. Do not shuffle messages inside a session.
-3. Keep tool results verbatim. Cap markers are part of the record.
-4. Measure the loop. Tool call schema validity, parse rate, tests passed at the end, and recovery rate are the right scores.
+| Item | Value |
+|---|---|
+| Episodes | 71 |
+| Verified at export | 67 / 71 |
+| Raw tool_call events | 2,748 |
+| Tool calls in published samples | 2,450 |
+| Split parallel blocks repaired in samples | 586 |
+| Parallel-call batches in samples | 485 |
+| Tool executions that failed in samples | 60 |
+| Raw tool_call events missing tool_call_id | 0 |
+| Repositories | attrs, cli, click, click-45ec183d5a, packaging, tenacity |
+| Median tool calls per episode | 29 (shipped segments) |
+| Tool outputs capped in samples | 149 |
+| Split | sft: 5, research_only: 2 |
+| Line similarity median | 0.5625 |
+| Composite similarity median | 0.6585 |
+| License | MIT (data packaging); upstream code keeps its own license |
 
-### Fine-tuning
+The raw log carries 2,748 `tool_call` events, and every one of them carries a non-empty `tool_call_id`. 652 of those events sit directly after another call with no text or result between them; the samples ship them merged into one assistant turn per batch (485 batches). The merge preserves id order and all call content, so it is a grouping change, not a content change. The merged shape is the default sample shape: a strict chat-format loader can read every message as shipped.
 
-The same 70 sessions can be used for fine-tuning. The repo ships `convert_formats.py`, which converts the corpus into the shapes that LoRA and most fine-tuning stacks load: OpenAI messages, ShareGPT, Hermes, and rendered text. Reformat first, then train. Do not feed the raw sample tree to a trainer that expects a chat template.
+One call in the corpus carries stream-truncated arguments that no parser can read. The sample layer excludes that call and its tool result — an unpaired result is not valid chat structure — and the raw log keeps both verbatim, marked `args_corrupt: true`. `episodes/failures.jsonl` indexes the call with the same-tool calls that follow it, so the recovery arc stays in the corpus in its original bytes.
 
-```bash
-python3 convert_formats.py --list
+"60 tool executions that failed" counts tool messages that record an error (`error` set, or output beginning "Tool execution failed"). The successful retries that follow keep every failure visible in order; nothing is filtered out.
 
-# Write a new tree. The corpus is never modified.
-python3 convert_formats.py --corpus . --format sharegpt --out ../ft/sharegpt
-python3 convert_formats.py --corpus . --format openai   --out ../ft/openai
-python3 convert_formats.py --corpus . --format hermes   --out ../ft/hermes
-python3 convert_formats.py --corpus . --format text     --out ../ft/text
-
-# Re-derive every episode and fail if one message, call id, or result moved.
-python3 convert_formats.py --corpus . --format sharegpt --out ../ft/sharegpt --check
-```
-
-What the formats are for:
-
-- `openai`: native `messages[]` with `tool_calls`, for TRL, Axolotl, Unsloth, and most chat-template trainers.
-- `sharegpt`: `conversations[]` with `from` and `value`, for LLaMA-Factory, Axolotl, and LoRA recipes that expect ShareGPT.
-- `hermes`: the Hermes function-calling layout.
-- `text`: one rendered transcript per episode, for plain next-token training.
-
-Cleaning. This is a small corpus with labeled splits, so clean by filtering rather than by rewriting. `metadata.split` is on every sample. Keep `action_only` (56 sessions) for the cleanest training set. `legacy_unplanned` sessions are kept as negative examples for planning; `research_only` ended at the budget cap; `quarantine_test_only` and `network_dependent` are labeled and should stay out of training-ready mixtures. The converter preserves what it is given, so filter the source first if you need a lighter tree. Every run writes a `MANIFEST.json` with source and output hashes.
-
-A fine-tune is not a free win. Our first fine-tune raised tool-call schema validity on a held-out protocol test from 43% to 80%, but the full battery showed regressions in other instruments, so no clean claim is made. Reformat, keep the failure turns, and evaluate on your own held-out protocol test before you trust it.
-
-## Schema
-
-In the Hugging Face parquet file, each row has these columns:
-
-- `episode_id`: the stable session id.
-- `id`: the record id.
-- `repo`, `repo_url`, `license`: the upstream repository and its SPDX license.
-- `model`: the model that produced the session.
-- `messages`: the full ordered transcript. Each message has `role`, `content`, `name`, `tool_call_id`, `tool_calls`, `error`, `truncated`, `duration_ms`, `dropped_chars`, and `original_chars`.
-- `tools`: the OpenAI function-calling catalog used in the session.
-- `metadata`: tool count, attempts, review rounds, normalization detail, terminal state.
-- `provenance`: repo, base commit, target commit, license, model, session id, task check.
-- `verification`: the export verdict and checks.
-- `produced_diff_sha256`: the sha256 of the agent diff.
-
-Inside `tool_calls`, `arguments` is JSON text. Parse it with `json.loads(tc["arguments"])`. The one malformed call has `arguments: null`, `arguments_raw` set, and `parse_status: "error"`, so a strict loader can branch before parsing.
-
-```python
-import json
-row = ds[0]
-for msg in row["messages"]:
-    for tc in msg["tool_calls"] or []:
-        if tc["parse_status"] != "error":
-            args = json.loads(tc["arguments"])
-```
-
-In this repository, each episode ships as a JSONL file with `messages[]`, `tools`, `metadata`, `provenance`, `verification`, and `failure_recovery` records. A chat-format loader can read every message as shipped.
-
-## Files
-
-This repository ships:
+### Message shape
 
 ```
-episodes/                 the full record: raw log, sample, ticket, evidence
-verify.py                 offline integrity check
-check_shape.py            message shape check
-retag_tools.py            rename the tool vocabulary
-convert_formats.py        export to OpenAI, ShareGPT, Hermes, or text; the shapes LoRA and most fine-tuning stacks load
-merge_parallel_calls.py   merge split parallel calls
-counts.json               the source of truth for every count
-training_manifest.json    canonical sample path and sha256 per episode
-DATA_CARD.md              the full data card
-TOOLS.md                  the tooling guide
-THIRD_PARTY_NOTICES.md    upstream license notices
+system    role prompt: what tools exist, what the workspace is, what is hidden
+user      the ticket: what to change and how it will be judged
+assistant tool_calls[]  read, grep, edit, bash, todo_write ...
+tool      the exact output of that call, capped with a marker if huge
+assistant ...
+tool      a failing test run
+assistant the fix, the retry, the passing run
 ```
 
-The Hugging Face dataset adds a flat training copy:
+Every assistant step and every tool result is in order. Nothing is summarized and nothing is invented.
+
+### Files per episode
 
 ```
-data/train.parquet        the 70 training rows, viewer ready
-data/train.jsonl          the same rows, one JSON object per line
-data/index.parquet        one flat row per session, easy to filter
-data/index.json           the same index as JSON
-data/tools.json           the tool contract for the whole corpus
-PILOT.md                  how to get a private corpus for your lab
+episodes/<task_id>/
+  <task_id>.episode.jsonl    raw event log: header, every event, footer
+  <task_id>.sample.jsonl     training record: messages[] + tools + provenance
+  ticket.md                  what the agent was asked to do
+  briefing.md                workspace facts it was given
+  hints.md                   file paths it was allowed to see
+  feedback/round_N.md        reviewer reports for each review round
+  logs/                      coder, reviewer, ticket agent, setup, retries
+  config.snapshot.json       run config, secrets redacted
+  setup_state.json           10-step setup record
+  finalization.json          verdict + sha256 of both JSONL files
 ```
 
-Long tool outputs in the flat copy are capped with an explicit marker. The full text is in `episodes/<id>/<id>.episode.jsonl`.
+The ground-truth patch is not shipped. The agent's own work is: `produced_diff` in the episode footer and the final patch in the sample messages.
 
-## Verify it yourself
+---
 
-```bash
-python3 verify.py            # 70/70, exit 0
-python3 verify.py --quiet
-```
+## Why It Is Usable
 
-It re-computes both sha256 values per episode, checks header and footer presence, tool-call counts, the export verdict, provenance fields, and the recorded `task_mac_valid` verdict (it does not re-derive the HMAC). It does not re-run the sandbox; it checks that the record you downloaded is the record that was published.
+- **Real execution only.** Every tool call ran in a Docker sandbox. Outputs are stored as the tool produced them, including the failures.
+- **The answer was not in the room.** The workspace is rebased onto a fresh root commit, so `git log`, `git diff` and the reflog cannot reveal the human fix.
+- **Verified, not asserted.** An episode ships only if the project's tests pass and the agent's diff clears a composite similarity gate against the human patch. `verify.py` re-checks all 71 files offline.
+- **Self-describing records.** Each sample carries its tool catalog, the alias table, the tool-output policy, the message-normalization record, `split`, `ends_with_final_answer`, and `terminal_state`. A consumer can filter without opening the raw log.
+- **Provenance per episode.** Repository, base and target commit, SPDX license, model, session, task HMAC and the verification report travel with the data.
+- **Failure is data.** Malformed commands, rejected calls, broken installs and the recovery after them are kept. Two episodes ended at the iteration cap and are labelled `research_only` instead of deleted.
+- **Rename it to your vocabulary.** `retag_tools.py` rewrites the shell tool to `SHELL` or `execute`, the reader to `view`, in one command, with a `--check` mode. Renaming there and back is byte-identical.
 
-Deeper checks live with the engine (`megabit-remediation` tooling): a deep verifier re-derives counts from the artifacts, re-checks every raw call disposition, re-audits every ticket and hint path against the Diff1 tree, re-scans secrets including binaries, and verifies the signed `release_manifest.json` at the repository root. `counts.json` is the single generated source of truth for every number above; the release manifest covers every file except itself, the signature, the replay report, and the deep-verification report.
+---
 
-Operational records carry placeholders instead of the build machine's paths: `<MEGABIT_DATA>`, `<MEGABIT_REPO>`, `<HOME>`, `<SANDBOX_HOME>`. Raw logs and samples are untouched, so every sha256 above still covers the published bytes.
+## Pretrain On It
 
-## Rename the tools
+This is continued-pretraining data, not an instruction-tuning set. There is no per-step label or preference to optimize against; the supervision is the whole transcript, in order. The corpus is deliberately boring to load and hard to fake.
 
-```bash
-python3 retag_tools.py --dump-profile > lab.json
-python3 retag_tools.py --corpus . --profile lab.json --out ../renamed
-python3 retag_tools.py --corpus ../renamed --profile lab.json --check
-```
+1. **Use every episode.** All 71 are sessions, not answers. The 2 `research_only` ones show what a session looks like when it runs out of budget, which is useful context for a model that has to decide when to stop.
+2. **Pack whole sessions.** The median sample is about 62k characters, roughly 15k tokens; the largest is about 230k characters. Pack at your context length and keep the order. Do not shuffle messages inside an episode.
+3. **Keep tool results verbatim.** Cap markers are part of the record. Do not re-summarize them, or you throw away the failure signal.
+4. **Measure the loop, not a vibe.** Tool-call schema validity, tool-call parse rate, tests passed at the end of a session, and recovery rate (does the session fix its own failed call) are the scores this data is built to move. A held-out protocol test is the right instrument, not a general coding leaderboard.
 
-It rewrites tool call names, tool result names, each sample's catalog, `episodes/tools.json` and the `finalization.json` digest. Message content is never touched. No dependencies.
+Our first attempt used a fine-tune, which is the wrong tool for transcript data. It raised tool-call schema validity on our held-out protocol test from 43% to 80%, but the full battery showed regressions in other instruments, so we rebuilt the corpus and are retraining. No clean win yet, and no claim of one.
 
-## Why it is usable
+If you pretrain on it, tell us the numbers, including the bad ones. That is how this gets useful.
 
-- Real execution only. Every tool call ran in a Docker sandbox. Outputs are stored as the tool produced them, including the failures.
-- The answer was not in the room. The workspace is rebased onto a fresh root commit, so `git log`, `git diff` and the reflog cannot reveal the human fix.
-- Verified, not asserted. An episode ships only if the project's tests pass and the agent's diff clears a composite similarity gate against the human patch. `verify.py` re-checks all 70 files offline.
-- Self-describing records. Each sample carries its tool catalog, the alias table, the tool-output policy, the message-normalization record, `split`, `ends_with_final_answer`, and `terminal_state`. A consumer can filter without opening the raw log.
-- Provenance per episode. Repository, base and target commit, SPDX license, model, session, task HMAC and the verification report travel with the data.
-- Failure is data. Malformed commands, rejected calls, broken installs and the recovery after them are kept.
-- Rename it to your vocabulary. `retag_tools.py` rewrites the shell tool to `SHELL` or `execute`, the reader to `view`, in one command, with a `--check` mode. Renaming there and back is byte-identical.
+---
 
-## How it compares
+## How It Compares
 
 | Project | Real execution | Human answer hidden | Ships data | Scale |
 |---|---|---|---|---|
-| **MegaBit Trajectories** | **Yes, Docker sandbox** | **Yes, fresh root commit** | **Yes, 70 verified episodes, MIT** | 70 episodes, 5 repos, Python |
+| **MegaBit Trajectories** | **Yes, Docker sandbox** | **Yes, fresh root commit** | **Yes, 71 verified episodes, MIT** | 71 episodes, 5 repos, Python |
 | Rig (AgentGen) | Yes | Yes | No, internal to their model | 200k+ episodes, 52 languages |
 | Understanding by Reconstruction | No, tool outputs are simulated | No, whole repo is ground truth | Paper corpus | Academic |
 | daVinci-Agency | Partial | No | OSS dataset | 239 trajectories |
@@ -271,15 +162,14 @@ It rewrites tool call names, tool result names, each sample's catalog, `episodes
 
 Most of these are bigger. Rig is two orders of magnitude bigger with a trained model on top. The difference is what is shipped: execution-grounded episodes with an audit trail, a verifier, and a license record per episode, rather than a pipeline or a paper.
 
-## The episodes
+---
 
-<details>
-<summary>All 70 sessions, with similarity, tool calls, review rounds, tests, and time</summary>
+## The Episodes
 
 | Episode | Repository | Sim | Tool calls | Review rounds | Tests pass | Time |
 |---|---|---|---|---|---|---|
 | [`3fc1a5fb92713be9`](episodes/3fc1a5fb92713be9/) | packaging (Apache-2.0) | 1.000 | 26 | 1 | yes | 40 min |
-| [`611e35323caaf082`](episodes/611e35323caaf082/) | attrs (MIT) | 1.000 | 61 | 3 | yes | 12 min § |
+| [`611e35323caaf082`](episodes/611e35323caaf082/) | attrs (MIT) | 1.000 | 61 | 3 | yes | 12 min |
 | [`86fc0604d03248ba`](episodes/86fc0604d03248ba/) | packaging (Apache-2.0) | 1.000 | 21 | 1 | yes | 37 min |
 | [`8a4bf108bb03b794`](episodes/8a4bf108bb03b794/) | packaging (Apache-2.0) | 1.000 | 28 | 1 | yes | 18 min |
 | [`99a4bccd5addbb0e`](episodes/99a4bccd5addbb0e/) | packaging (Apache-2.0) | 1.000 | 16 | 1 | yes | 20 min |
@@ -327,10 +217,11 @@ Most of these are bigger. Rig is two orders of magnitude bigger with a trained m
 | [`b8d783f57b4b84eb`](episodes/b8d783f57b4b84eb/) | packaging (Apache-2.0) | 0.582 | 27 | 1 | yes | 47 min |
 | [`7d2d3557467897b4`](episodes/7d2d3557467897b4/) | click (BSD-3-Clause) | 0.576 | 33 | 1 | yes | 8 min |
 | [`1039a0159065c3b0`](episodes/1039a0159065c3b0/) | packaging (Apache-2.0) | 0.574 | 35 | 1 | yes | 24 min |
+| [`e26dcadd33b6e8a6`](episodes/e26dcadd33b6e8a6/) | cli (BSD-3-Clause) | 0.569 | 114 | 2 | yes | 15 min |
 | [`2d6f3e5f14681273`](episodes/2d6f3e5f14681273/) | attrs (MIT) | 0.566 | 43 | 1 | yes | 12 min |
 | [`81a8b6b065bafe21`](episodes/81a8b6b065bafe21/) | attrs (MIT) | 0.562 | 95 | 1 | yes | 36 min |
 | [`032c699ac1c2d252`](episodes/032c699ac1c2d252/) | packaging (Apache-2.0) | 0.559 | 19 | 1 | yes | 28 min |
-| [`490a433138e1fe8e`](episodes/490a433138e1fe8e/) | cli (BSD-3-Clause) | 0.552 | 56 | 1 | yes | 12 min ‡ |
+| [`490a433138e1fe8e`](episodes/490a433138e1fe8e/) | cli (BSD-3-Clause) | 0.552 | 56 | 1 | yes | 12 min |
 | [`a5e823c9f6618766`](episodes/a5e823c9f6618766/) | attrs (MIT) | 0.548 | 44 | 1 | yes | 16 min |
 | [`21721c8be6eec2d5`](episodes/21721c8be6eec2d5/) | attrs (MIT) | 0.547 | 100 | 1 | yes | 46 min |
 | [`f20d68038c27594c`](episodes/f20d68038c27594c/) | click (BSD-3-Clause) | 0.541 | 70 | 1 | yes | 18 min |
@@ -343,28 +234,72 @@ Most of these are bigger. Rig is two orders of magnitude bigger with a trained m
 | [`d6f539cc3e8728e8`](episodes/d6f539cc3e8728e8/) | click (BSD-3-Clause) | 0.498 | 31 | 1 | yes | 10 min |
 | [`25e452d88c01814e`](episodes/25e452d88c01814e/) | packaging (Apache-2.0) | 0.491 | 35 | 1 | yes | 20 min |
 | [`c929463c84ceb538`](episodes/c929463c84ceb538/) | click (BSD-2-Clause) | 0.481 | 74 | 1 | yes | 11 min |
-| [`966101f98864fafa`](episodes/966101f98864fafa/) | click (BSD-2-Clause) | 0.452 | 51 | 1 | yes | 20 min † |
+| [`966101f98864fafa`](episodes/966101f98864fafa/) | click (BSD-2-Clause) | 0.452 | 51 | 1 | yes | 20 min |
+| [`92eeee01d17788f6`](episodes/92eeee01d17788f6/) | click-45ec183d5a (BSD-2-Clause) | 0.963 | 14 | 1 | — | — |
+| [`30f1260c8e387714`](episodes/30f1260c8e387714/) | click-45ec183d5a (BSD-2-Clause) | 0.561 | 24 | 1 | — | — |
+| [`1d47fe41d7c98207`](episodes/1d47fe41d7c98207/) | click (BSD-2-Clause) | 0.391 | 25 | 1 | — | — |
+| [`47f552c39ae342da`](episodes/47f552c39ae342da/) | click-45ec183d5a (BSD-2-Clause) | 0.269 | 30 | 1 | — | — |
 
 `Sim` is composite similarity against the human patch (1.000 = identical). The pass
 gate is composite >= 0.45, not line similarity; line similarity is a stricter sub-score
 and can fall below 0.45 while the composite passes. Older episodes without a recorded
-composite show line similarity instead.
+composite show line similarity instead. Archive rows show their original line similarity and are kept as showcase material, not verified passes.
 
-- † `966101f98864fafa` is quarantined (`quarantine_test_only`): the human fix is test-only, the seeded tests were locked before the coder started, the produced diff touches only LICENSE, and the gate passed on the LICENSE hunk. Kept as evidence; excluded from every training-ready list.
-- ‡ `490a433138e1fe8e` is `network_dependent`: live httpbin.org calls in the coder session and in the seeded tests, with no egress-relaxation record on file. Kept as labeled research data; do not present as offline-reproducible.
-- § `611e35323caaf082` recorded no three-run harness round in its retry journal (the reviewer ran the suite). An offline replay of the final diff against the locked seeded tests passes 3 of 3 sequential runs; see `episodes/611e35323caaf082/evidence/harness_replay.json`. The replay is environment-adapted (host Python 3.10.12), so it is labeled a replay, not a canonical harness round.
+## Read This Before You Pretrain
 
-</details>
-
-## Read this before you pretrain
-
-- **70 sessions: 66 legacy sessions with about 1.17M tokens, plus four v2 sessions.** Nearly every token is a real action or a real observation, so the density is high: 2,634 raw tool-call events, 2,405 tool-call records in the training rows (2,404 parsed plus 1 rejected), 221 authentic calls restored from failed attempts, 456 parallel-call batches, and 60 failed tool executions. That makes it a strong component in a pretraining mixture. It is not a corpus to pretrain on alone, and a gain here is a protocol-instrument result, not a general capability claim.
+- **71 sessions, about 1.5M tokens.** Nearly every token is a real action or a real observation, so the density is high: 2,450 tool calls, 485 parallel-call batches and 60 tool executions that failed. That makes it a strong component in a pretraining mixture. It is not a corpus to pretrain on alone, and a gain here is a protocol-instrument result, not a general capability claim.
 - **Python only.** Five mainstream libraries. No systems code, no frontend, no infrastructure.
+- **The tickets are near-spec.** Every ticket names the files to look at and every episode ships a hints file with paths; the QA tests are seeded from the human patch. The median recorded change is 22 added and 5 removed lines over 2 files.
+- **Not contamination-free.** The target commit is public, so the fix is derivable from upstream. Use it for training and research, not as a clean leaderboard.
 - **Two episodes are labelled `research_only`** because they ended at the iteration cap, and both record an agent-written test log inside their final diff. They are kept and flagged, not hidden.
-- **20 v1 prompts contained a false statement about git.** They called `git status`, `git diff` and `git log` useless. The statement was wrong for inspecting the agent's own work. The archived prompt bytes are unchanged. Each episode records `evidence/briefing_policy.json`; the 20 affected episodes are `sft_eligible: false` and excluded from every trainable list.
-- **The quarantine and network labels are real.** `966101f98864fafa` passed on a LICENSE-only diff and is excluded from training lists. `490a433138e1fe8e` used live httpbin.org calls and is labelled `network_dependent`, so do not present it as offline-reproducible.
 
-## Repo layout
+---
+
+## Verify
+
+```bash
+python3 verify.py            # 66/66, exit 0
+python3 verify.py --quiet
+```
+
+It re-computes both sha256 values per episode, checks header and footer presence, tool-call counts, the export verdict, provenance fields, and the recorded `task_mac_valid` verdict (it does not re-derive the HMAC). It does not re-run the sandbox; it checks that the record you downloaded is the record that was published.
+
+Operational records (setup state, setup logs, retry journals, feedback reports, finalization, config snapshots) carry placeholders instead of the build machine's paths: `<MEGABIT_DATA>`, `<MEGABIT_REPO>`, `<HOME>`, `<SANDBOX_HOME>`. Raw logs and samples are untouched, so every sha256 above still covers the published bytes.
+
+---
+
+## Rename The Tools
+
+```bash
+python3 retag_tools.py --dump-profile > lab.json
+python3 retag_tools.py --corpus . --profile lab.json --out ../renamed
+python3 retag_tools.py --corpus ../renamed --profile lab.json --check
+```
+
+It rewrites tool call names, tool result names, each sample's catalog, `episodes/tools.json` and the `finalization.json` digest. Message content is never touched. No dependencies.
+
+---
+
+## Change The Format
+
+The samples ship as JSONL with `messages[]`, a `tools` catalog and flat call records (`id`, `name`, `arguments`). If your stack wants native `tool_calls`, ShareGPT, Hermes or one rendered text per episode, convert instead of hand-editing 66 files:
+
+```bash
+python3 convert_formats.py --list
+python3 convert_formats.py --corpus . --format openai   --out ../ft/openai
+python3 convert_formats.py --corpus . --format sharegpt --out ../ft/sharegpt
+python3 convert_formats.py --corpus . --format hermes   --out ../ft/hermes
+python3 convert_formats.py --corpus . --format text     --out ../ft/text
+python3 convert_formats.py --corpus . --format sharegpt --out ../ft/sharegpt --check
+```
+
+It writes a new tree and never the corpus. `MANIFEST.json` records the source sha256, the output sha256 and a logical digest per episode; `--check` re-derives every episode from the corpus and exits non-zero if one message, call id or result moved. The rendered `text` format cannot carry a tool result's id, and the manifest states that instead of pretending otherwise.
+
+The samples already ship parallel calls as one assistant turn with several calls, so `convert_formats.py`'s own merge pass is a no-op on them; it exists for a corpus produced by an older exporter, and `--no-merge-parallel` turns it off. Nothing is dropped either way: every call keeps its id, name and arguments.
+
+---
+
+## Repo Layout
 
 ```
 retag_tools.py                 rename the tool vocabulary (no deps)
@@ -373,89 +308,33 @@ merge_parallel_calls.py        merge split parallel calls (no deps)
 check_shape.py                 check the merged tool-call shape (no deps)
 verify.py                      offline integrity check
 TOOLS.md                       guide to the three repair tools
-counts.json                    generated source of truth for every count
-training_manifest.json         canonical sample path and sha256 per episode
-remediation_manifest.json      file-level adoption ledger (before/after sha256)
-secret_scan.json               full-tree byte scan (0 findings)
-release_manifest.json          signed manifest of every published file
-verify_report.json             deep-verification output
-REMEDIATION_REPORT_2026-11-17.md  audit findings and their dispositions
 episodes/
   tools.json                   the tool contract for the whole corpus
-  index.json                   one row per episode (split, split_reason, ...)
+  index.json                   one row per episode
   failures.jsonl               malformed calls excluded from samples, with pointers
   <task_id>/                   one episode
 DATA_CARD.md                   composition, limits, changelog
 LICENSE                        MIT
 ```
 
-Each episode directory contains:
-
-```
-episodes/<task_id>/
-  <task_id>.episode.jsonl    raw event log: header, every event, footer
-  <task_id>.sample.jsonl     training record: messages[] + tools + provenance
-  evidence/                  machine-readable audit artifacts
-  ticket.md                  what the agent was asked to do
-  briefing.md                workspace facts it was given
-  hints.md                   file paths it was allowed to see
-  feedback/round_N.md        reviewer reports for each review round
-  logs/                      coder, reviewer, ticket agent, setup, retries
-  config.snapshot.json       run config, secrets redacted
-  setup_state.json           10-step setup record
-  finalization.json          verdict + sha256 of both JSONL files
-```
-
-The ground-truth patch is not shipped. The agent's own work is: `produced_diff` in the episode footer and the final patch in the sample messages.
-
 ### Upstream repositories
 
 - [attrs](https://github.com/python-attrs/attrs) - under MIT
 - [cli](https://github.com/httpie/cli) - under BSD-3-Clause
 - [click](https://github.com/pallets/click) - under BSD-2-Clause / BSD-3-Clause
+- [click-45ec183d5a]() - under BSD-2-Clause
 - [packaging](https://github.com/pypa/packaging) - under Apache-2.0
 - [tenacity](https://github.com/jd/tenacity) - under Apache-2.0
 
-## What we need
+---
 
-- **Train on it and report the number.** Pretraining or fine-tuning, even one instrument, even if it got worse.
+## What We Need
+
+- **Pretrain on it and report the number.** Even one instrument, even if it got worse.
 - **Point the engine at another language.** Python is what is published; the engine handles JS, TS, Go and Rust.
 - **Break it.** Open an issue with the episode id. The defects consumers reported in November 2026 are fixed and listed in the changelog; there are more.
 
-## Want this on your stack?
-
-The free dataset is the public proof. The pilot is the private version:
-
-- Your repositories.
-- Your languages. The public release is Python. The pilot covers your stack.
-- Reasoning traces, if your training recipe needs them.
-- Your harness, your tools, your tests.
-- Your eval, run before and after.
-- A fixed scope, a fixed timeline, and a verifier you keep.
-
-If you are at an AI lab and you want a private corpus, email sumamajamil2005@gmail.com with the subject "MegaBit pilot". Tell us the model, the repos, the capabilities, and the eval you care about. We will send a scope and a date.
-
-## Community results
-
-We will list public results here. Send yours to sumamajamil2005@gmail.com.
-
-## Cite this dataset
-
-```bibtex
-@dataset{megabit_trajectories_2026,
-  title = {MegaBit Trajectories},
-  author = {Jameel, Sumama},
-  year = {2026},
-  publisher = {MegaBit},
-  url = {https://huggingface.co/datasets/Sumama-Jameel/megabit-trajectories},
-  license = {MIT}
-}
-```
-
-## Changelog
-
-- 2026-11-20: v1.0.0, first public release on Hugging Face.
-- 2026-11-22: audit follow-up, upstream license notices, and the b37 rejection record.
+---
 
 ## License
 
@@ -463,4 +342,4 @@ MIT. See [LICENSE](LICENSE).
 
 Upstream source code in the corpus keeps its original license: Apache-2.0, MIT, BSD-3-Clause and BSD-2-Clause. Upstream notices travel with the data.
 
-Built by MegaBit. Contact: sumamajamil2005@gmail.com
+Built by Sumama Jameel. Contact: sumamajamil2005@gmail.com

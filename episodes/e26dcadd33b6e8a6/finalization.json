@@ -1,0 +1,42 @@
+{
+  "attempt_segments": [
+    {
+      "degenerate": false,
+      "included": false,
+      "index": 0,
+      "session_id": "a746fcaba6a041ca838a96d260a9ab68",
+      "superseded_by": 1,
+      "tests_passed": true,
+      "tool_calls": 68
+    },
+    {
+      "degenerate": false,
+      "included": true,
+      "index": 1,
+      "session_id": "a746fcaba6a041ca838a96d260a9ab68",
+      "tests_passed": true,
+      "tool_calls": 46
+    }
+  ],
+  "export_committed": true,
+  "outcome": "valid",
+  "raw_path": "<MEGABIT_DATA>/episodes/e26dcadd33b6e8a6/e26dcadd33b6e8a6.episode.jsonl",
+  "raw_sha256": "889fde4db8d1512fb10366522c474f226af74e13ac45f3c0c04c9a6481b37754",
+  "reexported_at": "2026-12-01T07:06:37Z",
+  "review_rounds": 2,
+  "sample_path": "<MEGABIT_DATA>/episodes/e26dcadd33b6e8a6/e26dcadd33b6e8a6.sample.jsonl",
+  "sample_sha256": "781edabac991ebb9f8d63fa47d8eb84cbbeb035e686315eedf2e125ff905336b",
+  "schema": 1,
+  "segment": {
+    "degenerate": false,
+    "segments": 2,
+    "selected_segment": 1,
+    "tests_passed": true,
+    "tool_calls": 46
+  },
+  "session_id": "a746fcaba6a041ca838a96d260a9ab68",
+  "task_id": "e26dcadd33b6e8a6",
+  "tests_passed": true,
+  "tests_ran": true,
+  "tool_calls": 46
+}
