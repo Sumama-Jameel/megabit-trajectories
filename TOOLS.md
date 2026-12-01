@@ -38,8 +38,8 @@ arguments. `convert_formats.py` maps a kept call to an honest text note in
 OpenAI format so a strict chat loader never crashes on the broken JSON.
 
 `training_manifest.json` names the canonical training file and sha256 for all
-70 episodes, and `verify.py` checks those checksums. Old readers that glob
-`*.sample.jsonl` now see exactly 70 samples.
+72 episodes, and `verify.py` checks those checksums. Old readers that glob
+`*.sample.jsonl` now see exactly 72 samples.
 
 ---
 

@@ -1,0 +1,104 @@
+{
+  "agent_egress_relaxed": true,
+  "canonical_context": "round:1",
+  "canonical_run_ids": [
+    "90685850d1bbbac5",
+    "e64314a1560d64bf",
+    "9aaeed956f0f84e1"
+  ],
+  "fields_complete": false,
+  "green": true,
+  "image": null,
+  "image_digest": null,
+  "legacy_harness": true,
+  "missing_fields": [
+    "diff_sha256",
+    "env_hash",
+    "finished_at",
+    "output_sha256",
+    "round_id",
+    "started_at",
+    "test_plan_sha256"
+  ],
+  "required_test_hosts": [
+    "1.0.post",
+    "2bcu130-py3-none-any.whl",
+    "bitbucket.org",
+    "everything.metadata",
+    "example.com",
+    "foo.com",
+    "git.example.com",
+    "github.com",
+    "local.version.label",
+    "nex3.medium.com",
+    "packaging.markers.invalidmarker",
+    "packaging.requirements.invalidrequirement",
+    "pylock.spec-example.toml",
+    "readthedocs.org",
+    "v.an",
+    "v.devn",
+    "v.postn",
+    "v.pren",
+    "www.example.com"
+  ],
+  "run_count": 3,
+  "runs": [
+    {
+      "cmd": "python -m pytest",
+      "exit": 0,
+      "kind": "substantive",
+      "missing_fields": [
+        "started_at",
+        "finished_at",
+        "output_sha256",
+        "diff_sha256",
+        "round_id",
+        "test_plan_sha256",
+        "env_hash"
+      ],
+      "run_id": "ff02e62330c4d610",
+      "run_id_derived": true,
+      "sequence": 1,
+      "timed_out": false
+    },
+    {
+      "cmd": "python -m pytest",
+      "exit": 0,
+      "kind": "substantive",
+      "missing_fields": [
+        "started_at",
+        "finished_at",
+        "output_sha256",
+        "diff_sha256",
+        "round_id",
+        "test_plan_sha256",
+        "env_hash"
+      ],
+      "run_id": "9977c7b5705b0987",
+      "run_id_derived": true,
+      "sequence": 2,
+      "timed_out": false
+    },
+    {
+      "cmd": "python -m pytest",
+      "exit": 0,
+      "kind": "substantive",
+      "missing_fields": [
+        "started_at",
+        "finished_at",
+        "output_sha256",
+        "diff_sha256",
+        "round_id",
+        "test_plan_sha256",
+        "env_hash"
+      ],
+      "run_id": "d2f16d53b8d1a4ba",
+      "run_id_derived": true,
+      "sequence": 3,
+      "timed_out": false
+    }
+  ],
+  "schema": 1,
+  "source": "legacy_retry_journal",
+  "three_sequential_passes": true
+}

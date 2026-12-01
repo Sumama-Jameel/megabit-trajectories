@@ -1,0 +1,33 @@
+{"attempt": 1, "kind": "ticket_attempt", "retry_feedback_chars": 0, "role": "ticket_gen", "ts": 1791270698.1868622}
+{"attempt": 1, "detail": "", "failure_kind": "clean_done", "kind": "retry", "phase": "invoke", "return_code": 0, "role": "ticket_gen", "session_id": "", "ts": 1791270827.9707005}
+{"attempt": 1, "kind": "retry_success", "role": "ticket_gen", "session_id": "", "ts": 1791270827.9708593}
+{"kind": "package_metadata", "skip": "dynamic version", "ts": 1791270853.9952304}
+{"hosts": ["1.0.post", "2bcu130-py3-none-any.whl", "bitbucket.org", "everything.metadata", "example.com", "foo.com", "git.example.com", "github.com", "local.version.label", "nex3.medium.com", "packaging.markers.invalidmarker", "packaging.requirements.invalidrequirement", "pylock.spec-example.toml", "readthedocs.org", "v.an", "v.devn", "v.postn", "v.pren", "www.example.com"], "kind": "required_test_hosts", "ts": 1791270869.9250503}
+{"count": 1, "kind": "pipeline_artifacts_dropped", "paths": [".megabit_tmp/prefetch_light.log"], "ts": 1791271369.5597265}
+{"kind": "agent_egress_relaxed", "mode": "github-block", "reason": "seeded tests call external hosts", "ts": 1791271381.6172757}
+{"kind": "sleep_schedule_effective", "schedule": [10.0, 20.0, 40.0, 60.0, 60.0], "ts": 1791271383.8223443}
+{"attempts_completed": 0, "conversations": 0, "egress_hits": 0, "egress_taint": 0, "events": 0, "kind": "entry_evidence", "malformed_arg_results": 0, "malformed_tool_args": 0, "rounds_completed": 0, "source": "memory", "tests_passed": null, "tests_ran": false, "tool_calls": 0, "ts": 1791271383.8290207}
+{"attempt": 1, "detail": "", "failure_kind": "clean_done", "kind": "retry", "phase": "invoke", "return_code": 0, "role": "coder", "session_id": "5a2d4040c5e94306bcb4a308dbbfdf51", "ts": 1791272152.663143}
+{"attempt": 1, "kind": "retry_success", "role": "coder", "session_id": "5a2d4040c5e94306bcb4a308dbbfdf51", "ts": 1791272152.66337}
+{"kind": "evidence_from_log", "malformed_lines": 0, "non_json_lines": 0, "reason": "durable evidence source", "ts": 1791272153.259924}
+{"attempt": 1, "from_tool_results": 1, "kind": "malformed_tool_args", "total": 1, "ts": 1791272153.2840064}
+{"attempt": 1, "evidence_source": "log", "evidence_truncated": false, "kind": "coder_attempt_completed", "n_tool_calls": 32, "session_id": "5a2d4040c5e94306bcb4a308dbbfdf51", "similarity": 0.928, "tests_passed": false, "tests_ran": true, "ts": 1791272153.2846377}
+{"commands": ["python -m pytest"], "context": "attempt:1", "kind": "harness_test_runs", "reason": null, "runs": [{"cmd": "python -m pytest", "exit": 0, "kind": "substantive", "timed_out": false}], "ts": 1791272251.7916377}
+{"attempt": 1, "kind": "agent_evidence_deficit", "problems": ["detect_final_test_result=False (need True)"], "ts": 1791272251.796672}
+{"attempt": 1, "detail": "done with no write event", "failure_kind": "no_write", "kind": "retry", "phase": "invoke", "return_code": 0, "role": "coder", "session_id": "5a2d4040c5e94306bcb4a308dbbfdf51", "ts": 1791272334.7489355}
+{"attempt": 1, "kind": "heartbeat", "role": "coder", "session_id": "5a2d4040c5e94306bcb4a308dbbfdf51", "ts": 1791272334.7496052}
+{"attempt": 2, "detail": "done with no write event", "failure_kind": "no_write", "kind": "retry", "phase": "invoke", "return_code": 0, "role": "coder", "session_id": "5a2d4040c5e94306bcb4a308dbbfdf51", "ts": 1791272425.8459015}
+{"attempt": 2, "kind": "heartbeat", "role": "coder", "session_id": "5a2d4040c5e94306bcb4a308dbbfdf51", "ts": 1791272425.846518}
+{"attempt": 3, "detail": "", "failure_kind": "clean_done", "kind": "retry", "phase": "invoke", "return_code": 0, "role": "coder", "session_id": "5a2d4040c5e94306bcb4a308dbbfdf51", "ts": 1791272686.6394362}
+{"attempt": 3, "kind": "retry_success", "role": "coder", "session_id": "5a2d4040c5e94306bcb4a308dbbfdf51", "ts": 1791272686.639796}
+{"attempt": 2, "from_tool_results": 1, "kind": "malformed_tool_args", "total": 1, "ts": 1791272687.1450427}
+{"attempt": 2, "evidence_source": "log", "evidence_truncated": false, "kind": "coder_attempt_completed", "n_tool_calls": 39, "session_id": "5a2d4040c5e94306bcb4a308dbbfdf51", "similarity": 0.928, "tests_passed": true, "tests_ran": true, "ts": 1791272687.145513}
+{"commands": ["python -m pytest"], "context": "attempt:2", "kind": "harness_test_runs", "reason": null, "runs": [{"cmd": "python -m pytest", "exit": 0, "kind": "substantive", "timed_out": false}], "ts": 1791272751.1725326}
+{"commands": ["python -m pytest"], "context": "round:1", "kind": "harness_test_runs", "reason": null, "runs": [{"cmd": "python -m pytest", "exit": 0, "kind": "substantive", "timed_out": false}, {"cmd": "python -m pytest", "exit": 0, "kind": "substantive", "timed_out": false}, {"cmd": "python -m pytest", "exit": 0, "kind": "substantive", "timed_out": false}], "ts": 1791272939.5915043}
+{"attempt": 1, "detail": "", "failure_kind": "clean_done", "kind": "retry", "phase": "invoke", "return_code": 0, "role": "reviewer", "session_id": "", "ts": 1791273058.604817}
+{"attempt": 1, "kind": "retry_success", "role": "reviewer", "session_id": "", "ts": 1791273058.604948}
+{"kind": "reviewer_role_files_swept", "removed": ["/home/sumama/Private/MegaBit/megabit-data/episodes/af381a10e779f1a2/.coder_view/.reviewer.config.json", "/home/sumama/Private/MegaBit/megabit-data/episodes/af381a10e779f1a2/.coder_view/.reviewer.appendix.md"], "round_no": 1, "ts": 1791273058.605529, "when": "after_round"}
+{"kind": "export_sample_withheld", "reason": "no_test_evidence_in_selected_segment: detect_final_test_result=False (need True)", "segment": {"degenerate": false, "segments": 4, "selected_segment": 0, "tests_passed": false, "tool_calls": 32}, "task_id": "af381a10e779f1a2", "ts": 1791273059.9667723}
+{"changes": [{"evidence": "license files at base_commit 902ca322a745", "field": "license", "new": "Apache-2.0", "old": ""}, {"evidence": "final done event of the shipped segment", "field": "terminal", "new": "final_answer", "old": ""}], "kind": "provenance_relabel", "raw_sha256": "f6b315f01eada6f496183c16dbac507a2ca6269de36c82d10893bcb8e131b221", "sample_sha256": "", "task_id": "af381a10e779f1a2", "ts": 1792165056.6817358}
+{"kind": "config_snapshot_preserved", "task_id": "af381a10e779f1a2", "ts": 1796115439.4007282}
+{"kind": "export_recommitted", "raw_sha256": "651a49a74e56e290eac5a3b18b93b2221d945ed3183bb202247f40936794d21c", "sample_path": "/home/sumama/Private/MegaBit/megabit-data/episodes/af381a10e779f1a2/af381a10e779f1a2.sample.jsonl", "segment": {"degenerate": false, "segments": 4, "selected_segment": 0, "tests_passed": true, "tool_calls": 32}, "task_id": "af381a10e779f1a2", "ts": 1796115443.2430282, "withheld_reason": "no_test_evidence_in_selected_segment: detect_final_test_result=False (need True)"}
