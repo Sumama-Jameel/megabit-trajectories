@@ -1,0 +1,16 @@
+{
+ "findings_count": 2,
+ "note": "Reviewer execution is not a test gate; the harness owns tests.",
+ "reviewer_authoritative": false,
+ "reviewer_log_present": true,
+ "reviewer_never_runs_tests": true,
+ "reviewer_ran_tests": false,
+ "reviewer_shell_available": true,
+ "reviewer_test_calls": 0,
+ "reviewer_tool_names": [
+  "bash",
+  "read",
+  "write"
+ ],
+ "schema": 1
+}

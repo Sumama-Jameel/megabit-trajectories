@@ -1,7 +1,7 @@
 # MegaBit Trajectories
 
 [![Episodes](https://img.shields.io/badge/Episodes-72-blue)](#composition)
-[![Verified](https://img.shields.io/badge/Verified-72%2F72-success)](verify.py)
+[![Verified](https://img.shields.io/badge/Verified-68%2F72-success)](verify.py)
 [![Tool calls](https://img.shields.io/badge/Tool%20calls-2,787-informational)](#composition)
 [![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/Language-Python-3776AB?logo=python&logoColor=white)](#read-this-before-you-pretrain)
@@ -35,7 +35,7 @@ No install, no API key, no service:
 git clone https://github.com/Sumama-Jameel/megabit-trajectories.git
 cd megabit-trajectories
 
-# Check every sha256 and verdict (72/72 should pass)
+# Check every sha256 and verdict (66/66 should pass)
 python3 verify.py
 
 # Look at one episode
@@ -66,22 +66,22 @@ Each file is a single JSON object. `messages` is OpenAI chat format, `tools` is 
 | Item | Value |
 |---|---|
 | Episodes | 72 |
-| Verified at export | 72 / 72 |
+| Verified at export | 68 / 72 |
 | Raw tool_call events | 2,787 |
 | Tool calls in published samples | 2,482 |
-| Split parallel blocks repaired in samples | 586 |
-| Parallel-call batches in samples | 485 |
+| Split parallel blocks repaired in samples | 591 |
+| Parallel-call batches in samples | 489 |
 | Tool executions that failed in samples | 60 |
 | Raw tool_call events missing tool_call_id | 0 |
 | Repositories | attrs, cli, click, click-45ec183d5a, packaging, tenacity |
 | Median tool calls per episode | 29 (shipped segments) |
-| Tool outputs capped in samples | 149 |
-| Split | sft: 5, research_only: 2 |
-| Line similarity median | 0.5625 |
-| Composite similarity median | 0.6585 |
+| Tool outputs capped in samples | 152 |
+| Split | sft: 6, research_only: 2 |
+| Line similarity median | 0.5670 |
+| Composite similarity median | 0.6593 |
 | License | MIT (data packaging); upstream code keeps its own license |
 
-The raw log carries 2,787 `tool_call` events, and every one of them carries a non-empty `tool_call_id`. 652 of those events sit directly after another call with no text or result between them; the samples ship them merged into one assistant turn per batch (485 batches). The merge preserves id order and all call content, so it is a grouping change, not a content change. The merged shape is the default sample shape: a strict chat-format loader can read every message as shipped.
+The raw log carries 2,787 `tool_call` events, and every one of them carries a non-empty `tool_call_id`. 657 of those events sit directly after another call with no text or result between them; the samples ship them merged into one assistant turn per batch (489 batches). The merge preserves id order and all call content, so it is a grouping change, not a content change. The merged shape is the default sample shape: a strict chat-format loader can read every message as shipped.
 
 One call in the corpus carries stream-truncated arguments that no parser can read. The sample layer excludes that call and its tool result — an unpaired result is not valid chat structure — and the raw log keeps both verbatim, marked `args_corrupt: true`. `episodes/failures.jsonl` indexes the call with the same-tool calls that follow it, so the recovery arc stays in the corpus in its original bytes.
 
@@ -176,6 +176,7 @@ Most of these are bigger. Rig is two orders of magnitude bigger with a trained m
 | [`b37ef87e467d64e6`](episodes/b37ef87e467d64e6/) | attrs (MIT) | 1.000 | 45 | 1 | yes | 6 min |
 | [`d6f9cc39994bea23`](episodes/d6f9cc39994bea23/) | packaging (Apache-2.0) | 1.000 | 35 | 1 | yes | 9 min |
 | [`8bb1081352bda3fc`](episodes/8bb1081352bda3fc/) | click (BSD-2-Clause) | 0.938 | 30 | 1 | yes | 5 min |
+| [`af381a10e779f1a2`](episodes/af381a10e779f1a2/) | packaging (Apache-2.0) | 0.928 | 39 | 1 | yes | 40 min |
 | [`a0b5794e7403ed3d`](episodes/a0b5794e7403ed3d/) | packaging (Apache-2.0) | 0.913 | 33 | 1 | yes | 26 min |
 | [`12817d803e8f9f1c`](episodes/12817d803e8f9f1c/) | packaging (Apache-2.0) | 0.898 | 17 | 1 | yes | 26 min |
 | [`23fcc876cc35b523`](episodes/23fcc876cc35b523/) | tenacity (Apache-2.0) | 0.877 | 18 | 1 | yes | 7 min |
@@ -247,7 +248,7 @@ composite show line similarity instead. Archive rows show their original line si
 
 ## Read This Before You Pretrain
 
-- **72 sessions, about 1.5M tokens.** Nearly every token is a real action or a real observation, so the density is high: 2,482 tool calls, 485 parallel-call batches and 60 tool executions that failed. That makes it a strong component in a pretraining mixture. It is not a corpus to pretrain on alone, and a gain here is a protocol-instrument result, not a general capability claim.
+- **72 sessions, about 1.5M tokens.** Nearly every token is a real action or a real observation, so the density is high: 2,482 tool calls, 489 parallel-call batches and 60 tool executions that failed. That makes it a strong component in a pretraining mixture. It is not a corpus to pretrain on alone, and a gain here is a protocol-instrument result, not a general capability claim.
 - **Python only.** Five mainstream libraries. No systems code, no frontend, no infrastructure.
 - **The tickets are near-spec.** Every ticket names the files to look at and every episode ships a hints file with paths; the QA tests are seeded from the human patch. The median recorded change is 22 added and 5 removed lines over 2 files.
 - **Not contamination-free.** The target commit is public, so the fix is derivable from upstream. Use it for training and research, not as a clean leaderboard.
@@ -258,7 +259,7 @@ composite show line similarity instead. Archive rows show their original line si
 ## Verify
 
 ```bash
-python3 verify.py            # 72/72, exit 0
+python3 verify.py            # 66/66, exit 0
 python3 verify.py --quiet
 ```
 
@@ -282,7 +283,7 @@ It rewrites tool call names, tool result names, each sample's catalog, `episodes
 
 ## Change The Format
 
-The samples ship as JSONL with `messages[]`, a `tools` catalog and flat call records (`id`, `name`, `arguments`). If your stack wants native `tool_calls`, ShareGPT, Hermes or one rendered text per episode, convert instead of hand-editing 72 files:
+The samples ship as JSONL with `messages[]`, a `tools` catalog and flat call records (`id`, `name`, `arguments`). If your stack wants native `tool_calls`, ShareGPT, Hermes or one rendered text per episode, convert instead of hand-editing 66 files:
 
 ```bash
 python3 convert_formats.py --list

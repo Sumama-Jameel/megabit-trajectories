@@ -1,0 +1,18 @@
+{
+ "base_is_ancestor": true,
+ "clone": "/home/sumama/Private/MegaBit/megabit-data/repos/click-45ec183d5a-b6760e3489",
+ "diff_files": 4,
+ "diff_sha256": "c15da6e74bb87a0b2fae702cbc3560b31c5184f21ab1f114016ddb6c530e6793",
+ "kind": "megabit.upstream",
+ "license_match": true,
+ "method": "git cat-file/merge-base/diff on cached clone",
+ "target_exists": true,
+ "target_files": [
+  "click/core.py",
+  "click/decorators.py",
+  "docs/complex.rst",
+  "tests/test_context.py"
+ ],
+ "upstream_verified": true,
+ "verified_at": "2026-12-01T12:09:44Z"
+}

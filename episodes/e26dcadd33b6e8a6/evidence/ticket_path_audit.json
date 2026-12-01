@@ -1,0 +1,80 @@
+{
+ "base_commit": "1f49900db6416690a95829e25bce4b224cab9f73",
+ "diff1_tree_sha256": "32f4a165b0b06b0d02456f85758f7e3e61627ef09f583437299fda31295496ce",
+ "diff2_tree_sha256": "32f4a165b0b06b0d02456f85758f7e3e61627ef09f583437299fda31295496ce",
+ "episode_id": "e26dcadd33b6e8a6",
+ "forbidden_paths": [],
+ "hints": {
+  "allowed_path_count": 15,
+  "forbidden_path_count": 0,
+  "forbidden_paths": [],
+  "paths": [
+   {
+    "status": "allowed",
+    "token": "httpie/__main__.py"
+   },
+   {
+    "status": "allowed",
+    "token": "httpie/pretty.py"
+   },
+   {
+    "status": "allowed",
+    "token": "tests/tests.py"
+   },
+   {
+    "status": "allowed",
+    "token": "setup.py"
+   },
+   {
+    "status": "allowed",
+    "token": ".travis.yml"
+   },
+   {
+    "status": "allowed",
+    "token": "README.rst"
+   }
+  ],
+  "result": "pass",
+  "source": "hints.md",
+  "unknown_paths": []
+ },
+ "repo_dir": "/home/sumama/Private/MegaBit/megabit-data/repos/cli-212cc5c7c9",
+ "result": "pass",
+ "schema": 1,
+ "target_commit": "51aa0409e6cf82a96a0b4f616c6b41e1c5549fee",
+ "ticket": {
+  "allowed_path_count": 15,
+  "forbidden_path_count": 0,
+  "forbidden_paths": [],
+  "paths": [
+   {
+    "status": "allowed",
+    "token": "setup.py"
+   },
+   {
+    "status": "allowed",
+    "token": "httpie/__main__.py"
+   },
+   {
+    "status": "allowed",
+    "token": "httpie/pretty.py"
+   },
+   {
+    "status": "allowed",
+    "token": "tests/tests.py"
+   },
+   {
+    "status": "allowed",
+    "token": ".travis.yml"
+   },
+   {
+    "status": "allowed",
+    "token": "README.rst"
+   }
+  ],
+  "result": "pass",
+  "source": "ticket.md",
+  "unknown_paths": []
+ },
+ "unknown_paths": []
+}

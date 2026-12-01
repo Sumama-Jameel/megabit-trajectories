@@ -1,0 +1,20 @@
+{
+ "base_is_ancestor": true,
+ "clone": "/home/sumama/Private/MegaBit/megabit-data/repos/cli-212cc5c7c9",
+ "diff_files": 6,
+ "diff_sha256": "a0e66a64e1f884d32de4e791658d8396a061c47c06567289c82a5114ca60c8b3",
+ "kind": "megabit.upstream",
+ "license_match": true,
+ "method": "git cat-file/merge-base/diff on cached clone",
+ "target_exists": true,
+ "target_files": [
+  ".travis.yml",
+  "README.rst",
+  "httpie/__main__.py",
+  "httpie/pretty.py",
+  "setup.py",
+  "tests/tests.py"
+ ],
+ "upstream_verified": true,
+ "verified_at": "2026-12-01T12:09:44Z"
+}

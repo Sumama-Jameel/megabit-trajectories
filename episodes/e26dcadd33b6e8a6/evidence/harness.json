@@ -1,0 +1,84 @@
+{
+ "agent_egress_relaxed": false,
+ "canonical_context": "round:2",
+ "canonical_run_ids": [
+  "d20311480e610a99",
+  "7af77d18f4134ee5",
+  "b2ee0e315701249f"
+ ],
+ "fields_complete": false,
+ "green": true,
+ "image": null,
+ "image_digest": null,
+ "legacy_harness": true,
+ "missing_fields": [
+  "diff_sha256",
+  "env_hash",
+  "finished_at",
+  "output_sha256",
+  "round_id",
+  "started_at",
+  "test_plan_sha256"
+ ],
+ "required_test_hosts": [],
+ "run_count": 3,
+ "runs": [
+  {
+   "cmd": "python -m pytest ",
+   "exit": 0,
+   "kind": "substantive",
+   "missing_fields": [
+    "started_at",
+    "finished_at",
+    "output_sha256",
+    "diff_sha256",
+    "round_id",
+    "test_plan_sha256",
+    "env_hash"
+   ],
+   "run_id": "5db41633562db38f",
+   "run_id_derived": true,
+   "sequence": 1,
+   "timed_out": false
+  },
+  {
+   "cmd": "python -m pytest ",
+   "exit": 0,
+   "kind": "substantive",
+   "missing_fields": [
+    "started_at",
+    "finished_at",
+    "output_sha256",
+    "diff_sha256",
+    "round_id",
+    "test_plan_sha256",
+    "env_hash"
+   ],
+   "run_id": "098278d14f32706f",
+   "run_id_derived": true,
+   "sequence": 2,
+   "timed_out": false
+  },
+  {
+   "cmd": "python -m pytest ",
+   "exit": 0,
+   "kind": "substantive",
+   "missing_fields": [
+    "started_at",
+    "finished_at",
+    "output_sha256",
+    "diff_sha256",
+    "round_id",
+    "test_plan_sha256",
+    "env_hash"
+   ],
+   "run_id": "a426dfb5d61f2912",
+   "run_id_derived": true,
+   "sequence": 3,
+   "timed_out": false
+  }
+ ],
+ "schema": 1,
+ "source": "legacy_retry_journal",
+ "three_sequential_passes": true
+}

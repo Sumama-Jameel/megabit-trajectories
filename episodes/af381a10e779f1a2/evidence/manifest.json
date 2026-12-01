@@ -1,0 +1,341 @@
+{
+ "attempts": [
+  {
+   "degenerate": false,
+   "included": true,
+   "index": 0,
+   "session_id": "5a2d4040c5e94306bcb4a308dbbfdf51",
+   "tests_passed": true,
+   "tool_calls": 32
+  },
+  {
+   "degenerate": false,
+   "included": false,
+   "index": 1,
+   "session_id": "5a2d4040c5e94306bcb4a308dbbfdf51",
+   "superseded_by": 0,
+   "tests_passed": true,
+   "tool_calls": 1
+  },
+  {
+   "degenerate": false,
+   "included": false,
+   "index": 2,
+   "session_id": "5a2d4040c5e94306bcb4a308dbbfdf51",
+   "superseded_by": 0,
+   "tests_passed": true,
+   "tool_calls": 1
+  },
+  {
+   "degenerate": false,
+   "included": false,
+   "index": 3,
+   "session_id": "5a2d4040c5e94306bcb4a308dbbfdf51",
+   "superseded_by": 0,
+   "tests_passed": true,
+   "tool_calls": 5
+  }
+ ],
+ "briefing_policy": {
+  "briefing_sha256": "a567179a5631859b4fa1c76ceabe08e75923d20f1668526ccd958a3b5b54b1e7",
+  "git_guidance": "correct",
+  "policy_version": "2026-11-19",
+  "schema": 1,
+  "sft_eligible": true,
+  "source": "derived_from_briefing"
+ },
+ "calls": {
+  "failure_recovery_tool_calls": 6,
+  "jargon_tool_calls": 0,
+  "missing_tool_calls": 7,
+  "raw_tool_calls": 39,
+  "rejection_example_calls": 0,
+  "restored_tool_calls": 6,
+  "sample_tool_calls": 32,
+  "unresolved_tool_calls": 0
+ },
+ "diff_score": {
+  "components": {
+   "composite_v1": 0.5371,
+   "file_overlap": 0.5,
+   "hunk_containment": 0.7439,
+   "line_similarity": 0.4422,
+   "source_file_overlap": 1.0,
+   "token_similarity": 0.6327
+  },
+  "files": {
+   "produced": [
+    "src/packaging/tags.py"
+   ],
+   "produced_source": [
+    "src/packaging/tags.py"
+   ],
+   "target": [
+    "src/packaging/tags.py",
+    "tests/test_tags.py"
+   ],
+   "target_source": [
+    "src/packaging/tags.py"
+   ]
+  },
+  "license_only": false,
+  "produced_has_source": true,
+  "score": 0.6028,
+  "source_change": true,
+  "source_file_overlap": 1.0,
+  "target_has_source": true,
+  "test_only_target": false,
+  "unchanged": false,
+  "version": "v2",
+  "weights": {
+   "file_overlap": 0.15000000000000002,
+   "hunk_containment": 0.10000000000000002,
+   "line_similarity": 0.4000000000000001,
+   "source_file_overlap": 0.15000000000000002,
+   "token_similarity": 0.20000000000000004
+  }
+ },
+ "episode_id": "af381a10e779f1a2",
+ "harness_tests": {
+  "agent_egress_relaxed": true,
+  "canonical_context": "round:1",
+  "canonical_run_ids": [
+   "90685850d1bbbac5",
+   "e64314a1560d64bf",
+   "9aaeed956f0f84e1"
+  ],
+  "fields_complete": false,
+  "green": true,
+  "image": null,
+  "image_digest": null,
+  "legacy_harness": true,
+  "missing_fields": [
+   "diff_sha256",
+   "env_hash",
+   "finished_at",
+   "output_sha256",
+   "round_id",
+   "started_at",
+   "test_plan_sha256"
+  ],
+  "required_test_hosts": [],
+  "run_count": 3,
+  "runs": [
+   {
+    "cmd": "python -m pytest",
+    "exit": 0,
+    "kind": "substantive",
+    "missing_fields": [
+     "started_at",
+     "finished_at",
+     "output_sha256",
+     "diff_sha256",
+     "round_id",
+     "test_plan_sha256",
+     "env_hash"
+    ],
+    "run_id": "ff02e62330c4d610",
+    "run_id_derived": true,
+    "sequence": 1,
+    "timed_out": false
+   },
+   {
+    "cmd": "python -m pytest",
+    "exit": 0,
+    "kind": "substantive",
+    "missing_fields": [
+     "started_at",
+     "finished_at",
+     "output_sha256",
+     "diff_sha256",
+     "round_id",
+     "test_plan_sha256",
+     "env_hash"
+    ],
+    "run_id": "9977c7b5705b0987",
+    "run_id_derived": true,
+    "sequence": 2,
+    "timed_out": false
+   },
+   {
+    "cmd": "python -m pytest",
+    "exit": 0,
+    "kind": "substantive",
+    "missing_fields": [
+     "started_at",
+     "finished_at",
+     "output_sha256",
+     "diff_sha256",
+     "round_id",
+     "test_plan_sha256",
+     "env_hash"
+    ],
+    "run_id": "d2f16d53b8d1a4ba",
+    "run_id_derived": true,
+    "sequence": 3,
+    "timed_out": false
+   }
+  ],
+  "schema": 1,
+  "source": "legacy_retry_journal",
+  "three_sequential_passes": true
+ },
+ "kind": "megabit.episode.manifest",
+ "plan": {
+  "applicable": true,
+  "confidence": 0.99,
+  "detected": true,
+  "detected_by": "deterministic",
+  "detector_version": "plan_detector_v1",
+  "evidence_event_ids": [
+   31
+  ],
+  "first_mutation_event_id": "43",
+  "first_mutation_index": 43,
+  "judge": null,
+  "needs_review": false,
+  "plan_created_at": "2026-10-06T07:29:26.950555835Z",
+  "reason": "non-empty todo plan before the first mutation",
+  "require_plan": true,
+  "schema": 1,
+  "signals": {
+   "todo_plan": true
+  },
+  "text_sha256": "db14275d815f89f09dbd77ed50bbac7bf7ef6e766ebbe89026763191f8d7dbad",
+  "todo_writes": 3
+ },
+ "provenance": {
+  "base_commit": "902ca322a745e135c3d49af5ab66eca4fce084c5",
+  "generator": "megabit",
+  "generator_version": "0.1.0",
+  "harness": "megabit-agent",
+  "license_spdx": "Apache-2.0",
+  "mode": "founder_flow",
+  "model": "deepseek-v4.1-flash:free",
+  "qa_tests_seeded": true,
+  "repo_name": "packaging",
+  "repo_url": "https://github.com/pypa/packaging",
+  "session_id": "5a2d4040c5e94306bcb4a308dbbfdf51",
+  "source_verified": true,
+  "source_verify_evidence": {
+   "base_commit": "902ca322a745e135c3d49af5ab66eca4fce084c5",
+   "base_exists": true,
+   "base_is_ancestor": true,
+   "clone": "packaging-5de5720acd",
+   "license_match": true,
+   "license_match_stored": true,
+   "license_recheck_why": "",
+   "repo_name": "packaging",
+   "target_commit": "f8630ea2b7c810de81841459dcdb481d5b7a1318",
+   "target_diff_sha256_match": true,
+   "target_exists": true,
+   "task_mac_recheck_status": null,
+   "task_mac_recheck_why": "task record unavailable; export-time verdict preserved",
+   "task_mac_rechecked": false,
+   "task_mac_valid": true,
+   "verified_at": "2026-12-01T12:28:21Z"
+  },
+  "source_verify_method": "git_reverified",
+  "source_verify_reason": "base/target commits, ancestry, target diff hash and license re-checked from git; task MAC NOT re-checked (export-time verdict True preserved)",
+  "target_commit": "f8630ea2b7c810de81841459dcdb481d5b7a1318",
+  "target_message": "refactor(tags): make _generic_abi and _cpython_abis iterators (#1347)",
+  "task_fingerprint": "sha256:6675bc3b8cca5a40dcd252666d93f7ef7d31b41359253af246910efbe718d9a7",
+  "task_id": "af381a10e779f1a2",
+  "task_mac_valid": true,
+  "ticket_summary": "# Getting the ABI tags makes the whole list before it gives me the first one\n\n## What happens now\nWhen I ask for the ABI tags from this project, the answer is handed back as one finished list. The who",
+  "verification_line_similarity": 0.9371,
+  "verification_passed": true
+ },
+ "quarantine": null,
+ "raw_path": "af381a10e779f1a2.episode.jsonl",
+ "raw_sha256": "651a49a74e56e290eac5a3b18b93b2221d945ed3183bb202247f40936794d21c",
+ "reasoning": {
+  "available": false,
+  "kind": "none",
+  "schema": 1,
+  "segments": [],
+  "sha256": null,
+  "source": "none",
+  "tokens": 0,
+  "unrecoverable": true
+ },
+ "remediation_version": "2026-11-17-r2",
+ "review": {
+  "findings_count": 1,
+  "note": "Reviewer execution is not a test gate; the harness owns tests.",
+  "reviewer_authoritative": false,
+  "reviewer_log_present": true,
+  "reviewer_never_runs_tests": true,
+  "reviewer_ran_tests": false,
+  "reviewer_shell_available": true,
+  "reviewer_test_calls": 0,
+  "reviewer_tool_names": [
+   "execute",
+   "grep",
+   "read",
+   "write"
+  ],
+  "schema": 1
+ },
+ "sample_path": "af381a10e779f1a2.sample.jsonl",
+ "sample_sha256": "d463371d2efcfe04d1253284bab4bef80bade8d6503e64c52a435e4f38633a12",
+ "schema_version": 2,
+ "splits": [
+  "sft"
+ ],
+ "supersedes": "af381a10e779f1a2",
+ "task_validity": {
+  "base_commit": "902ca322a745e135c3d49af5ab66eca4fce084c5",
+  "source_verified": true,
+  "target_commit": "f8630ea2b7c810de81841459dcdb481d5b7a1318",
+  "verification_passed": true
+ },
+ "ticket_paths": {
+  "base_commit": "902ca322a745e135c3d49af5ab66eca4fce084c5",
+  "diff1_tree_sha256": "694298300e587001c4f08c0420ed22412228363912e5d31c8daa0da074475e27",
+  "diff2_tree_sha256": "694298300e587001c4f08c0420ed22412228363912e5d31c8daa0da074475e27",
+  "episode_id": "af381a10e779f1a2",
+  "forbidden_paths": [],
+  "hints": {
+   "allowed_path_count": 139,
+   "forbidden_path_count": 0,
+   "forbidden_paths": [],
+   "paths": [
+    {
+     "status": "allowed",
+     "token": "src/packaging/tags.py"
+    },
+    {
+     "status": "allowed",
+     "token": "tests/test_tags.py"
+    }
+   ],
+   "result": "pass",
+   "source": "hints.md",
+   "unknown_paths": []
+  },
+  "repo_dir": "/home/sumama/Private/MegaBit/megabit-data/repos/packaging-5de5720acd",
+  "result": "pass",
+  "schema": 1,
+  "target_commit": "f8630ea2b7c810de81841459dcdb481d5b7a1318",
+  "ticket": {
+   "allowed_path_count": 139,
+   "forbidden_path_count": 0,
+   "forbidden_paths": [],
+   "paths": [
+    {
+     "status": "allowed",
+     "token": "src/packaging/tags.py"
+    },
+    {
+     "status": "allowed",
+     "token": "tests/test_tags.py"
+    }
+   ],
+   "result": "pass",
+   "source": "ticket.md",
+   "unknown_paths": []
+  },
+  "unknown_paths": []
+ }
+}

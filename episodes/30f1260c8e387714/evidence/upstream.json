@@ -1,0 +1,17 @@
+{
+ "base_is_ancestor": true,
+ "clone": "/home/sumama/Private/MegaBit/megabit-data/repos/click-45ec183d5a-b6760e3489",
+ "diff_files": 3,
+ "diff_sha256": "9cbc6e7fc6125c5ed08e846522719ee30efe6df5b578d5e11d28ebd62674c8a5",
+ "kind": "megabit.upstream",
+ "license_match": true,
+ "method": "git cat-file/merge-base/diff on cached clone",
+ "target_exists": true,
+ "target_files": [
+  "click/core.py",
+  "click/utils.py",
+  "tests/test_commands.py"
+ ],
+ "upstream_verified": true,
+ "verified_at": "2026-12-01T12:09:44Z"
+}
