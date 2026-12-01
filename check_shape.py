@@ -94,10 +94,19 @@ def check_sample_message_shape(sample_path: str) -> dict:
     * ``violations``: int, how many naive split pairs remain.
     """
     path = Path(sample_path) if isinstance(sample_path, str) else sample_path
-    text = path.read_text(encoding="utf-8").strip()
-    lines = [ln for ln in text.splitlines() if ln.strip()]
+    # JSONL is delimited by \n, not by every character str.splitlines()
+    # treats as a line break. A valid sample can contain U+2028 or U+2029
+    # inside a string; splitlines() cut one such file in half and reported
+    # a valid JSON object as truncated. Iterate the file itself, which
+    # splits only on newline, exactly like verify.py.
+    line = ""
+    with path.open(encoding="utf-8") as handle:
+        for raw in handle:
+            if raw.strip():
+                line = raw.strip()
+                break
     try:
-        sample = json.loads(lines[0])
+        sample = json.loads(line)
     except (json.JSONDecodeError, IndexError) as exc:
         return {"ok": False, "tool_call_blocks": 0,
                 "compound_blocks": 0, "violations": 0,

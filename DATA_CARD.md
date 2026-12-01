@@ -24,12 +24,12 @@ That is the part most public trajectory corpora drop.
 | Episodes | 72 |
 | Repositories | packaging (21), click (20), attrs (18), tenacity (6), cli (1) |
 | Languages | Python |
-| Tool calls (raw log events) | 2,673 |
-| Tool-call attempts at export | 2,405 |
-| Tool calls present in training rows | 2,404 |
+| Tool calls (raw log events) | 2,787 |
+| Tool-call attempts at export | 2,483 |
+| Tool calls present in training rows | 2,482 |
 | Rejected at export (preserved) | 1 |
-| Tool-call records in published samples | 2,311 |
-| Authentic calls restored from failed attempts | 221 (`failure_recovery`) |
+| Tool-call records in published samples | 2,482 |
+| Authentic calls restored from failed attempts | 295 (`failure_recovery`: 294) |
 | Median tool calls per episode | 29 (range 11–100) |
 | Tests passing at end | 72 / 72 |
 | Review rounds | 1 round: 64 episodes; 3 rounds: 2 |
@@ -38,7 +38,7 @@ That is the part most public trajectory corpora drop.
 | Plan detected before first edit | 60 of 66 legacy (`plan_detector_v1`); 6 `legacy_unplanned`; 4 v2 rows carry plan evidence |
 | Composite similarity | present on all 72; legacy median 0.6593, range 0.4517–1.0000; v2 similarity is reported only, not a ship gate |
 | Line similarity | legacy 66 episodes, range 0.3107–1.0000, median 0.5723; four v2 rows reported separately |
-| Splits | action_only: 56, legacy_unplanned: 6, network_dependent: 1, quarantine_test_only: 1, research_only: 2 |
+| Splits | action_only: 56, legacy_unplanned: 6, network_dependent: 1, quarantine_test_only: 1, research_only: 2, sft: 6 |
 | /tmp write denials (raw / sample) | 39 events in 36 episodes / 35 events in 35 episodes |
 | v2 diff score | not recomputable: target diffs are not published; every manifest records `v1_not_recomputed` |
 | Transcripts ending on an answer | 64 (`ends_with_final_answer`); 2 end on a tool result |

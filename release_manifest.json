@@ -26,9 +26,9 @@
    "sha256": "ae98fe2dbe629678bfb075d83ef8cdc4bb84811b87efb2e7127d240f69a4dfd3"
   },
   {
-   "bytes": 12320,
+   "bytes": 12333,
    "path": "DATA_CARD.md",
-   "sha256": "db60ee5cfd19fa19c708eea2ea46b3638d313468b5f0b2db7c64fa28026d2f72"
+   "sha256": "4476568c6d06e13f53197a3df2ed795b10c07a7b0b21f572319011eb9541cbd9"
   },
   {
    "bytes": 1070,
@@ -36,9 +36,9 @@
    "sha256": "92d31c2cece55b8bd232b1d11846eefe5228b11cb0b1de7840ee0ac7d918b48f"
   },
   {
-   "bytes": 24570,
+   "bytes": 24571,
    "path": "README.md",
-   "sha256": "d9a991fcd2babdac0bc06d052359299edd3179f69cc47477de2f257141616130"
+   "sha256": "1b0b686fc5b9c0aa36f313fac029841cbbbcc4bcc296ee42bf93a4d2a13ccdb6"
   },
   {
    "bytes": 18536,
@@ -56,9 +56,9 @@
    "sha256": "9455570db37fa3774731cd0ef1786657453dda0e2b81984b0fbbe14e9fce654b"
   },
   {
-   "bytes": 6594,
+   "bytes": 6999,
    "path": "check_shape.py",
-   "sha256": "2c14e319aa75d28145b86e4ddfe4a6be823affcdbd4adb61e061adb80beff002"
+   "sha256": "2642e020c1b5f84f20a95b6b0eac36c23fa26095c1861e00ac11a9366fcab1e7"
   },
   {
    "bytes": 26815,
@@ -12906,13 +12906,13 @@
    "sha256": "a302a61adc3fc638fb00f78b73f28bc0bda73d9e53dbd0ab24a10a650ba0c680"
   }
  ],
- "generated_at": "2026-12-01T12:58:51Z",
+ "generated_at": "2026-12-01T15:19:28Z",
  "kind": "megabit.release.manifest",
  "remediation_version": "2026-11-17-r2",
  "root": "/home/sumama/Private/megabit-trajectories",
  "schema": 1,
- "signature": "ecafcaf880004f48a8aa77c5fd09fd5e934c7b550dc3edc7b6c2ac0cdbede2cf",
- "total_bytes": 79060817,
- "tree_sha256": "c59b009f36dd7b05c5c0e3023f7a8bf98a306039d3f1d5365dfb0aef92d48ad1",
+ "signature": "527dd3acd1c7887e7e31db907188cfa4e631af746e49466f9f9a559892a161da",
+ "total_bytes": 79061236,
+ "tree_sha256": "04de57fe8e7ced29f2ac0713fe5aadbc1a6e6f6843a7bf4f3782d95c7dd032ba",
  "v2_root": "/home/sumama/Private/megabit-trajectories"
 }

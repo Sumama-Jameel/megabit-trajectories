@@ -74,7 +74,7 @@ Each file is a single JSON object. `messages` is OpenAI chat format, `tools` is 
 | Tool executions that failed in samples | 60 |
 | Raw tool_call events missing tool_call_id | 0 |
 | Repositories | attrs, cli, click, click-45ec183d5a, packaging, tenacity |
-| Median tool calls per episode | 29 (shipped segments) |
+| Median tool calls per episode | 29 (published samples) |
 | Tool outputs capped in samples | 152 |
 | Split | sft: 6, research_only: 2 |
 | Line similarity median | 0.5670 |
