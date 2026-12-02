@@ -334,6 +334,7 @@ LICENSE                        MIT
 - **Pretrain on it and report the number.** Even one instrument, even if it got worse.
 - **Point the engine at another language.** Python is what is published; the engine handles JS, TS, Go and Rust.
 - **Break it.** Open an issue with the episode id. The defects consumers reported in November 2026 are fixed and listed in the changelog; there are more.
+- **Contribute training work to the right repo.** This repository ships the dataset only. Fine-tuning notebooks, training recipes, and evaluation-harness changes belong in https://github.com/Sumama-Jameel/megabit-finetune — open PRs there, not here. Dataset and episode fixes still go here.
 
 ---
 

@@ -228,6 +228,9 @@ python3 verify.py
 This is pretraining data: the record is the whole transcript, in order, with no
 per-turn labels or preferences attached. It is not an instruction-tuning set.
 
+Fine-tuning pipelines, notebooks, and benchmark harness work belong in
+https://github.com/Sumama-Jameel/megabit-finetune; open PRs there, not here.
+
 Thinking was not captured at this version of datasets. You have to clean and reformat this data properly to finetune, THEN IT WILL BECOME A PROPER FINE TUNE DATASET. ELSE ITS FOR PRE TRAINING.
 
 Not intended as: a leaderboard benchmark, a claim of state-of-the-art scale, or a
