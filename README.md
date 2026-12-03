@@ -144,6 +144,8 @@ This is continued-pretraining data, not an instruction-tuning set. There is no p
 
 Our first attempt used a fine-tune, which is the wrong tool for transcript data. It raised tool-call schema validity on our held-out protocol test from 43% to 80%, but the full battery showed regressions in other instruments, so we rebuilt the corpus and are retraining. No clean win yet, and no claim of one.
 
+All fine-tuning results from this dataset live in [megabit-finetune](https://github.com/Sumama-Jameel/megabit-finetune) — the pipelines, evaluation harness, and every reported number. Check that repo before you train or fine-tune on this corpus.
+
 If you pretrain on it, tell us the numbers, including the bad ones. That is how this gets useful.
 
 ---
@@ -253,6 +255,7 @@ composite show line similarity instead. Archive rows show their original line si
 - **The tickets are near-spec.** Every ticket names the files to look at and every episode ships a hints file with paths; the QA tests are seeded from the human patch. The median recorded change is 22 added and 5 removed lines over 2 files.
 - **Not contamination-free.** The target commit is public, so the fix is derivable from upstream. Use it for training and research, not as a clean leaderboard.
 - **Two episodes are labelled `research_only`** because they ended at the iteration cap, and both record an agent-written test log inside their final diff. They are kept and flagged, not hidden.
+- **Fine-tuning results live in [megabit-finetune](https://github.com/Sumama-Jameel/megabit-finetune).** Check it before training or fine-tuning on this corpus; it holds the pipelines, evaluation harness, and all the reported numbers.
 
 ---
 

@@ -228,8 +228,10 @@ python3 verify.py
 This is pretraining data: the record is the whole transcript, in order, with no
 per-turn labels or preferences attached. It is not an instruction-tuning set.
 
-Fine-tuning pipelines, notebooks, and benchmark harness work belong in
-https://github.com/Sumama-Jameel/megabit-finetune; open PRs there, not here.
+Fine-tuning pipelines, notebooks, benchmark harness work, and all results
+from fine-tuning on this dataset live in
+https://github.com/Sumama-Jameel/megabit-finetune. Check it before you train
+or fine-tune on this corpus; open PRs there, not here.
 
 Thinking was not captured at this version of datasets. You have to clean and reformat this data properly to finetune, THEN IT WILL BECOME A PROPER FINE TUNE DATASET. ELSE ITS FOR PRE TRAINING.
 
