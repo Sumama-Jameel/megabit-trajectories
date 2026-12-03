@@ -35,7 +35,7 @@ No install, no API key, no service:
 git clone https://github.com/Sumama-Jameel/megabit-trajectories.git
 cd megabit-trajectories
 
-# Check every sha256 and verdict (66/66 should pass)
+# Check every sha256 and verdict (72/72 should pass)
 python3 verify.py
 
 # Look at one episode
@@ -92,11 +92,35 @@ One call in the corpus carries stream-truncated arguments that no parser can rea
 ```
 system    role prompt: what tools exist, what the workspace is, what is hidden
 user      the ticket: what to change and how it will be judged
-assistant tool_calls[]  read, grep, edit, bash, todo_write ...
+assistant content: "Read the failing test first."
+          tool_calls: [{id, type: "function", name: "read",
+                        arguments: {"file_path": "tests/test_x.py"},
+                        function: {name: "read",
+                                   arguments: {"file_path": "tests/test_x.py"}}}]
 tool      the exact output of that call, capped with a marker if huge
 assistant ...
 tool      a failing test run
 assistant the fix, the retry, the passing run
+```
+
+Every message carries a string `content`; when a turn is only a call, the
+string is `""`, never absent. Every call carries `id`, `type: "function"`,
+the flat `name` and `arguments` for older readers, and the nested
+`function` object that strict templates read. `arguments` is always a JSON
+object, never a string. A narration that announces a call lives in that
+call's own turn, so no two assistant turns sit next to each other.
+
+Render a message without double-encoding:
+
+```python
+import json
+
+def render(record):
+    for m in record["messages"]:
+        if m.get("content"):
+            print(m["content"], end="")
+        for call in m.get("tool_calls") or []:
+            print(json.dumps(call["arguments"]))   # exactly once
 ```
 
 Every assistant step and every tool result is in order. Nothing is summarized and nothing is invented.
@@ -262,7 +286,7 @@ composite show line similarity instead. Archive rows show their original line si
 ## Verify
 
 ```bash
-python3 verify.py            # 66/66, exit 0
+python3 verify.py            # 72/72, exit 0
 python3 verify.py --quiet
 ```
 
@@ -286,7 +310,7 @@ It rewrites tool call names, tool result names, each sample's catalog, `episodes
 
 ## Change The Format
 
-The samples ship as JSONL with `messages[]`, a `tools` catalog and flat call records (`id`, `name`, `arguments`). If your stack wants native `tool_calls`, ShareGPT, Hermes or one rendered text per episode, convert instead of hand-editing 66 files:
+The samples ship as JSONL with `messages[]`, a `tools` catalog and flat call records (`id`, `name`, `arguments`). If your stack wants native `tool_calls`, ShareGPT, Hermes or one rendered text per episode, convert instead of hand-editing 72 files:
 
 ```bash
 python3 convert_formats.py --list

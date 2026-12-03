@@ -1,6 +1,6 @@
 # MegaBit Trajectories — Data Card
 
-Last updated: 2026-11-20
+Last updated: 2026-12-03
 Corpus: 72 episodes (66 legacy samples rebuilt 2026-11-12 and remediated in place 2026-11-17; four newer click rows labelled `v2` added 2026-11-30; two further verified rows; legacy raw episode files unchanged)
 Generator: MegaBit (private factory)
 License of this packaging: MIT. Upstream source code remains under its original license.
@@ -29,21 +29,24 @@ That is the part most public trajectory corpora drop.
 | Tool calls present in training rows | 2,482 |
 | Rejected at export (preserved) | 1 |
 | Tool-call records in published samples | 2,482 |
+| Messages in shipped samples | 4,588 (72 system, 72 user, 1,962 assistant, 2,482 tool) |
+| Assistant turns carrying a tool call | 1,892 (489 with parallel calls) |
+| Text-only answer turns | 70 |
 | Authentic calls restored from failed attempts | 295 (`failure_recovery`: 294) |
 | Median tool calls per episode | 29 (range 11–100) |
 | Tests passing at end | 72 / 72 |
 | Review rounds | 1 round: 64 episodes; 3 rounds: 2 |
 | Attempts | 1: 61; 2: 3; 3: 2 |
-| Terminal state | final_answer: 64; iteration_cap: 2 |
+| Terminal state | final_answer: 70; iteration_cap: 2 |
 | Plan detected before first edit | 60 of 66 legacy (`plan_detector_v1`); 6 `legacy_unplanned`; 4 v2 rows carry plan evidence |
 | Composite similarity | present on all 72; legacy median 0.6593, range 0.4517–1.0000; v2 similarity is reported only, not a ship gate |
 | Line similarity | legacy 66 episodes, range 0.3107–1.0000, median 0.5723; four v2 rows reported separately |
 | Splits | action_only: 56, legacy_unplanned: 6, network_dependent: 1, quarantine_test_only: 1, research_only: 2, sft: 6 |
 | /tmp write denials (raw / sample) | 39 events in 36 episodes / 35 events in 35 episodes |
 | v2 diff score | not recomputable: target diffs are not published; every manifest records `v1_not_recomputed` |
-| Transcripts ending on an answer | 64 (`ends_with_final_answer`); 2 end on a tool result |
-| Tool output truncated in samples | 138 messages, cap 8,000 chars (see policy below) |
-| Total size | ~63 MB |
+| Transcripts ending on an answer | 70 (`ends_with_final_answer`); 2 end on a tool result |
+| Tool output truncated in samples | 152 messages, cap 8,000 chars (see policy below) |
+| Total size | 84 MB on disk; 80.1 MB of published files per `release_manifest.json` |
 | Models used | stealth/space-bunny-alpha (33), deepseek-v4.1-flash:free (32), codestral-latest (1) |
 
 ### Similarity, stated precisely
@@ -177,7 +180,7 @@ because the raw log is the record of what the model actually emitted.
 Sample-side tool results keep at most **8,000 characters** (head 6,000 / tail
 2,000) on line boundaries, plus one marker line, so the largest truncated message
 is 8,124 characters. A cut message carries `truncated: true`, `original_chars`
-and `dropped_chars`, and `metadata.tool_output_policy` records the rule. 138
+and `dropped_chars`, and `metadata.tool_output_policy` records the rule. 152
 messages are capped in this corpus. The raw `episode.jsonl` keeps every character
 the tool actually emitted, so the full output is never lost.
 
@@ -200,7 +203,7 @@ the tool actually emitted, so the full output is never lost.
     composite gate passed on the LICENSE hunk). Kept as evidence; excluded from
     every training-ready list.
 - `metadata.ends_with_final_answer` says whether the transcript closes on an
-  assistant answer. 64 do; the 2 iteration-cap episodes end on a tool result.
+  assistant answer. 70 do; the 2 iteration-cap episodes end on a tool result.
 - `metadata.terminal_state` records how the session ended.
 - `metadata.messages_normalization` records whether a duplicated terminal
   narration turn was dropped while building the sample.

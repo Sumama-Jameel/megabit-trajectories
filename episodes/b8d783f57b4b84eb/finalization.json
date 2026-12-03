@@ -40,8 +40,8 @@
   },
   "review_rounds": 1,
   "sample_path": "<MEGABIT_DATA>/episodes/b8d783f57b4b84eb/b8d783f57b4b84eb.sample.jsonl",
-  "sample_rebuilt_at": "2026-11-13T13:06:02Z",
-  "sample_sha256": "5c0b9a159c5846c41c6c80a4068c4679ac3c8e28972145ae400380df2364ba56",
+  "sample_rebuilt_at": "2026-12-03T00:00:00Z",
+  "sample_sha256": "c7eeae25812c38c9e5e66cbc238e00d310bda87263c0e8ddfdc4794748a4312f",
   "schema": 1,
   "segment": {
     "degenerate": false,

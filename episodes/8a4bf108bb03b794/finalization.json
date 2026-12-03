@@ -45,8 +45,8 @@
   },
   "review_rounds": 1,
   "sample_path": "<MEGABIT_DATA>/episodes/8a4bf108bb03b794/8a4bf108bb03b794.sample.jsonl",
-  "sample_rebuilt_at": "2026-11-13T13:05:51Z",
-  "sample_sha256": "4bc9d6908786b3a41618a927a75dbb2a96accf46a8d0ced84bd33e152e8dad4d",
+  "sample_rebuilt_at": "2026-12-03T00:00:00Z",
+  "sample_sha256": "c60522c0723063868c89d8b26416bc1c25391e9d9e2174280ec1a24886985b51",
   "schema": 1,
   "segment": {
     "degenerate": false,

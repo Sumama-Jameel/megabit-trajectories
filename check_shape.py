@@ -39,30 +39,30 @@ from pathlib import Path
 
 
 def sample_merge_invariant(messages: list[dict]) -> bool:
-    """True when the SHIPPED sample never contains a naive parallel-call
+    """True when no two assistant turns sit next to each other.
 
-    shape: an assistant turn with a single tool_call and no content,
-    immediately followed by another assistant turn that also opens tool calls.
+    Adjacent assistant turns are invalid chat structure: if the first
+    turn opened any tool call, that call is still unanswered when the
+    second assistant turn begins, and a strict reader cannot place the
+    results in between. If the first turn only narrates, the narration
+    belongs in the turn of the call it announces, not in its own message.
+    A correctly exported sample has neither shape: parallel calls share
+    one assistant turn, and a narration that announces a call lives in
+    that call's own turn.
 
-    The patched exporter merges consecutive parallel tool_call events
-    (no intervening result or text) into ONE assistant turn with a
-    compound tool_calls list, so this shape should be absent from a
-    correctly exported sample. It is a message-shape check, independent
-    of the raw event replay: it inspects the sample as a consumer would
-    load it.
+    The old guard only flagged a single-call, no-content turn followed by
+    a call turn. Once every call turn carries a content string it never
+    fires, so it would pass the broken shape as well as the good one.
+    This guard rejects every adjacent-assistant pair.
 
-    Fail-closed by default: if the function is called and returns False,
-    the sample still ships, but the publish gate records the violation.
+    It is a message-shape check, independent of the raw event replay: it
+    inspects the sample as a consumer would load it. Fail-closed by
+    default: if the function is called and returns False, the sample
+    still ships, but the publish gate records the violation.
     """
     for i in range(len(messages) - 1):
-        cur = messages[i]
-        nxt = messages[i + 1]
-        if (cur.get("role") == "assistant"
-                and cur.get("tool_calls")
-                and len(cur["tool_calls"]) == 1
-                and not cur.get("content")
-                and nxt.get("role") == "assistant"
-                and nxt.get("tool_calls")):
+        if (messages[i].get("role") == "assistant"
+                and messages[i + 1].get("role") == "assistant"):
             return False
     return True
 

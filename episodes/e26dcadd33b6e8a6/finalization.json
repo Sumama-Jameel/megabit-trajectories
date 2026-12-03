@@ -25,7 +25,7 @@
   "reexported_at": "2026-12-01T07:06:37Z",
   "review_rounds": 2,
   "sample_path": "<MEGABIT_DATA>/episodes/e26dcadd33b6e8a6/e26dcadd33b6e8a6.sample.jsonl",
-  "sample_sha256": "781edabac991ebb9f8d63fa47d8eb84cbbeb035e686315eedf2e125ff905336b",
+  "sample_sha256": "b8d19d0e4bc0de978ca3ec6318bac54cc9c18a395b5e9ab2a375d384f6c016dd",
   "schema": 1,
   "segment": {
     "degenerate": false,
@@ -38,5 +38,6 @@
   "task_id": "e26dcadd33b6e8a6",
   "tests_passed": true,
   "tests_ran": true,
-  "tool_calls": 46
+  "tool_calls": 46,
+  "sample_rebuilt_at": "2026-12-03T00:00:00Z"
 }

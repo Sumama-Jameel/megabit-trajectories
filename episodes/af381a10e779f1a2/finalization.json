@@ -43,7 +43,7 @@
   "reasoning": null,
   "review_rounds": 1,
   "sample_path": "/home/sumama/Private/MegaBit/megabit-data/episodes/af381a10e779f1a2/af381a10e779f1a2.sample.jsonl",
-  "sample_sha256": "d463371d2efcfe04d1253284bab4bef80bade8d6503e64c52a435e4f38633a12",
+  "sample_sha256": "47225552f6326478e85348443033057afaa9ea928b293351292f29f3b96c16f6",
   "schema": 1,
   "segment": {
     "degenerate": false,
@@ -57,5 +57,6 @@
   "terminal_state": "final_answer",
   "tests_passed": true,
   "tests_ran": true,
-  "tool_calls": 32
+  "tool_calls": 32,
+  "sample_rebuilt_at": "2026-12-03T00:00:00Z"
 }
