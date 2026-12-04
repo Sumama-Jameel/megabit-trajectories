@@ -42,7 +42,7 @@
     "source": "hints.md",
     "unknown_paths": []
   },
-  "repo_dir": "/home/sumama/Private/MegaBit/megabit-data/repos/packaging-5de5720acd",
+  "repo_dir": "<engine>",
   "result": "pass",
   "schema": 1,
   "target_commit": "8fc910b9b2564bd1282767ee847fb44b36972411",

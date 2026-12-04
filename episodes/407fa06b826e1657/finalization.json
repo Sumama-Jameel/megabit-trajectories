@@ -1,64 +1,64 @@
 {
-  "attempt_segments": [
-    {
-      "degenerate": false,
-      "included": true,
-      "index": 0,
-      "session_id": "2be27ee47e7c4622886ac7eeffb12651",
-      "tests_passed": true,
-      "tool_calls": 29
-    }
+ "attempt_segments": [
+  {
+   "degenerate": false,
+   "included": true,
+   "index": 0,
+   "session_id": "2be27ee47e7c4622886ac7eeffb12651",
+   "tests_passed": true,
+   "tool_calls": 29
+  }
+ ],
+ "export_committed": true,
+ "outcome": "valid",
+ "raw_path": "<MEGABIT_DATA>/episodes/407fa06b826e1657/407fa06b826e1657.episode.jsonl",
+ "raw_sha256": "98a640a2960e61d7f0b8cc3216c47bfcd56d9695fdea801aeb649393cff436fb",
+ "relabel": {
+  "at": "2026-10-16T15:37:15.935779+00:00",
+  "changes": [
+   {
+    "evidence": "license files at base_commit 7cea5e88671e",
+    "field": "license",
+    "from": "",
+    "to": "Apache-2.0"
+   },
+   {
+    "evidence": "final done event of the shipped segment",
+    "field": "terminal",
+    "from": "",
+    "to": "final_answer"
+   }
   ],
-  "export_committed": true,
-  "outcome": "valid",
-  "raw_path": "<MEGABIT_DATA>/episodes/407fa06b826e1657/407fa06b826e1657.episode.jsonl",
+  "tool": "megabit relabel"
+ },
+ "remediation": {
+  "adopted_at": "2026-11-17T09:32:47Z",
+  "evidence_dir": "evidence/",
+  "kind": "megabit.remediation_adoption",
+  "previous_sample_sha256": "f380d0f9218a87c11e764180217de3d252518b8c8f2f40a1f52de9f93254cc5f",
   "raw_sha256": "98a640a2960e61d7f0b8cc3216c47bfcd56d9695fdea801aeb649393cff436fb",
-  "relabel": {
-    "at": "2026-10-16T15:37:15.935779+00:00",
-    "changes": [
-      {
-        "evidence": "license files at base_commit 7cea5e88671e",
-        "field": "license",
-        "from": "",
-        "to": "Apache-2.0"
-      },
-      {
-        "evidence": "final done event of the shipped segment",
-        "field": "terminal",
-        "from": "",
-        "to": "final_answer"
-      }
-    ],
-    "tool": "megabit relabel"
-  },
-  "remediation": {
-    "adopted_at": "2026-11-17T09:32:47Z",
-    "evidence_dir": "evidence/",
-    "kind": "megabit.remediation_adoption",
-    "previous_sample_sha256": "f380d0f9218a87c11e764180217de3d252518b8c8f2f40a1f52de9f93254cc5f",
-    "raw_sha256": "98a640a2960e61d7f0b8cc3216c47bfcd56d9695fdea801aeb649393cff436fb",
-    "remediation_version": "2026-11-17-r2",
-    "report": "REMEDIATION_REPORT_2026-11-17.md",
-    "sample_sha256": "7b0ef3be2d60c947dd9424caf8c8f5bb5b6fc6b50b9f961f1f833e9b82fc7819",
-    "split": "action_only",
-    "split_reason": "reasoning_unrecoverable_v1"
-  },
-  "review_rounds": 1,
-  "sample_path": "<MEGABIT_DATA>/episodes/407fa06b826e1657/407fa06b826e1657.sample.jsonl",
-  "sample_rebuilt_at": "2026-12-03T00:00:00Z",
-  "sample_sha256": "cdde5cb26dd841ea38910291d864ae48f3c41de3cd09fd4c51dc1d3307066eed",
-  "schema": 1,
-  "segment": {
-    "degenerate": false,
-    "segments": 1,
-    "selected_segment": 0,
-    "tests_passed": true,
-    "tool_calls": 29
-  },
-  "session_id": "2be27ee47e7c4622886ac7eeffb12651",
-  "task_id": "407fa06b826e1657",
-  "terminal_state": "final_answer",
+  "remediation_version": "2026-11-17-r2",
+  "report": "REMEDIATION_REPORT_2026-11-17.md",
+  "sample_sha256": "7b0ef3be2d60c947dd9424caf8c8f5bb5b6fc6b50b9f961f1f833e9b82fc7819",
+  "split": "action_only",
+  "split_reason": "reasoning_unrecoverable_v1"
+ },
+ "review_rounds": 1,
+ "sample_path": "<MEGABIT_DATA>/episodes/407fa06b826e1657/407fa06b826e1657.sample.jsonl",
+ "sample_rebuilt_at": "2026-12-03T00:00:00Z",
+ "sample_sha256": "78e8f7b749c6787236a8af73091300571fb06050a470b1cdc9d96816fe7c25f9",
+ "schema": 1,
+ "segment": {
+  "degenerate": false,
+  "segments": 1,
+  "selected_segment": 0,
   "tests_passed": true,
-  "tests_ran": true,
   "tool_calls": 29
+ },
+ "session_id": "2be27ee47e7c4622886ac7eeffb12651",
+ "task_id": "407fa06b826e1657",
+ "terminal_state": "final_answer",
+ "tests_passed": true,
+ "tests_ran": true,
+ "tool_calls": 29
 }

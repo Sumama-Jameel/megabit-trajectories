@@ -1,3 +1,3 @@
-Only in /home/sumama/Private/MegaBit/megabit-data/episodes/af381a10e779f1a2/workspace: .git
-Files /home/sumama/Private/MegaBit/megabit-data/episodes/af381a10e779f1a2/workspace/src/packaging/tags.py and /home/sumama/Private/MegaBit/megabit-data/episodes/af381a10e779f1a2/.megabit_ref/src/packaging/tags.py differ
-Files /home/sumama/Private/MegaBit/megabit-data/episodes/af381a10e779f1a2/workspace/tests/test_tags.py and /home/sumama/Private/MegaBit/megabit-data/episodes/af381a10e779f1a2/.megabit_ref/tests/test_tags.py differ
+Only in <engine> .git
+Files <engine> and <engine> differ
+Files <engine> and <engine> differ

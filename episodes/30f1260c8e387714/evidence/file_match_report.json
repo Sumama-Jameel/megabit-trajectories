@@ -1,0 +1,46 @@
+{
+ "classification": {
+  "click/core.py": "source",
+  "click/utils.py": "source",
+  "tests/test_commands.py": "test"
+ },
+ "components": {
+  "composite_v1": 0.527,
+  "file_overlap": 0.6667,
+  "hunk_containment": 0.6832,
+  "line_similarity": 0.503,
+  "source_file_overlap": 1.0,
+  "token_similarity": 0.3243
+ },
+ "derived": true,
+ "derived_by": "scripts/derive_file_match.py",
+ "derived_from": "evidence/manifest.json#diff_score.files",
+ "extra": [],
+ "extra_classification": {},
+ "extra_tests": [],
+ "kind": "megabit.file_match_report",
+ "license_only": false,
+ "matched": [
+  "click/core.py",
+  "click/utils.py"
+ ],
+ "missing": [
+  "tests/test_commands.py"
+ ],
+ "missing_classification": {
+  "tests/test_commands.py": "test"
+ },
+ "missing_source": [],
+ "missing_tests": [
+  "tests/test_commands.py"
+ ],
+ "score": 0.5844,
+ "source_change": true,
+ "source_coverage": true,
+ "source_files_matched": [
+  "click/core.py",
+  "click/utils.py"
+ ],
+ "status": "review",
+ "test_only_target": false
+}

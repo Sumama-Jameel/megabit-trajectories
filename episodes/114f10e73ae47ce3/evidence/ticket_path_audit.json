@@ -22,7 +22,7 @@
     "source": "hints.md",
     "unknown_paths": []
   },
-  "repo_dir": "/home/sumama/Private/MegaBit/megabit-data/repos/tenacity-e9dd6a3faf",
+  "repo_dir": "<engine>",
   "result": "pass",
   "schema": 1,
   "target_commit": "a02b51a20fbda8fcc9051b10bad4a728882a631c",

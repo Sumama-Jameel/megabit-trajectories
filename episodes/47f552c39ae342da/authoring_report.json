@@ -3,10 +3,10 @@
  "contract_sha256": "957c16f93cc1b09a3abe9ea5592c88c7d113a96078c91186afa9bed575cab479",
  "digest": "e5c683703104fa465f1ee67a6fe6a6d6f558a78a9dae01dd1da14415496e5d88",
  "files": 51,
- "path": "/home/sumama/Private/MegaBit/megabit-data/episodes/47f552c39ae342da/authoring",
+ "path": "<engine>",
  "sanitized": true,
  "schema": 2,
  "skipped_other": 0,
  "skipped_seeded": 0,
- "source": "/home/sumama/Private/MegaBit/megabit-data/episodes/47f552c39ae342da/workspace"
+ "source": "<engine>"
 }

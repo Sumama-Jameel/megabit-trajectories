@@ -1,0 +1,43 @@
+{
+ "classification": {
+  "src/packaging/tags.py": "source",
+  "tests/test_tags.py": "test"
+ },
+ "components": {
+  "composite_v1": 0.5371,
+  "file_overlap": 0.5,
+  "hunk_containment": 0.7439,
+  "line_similarity": 0.4422,
+  "source_file_overlap": 1.0,
+  "token_similarity": 0.6327
+ },
+ "derived": true,
+ "derived_by": "scripts/derive_file_match.py",
+ "derived_from": "evidence/manifest.json#diff_score.files",
+ "extra": [],
+ "extra_classification": {},
+ "extra_tests": [],
+ "kind": "megabit.file_match_report",
+ "license_only": false,
+ "matched": [
+  "src/packaging/tags.py"
+ ],
+ "missing": [
+  "tests/test_tags.py"
+ ],
+ "missing_classification": {
+  "tests/test_tags.py": "test"
+ },
+ "missing_source": [],
+ "missing_tests": [
+  "tests/test_tags.py"
+ ],
+ "score": 0.6028,
+ "source_change": true,
+ "source_coverage": true,
+ "source_files_matched": [
+  "src/packaging/tags.py"
+ ],
+ "status": "review",
+ "test_only_target": false
+}

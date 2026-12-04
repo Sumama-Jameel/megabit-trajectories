@@ -1,0 +1,23 @@
+{
+ "files": {
+  "episodes/21721c8be6eec2d5/21721c8be6eec2d5.episode.jsonl": 1,
+  "episodes/21721c8be6eec2d5/21721c8be6eec2d5.sample.jsonl": 1,
+  "episodes/30f1260c8e387714/30f1260c8e387714.episode.jsonl": 2,
+  "episodes/47f552c39ae342da/47f552c39ae342da.episode.jsonl": 2,
+  "episodes/92eeee01d17788f6/92eeee01d17788f6.episode.jsonl": 2,
+  "episodes/966101f98864fafa/966101f98864fafa.episode.jsonl": 2,
+  "episodes/966101f98864fafa/966101f98864fafa.sample.jsonl": 2,
+  "episodes/af381a10e779f1a2/af381a10e779f1a2.episode.jsonl": 2,
+  "episodes/d6f9cc39994bea23/d6f9cc39994bea23.episode.jsonl": 1,
+  "episodes/d6f9cc39994bea23/d6f9cc39994bea23.sample.jsonl": 1
+ },
+ "generated_by": "scripts/sanitize_paths.py --inventory",
+ "kind": "megabit.forensic.content_path_inventory",
+ "policy": "Message content and raw episode logs are the record of what the model saw. They are inventoried here and never rewritten. A new occurrence fails validate.py L10 until it is reviewed and this file is regenerated.",
+ "totals": {
+  "files": 10,
+  "occurrences": 16,
+  "raw": 12,
+  "sample_messages": 4
+ }
+}

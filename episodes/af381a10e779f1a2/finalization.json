@@ -38,11 +38,11 @@
   ],
   "export_committed": true,
   "outcome": "valid",
-  "raw_path": "/home/sumama/Private/MegaBit/megabit-data/episodes/af381a10e779f1a2/af381a10e779f1a2.episode.jsonl",
+  "raw_path": "<engine>",
   "raw_sha256": "651a49a74e56e290eac5a3b18b93b2221d945ed3183bb202247f40936794d21c",
   "reasoning": null,
   "review_rounds": 1,
-  "sample_path": "/home/sumama/Private/MegaBit/megabit-data/episodes/af381a10e779f1a2/af381a10e779f1a2.sample.jsonl",
+  "sample_path": "<engine>",
   "sample_sha256": "47225552f6326478e85348443033057afaa9ea928b293351292f29f3b96c16f6",
   "schema": 1,
   "segment": {

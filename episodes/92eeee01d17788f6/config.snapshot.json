@@ -432,7 +432,7 @@
       "is_secret": false,
       "name": "MEGABIT_RAW_PROVIDER_DIR",
       "target": "relay._raw_provider_dir",
-      "value": "/home/sumama/Private/MegaBit/megabit-data/episodes/92eeee01d17788f6/raw/provider"
+      "value": "<engine>"
     },
     {
       "description": "thinking depth requested on every provider call; default low (reasoning request is mandatory, non-reasoning models are labeled in metadata)",

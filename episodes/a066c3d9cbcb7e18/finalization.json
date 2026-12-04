@@ -1,68 +1,68 @@
 {
-  "attempt_segments": [
-    {
-      "degenerate": true,
-      "included": false,
-      "index": 0,
-      "session_id": "68c33d6221d0454abe8aeb6dcbfb85ab",
-      "superseded_by": 1,
-      "tests_passed": null,
-      "tool_calls": 5
-    },
-    {
-      "degenerate": false,
-      "included": true,
-      "index": 1,
-      "session_id": "68c33d6221d0454abe8aeb6dcbfb85ab",
-      "tests_passed": true,
-      "tool_calls": 15
-    }
+ "attempt_segments": [
+  {
+   "degenerate": true,
+   "included": false,
+   "index": 0,
+   "session_id": "68c33d6221d0454abe8aeb6dcbfb85ab",
+   "superseded_by": 1,
+   "tests_passed": null,
+   "tool_calls": 5
+  },
+  {
+   "degenerate": false,
+   "included": true,
+   "index": 1,
+   "session_id": "68c33d6221d0454abe8aeb6dcbfb85ab",
+   "tests_passed": true,
+   "tool_calls": 15
+  }
+ ],
+ "export_committed": true,
+ "outcome": "valid",
+ "raw_path": "<MEGABIT_DATA>/episodes/a066c3d9cbcb7e18/a066c3d9cbcb7e18.episode.jsonl",
+ "raw_sha256": "7486b69f40d21e31cc5b478586d22b0f59210170172231e618f30cf2ef77be81",
+ "reexported_at": "2026-10-03T07:45:29Z",
+ "relabel": {
+  "at": "2026-10-16T15:37:34.541837+00:00",
+  "changes": [
+   {
+    "evidence": "final done event of the shipped segment",
+    "field": "terminal",
+    "from": "",
+    "to": "final_answer"
+   }
   ],
-  "export_committed": true,
-  "outcome": "valid",
-  "raw_path": "<MEGABIT_DATA>/episodes/a066c3d9cbcb7e18/a066c3d9cbcb7e18.episode.jsonl",
+  "tool": "megabit relabel"
+ },
+ "remediation": {
+  "adopted_at": "2026-11-17T09:32:47Z",
+  "evidence_dir": "evidence/",
+  "kind": "megabit.remediation_adoption",
+  "previous_sample_sha256": "a841aa7f79768c447c4c4d2a46754dcfd06e44e1639e68eb9afbe70f66034f17",
   "raw_sha256": "7486b69f40d21e31cc5b478586d22b0f59210170172231e618f30cf2ef77be81",
-  "reexported_at": "2026-10-03T07:45:29Z",
-  "relabel": {
-    "at": "2026-10-16T15:37:34.541837+00:00",
-    "changes": [
-      {
-        "evidence": "final done event of the shipped segment",
-        "field": "terminal",
-        "from": "",
-        "to": "final_answer"
-      }
-    ],
-    "tool": "megabit relabel"
-  },
-  "remediation": {
-    "adopted_at": "2026-11-17T09:32:47Z",
-    "evidence_dir": "evidence/",
-    "kind": "megabit.remediation_adoption",
-    "previous_sample_sha256": "a841aa7f79768c447c4c4d2a46754dcfd06e44e1639e68eb9afbe70f66034f17",
-    "raw_sha256": "7486b69f40d21e31cc5b478586d22b0f59210170172231e618f30cf2ef77be81",
-    "remediation_version": "2026-11-17-r2",
-    "report": "REMEDIATION_REPORT_2026-11-17.md",
-    "sample_sha256": "a9f404ff9ff397be7575cd1b5559099b280b51f389179a21e35b00541c3e1942",
-    "split": "action_only",
-    "split_reason": "reasoning_unrecoverable_v1"
-  },
-  "review_rounds": 1,
-  "sample_path": "<MEGABIT_DATA>/episodes/a066c3d9cbcb7e18/a066c3d9cbcb7e18.sample.jsonl",
-  "sample_rebuilt_at": "2026-12-03T00:00:00Z",
-  "sample_sha256": "4c4b4678cf632fc7e44dbd2b6cc25b6cccfe6c2bcfbdb603188590682d2132ea",
-  "schema": 1,
-  "segment": {
-    "degenerate": false,
-    "segments": 2,
-    "selected_segment": 1,
-    "tests_passed": true,
-    "tool_calls": 15
-  },
-  "session_id": "68c33d6221d0454abe8aeb6dcbfb85ab",
-  "task_id": "a066c3d9cbcb7e18",
-  "terminal_state": "final_answer",
+  "remediation_version": "2026-11-17-r2",
+  "report": "REMEDIATION_REPORT_2026-11-17.md",
+  "sample_sha256": "a9f404ff9ff397be7575cd1b5559099b280b51f389179a21e35b00541c3e1942",
+  "split": "action_only",
+  "split_reason": "reasoning_unrecoverable_v1"
+ },
+ "review_rounds": 1,
+ "sample_path": "<MEGABIT_DATA>/episodes/a066c3d9cbcb7e18/a066c3d9cbcb7e18.sample.jsonl",
+ "sample_rebuilt_at": "2026-12-03T00:00:00Z",
+ "sample_sha256": "5176a016994e5290edbf23852d22bcb72631ff649ff76cba7ba661b9c55091ca",
+ "schema": 1,
+ "segment": {
+  "degenerate": false,
+  "segments": 2,
+  "selected_segment": 1,
   "tests_passed": true,
-  "tests_ran": true,
   "tool_calls": 15
+ },
+ "session_id": "68c33d6221d0454abe8aeb6dcbfb85ab",
+ "task_id": "a066c3d9cbcb7e18",
+ "terminal_state": "final_answer",
+ "tests_passed": true,
+ "tests_ran": true,
+ "tool_calls": 15
 }

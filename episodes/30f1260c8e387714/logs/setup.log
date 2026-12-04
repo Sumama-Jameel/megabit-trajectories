@@ -22,7 +22,7 @@
 [step 8] lock_tests_stage1: begin
 [step 8] lock_tests_stage1: locked+verified 1 test file(s)
 [step 9] delete_reference: begin
-[step 9] delete_reference: deleted /home/sumama/Private/MegaBit/megabit-data/episodes/30f1260c8e387714/.megabit_ref
+[step 9] delete_reference: deleted <engine>
 [step 10] wipe_git_history: begin
 [step 10] lock_tests_stage2: begin
 [step 10] lock_tests_stage2: locked+verified 1 test file(s)

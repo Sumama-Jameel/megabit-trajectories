@@ -173,7 +173,7 @@
       "is_secret": false,
       "name": "MEGABIT_PROVIDER_ALERTS",
       "target": "os.environ['MEGABIT_PROVIDER_ALERTS']",
-      "value": "/home/sumama/Private/MegaBit/megabit-data/logs/provider_alerts.ndjson"
+      "value": "<engine>"
     },
     {
       "description": "failover key env name",
@@ -215,7 +215,7 @@
       "is_secret": false,
       "name": "MEGABIT_ROOT",
       "target": "flow.artifacts.resolve_root",
-      "value": "/home/sumama/Private/MegaBit/megabit-data"
+      "value": "<engine>"
     },
     {
       "description": "composite-similarity pass floor (float, default 0.45)",

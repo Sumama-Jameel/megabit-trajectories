@@ -1,0 +1,116 @@
+# Changelog
+
+Every entry names the defect it closes and the file that closes it. Versions are
+of this packaging; the underlying episodes keep their own export dates.
+
+## v3.2, 2026-12-04
+
+The trajectory content is unchanged. Everything below is delivery, selection,
+provenance and proof. `forensic/baseline.json` records the tree as audited, and
+`dataset-v3.1-frozen` tags it in git, so any repair here is reversible with
+`make rollback`.
+
+### Selection
+
+- **D01, the split was not materialised.** `training_manifest.json` was a flat list
+  of 72 files, so a trainer trained on archived and research rows. Replaced by
+  `splits/{sft,cpt,research,quarantine}.json` and `catalog.json`, built by
+  `scripts/build_splits.py` from `schema/split.rules.json`. The measured result is
+  62 cpt, 2 sft, 2 research, 6 quarantine.
+- **D02, eligibility was defined twice and the definitions disagreed.** One row was
+  in the `sft` split and marked `sft_eligible: false`, and `splits/sft.json` meant
+  six different things depending on which file was read. `splits/sft.json` is now
+  the only statement of instruction-tuning eligibility. A false git-guidance row in
+  `sft` must carry `flags.negative_example`, and `validate.py` fails otherwise.
+- **D12, the corpus could not teach what it was sold as teaching.** Coverage is now
+  a promise with a measurement: `specs/coverage_targets.json` lists nine dimensions
+  and `scripts/audit_value.py` fails the build when one falls below its minimum.
+
+### Provenance and identity
+
+- **D03, archive rows contradicted their own finalisation records.** Four rows
+  carried `tests_passed: null` and `attempts: null` while the sample said the tests
+  passed and the session took one attempt. `scripts/reconcile_index.py` makes
+  `episodes/index.json` a copy of the record, not a second opinion, and writes
+  `reports/reconcile.json` listing every value it changed.
+- **D04 and D13, a local clone name became the repository identity.** Three rows
+  recorded `repo_name: click-45ec183d5a` and a `repo_url` under a home directory,
+  splitting one repository into two in every count that grouped by repo.
+  `reconcile_index.py` strips a cache suffix and takes the canonical URL from
+  another episode that names the same repository, and refuses to guess when no
+  episode does. All 72 rows now resolve to a GitHub URL.
+- **D05, home paths in metadata.** 473 absolute paths across 354 files are now
+  `<engine>` or `<workspace>`. `scripts/sanitize_paths.py` records the digest and
+  byte offset of each removed string in `redaction_map.json`; the originals stay in
+  git at the frozen tag. `--revert` restores them.
+- **D06, home paths inside trajectory content.** Message content and raw logs are
+  the record of what the model saw, so they are inventoried in
+  `forensic/content_path_inventory.json` and never rewritten. `validate.py` level
+  L10 fails when an occurrence appears that the inventory does not list.
+- **D15, a digest that looked self referential.** `episodes/tools.json` carries
+  `sha256` of the tools array in canonical JSON, not of its own file. It is now
+  proven by L6 on every run, and the file's own digest is published separately in
+  `metrics.json`. The field is unchanged because 72 samples reference it.
+
+### Delivery
+
+- **D07, the release manifest was not a function of the repository.** Its `root`
+  field named a temporary build directory, and its 2,583 file paths were relative
+  to that directory rather than to the repository.
+  `scripts/release.py` builds the archive from an explicit include list with fixed
+  timestamps and sorted entries, so two builds are byte identical, and
+  `scripts/verify_release.py` reimplements every check without importing the
+  builder.
+- **D08, the shipped zip contradicted its own manifest.** The v3 archive still
+  contained `REMEDIATION_REPORT_2026-11-17.md`, a withdrawn document, and had two
+  more entries than its manifest listed. The old archive is withdrawn from the
+  tree (its digest is kept in `forensic/baseline.json`), the v3.2 archive is
+  rebuilt from the tree, and the verifier rejects any archive containing a
+  withheld document.
+- **D13, tooling logs recorded as produced files.** Two episodes listed a pytest log
+  in `produced_diff_artifacts`. They are now in `metadata.tooling_artifacts`, which
+  says what they are, and L19 fails when a log is listed as a source change.
+- **D11, evidence was incomplete for the documented schema.** Six episodes shipped
+  no `file_match_report.json`. `scripts/derive_file_match.py` builds those from the
+  produced and target file lists already in their `evidence/manifest.json`, marked
+  `derived: true`. `scripts/check_evidence.py` now checks all 72 against the
+  required set and fails when a trainable row is missing anything.
+
+### Numbers and proof
+
+- **D09, documentation drift, measured.** README claimed 591 repaired parallel
+  blocks (455 by measurement), a 0.5723 line median (0.5670), 33/32/1 models
+  (37/34/1), six repositories (five), and "every episode is verified" when four
+  were archived. The per-episode table mixed raw event counts with sample counts:
+  row `0571b7eb5d6b7555` showed 134 calls where the sample holds 42.
+  Every table is now rendered from `metrics.json` by `scripts/render_docs.py`, and
+  `validate.py` L20 fails when a block is stale.
+- **D10, metrics asserted in prose and stored twice.** `metrics.json` is the single
+  source, `counts.json` is generated from it, and the two duplicate fields that
+  remain (`similarity` beside `composite_similarity`) are gated for equality in L2
+  and L12 instead of being deleted, so existing readers keep working.
+- **D14, no gate.** `Makefile` runs twelve checks; `.github/workflows/audit.yml`
+  runs them on every push and rebuilds the archive.
+
+### Also fixed
+
+- `verify.py` checks `catalog.json` instead of the retired `training_manifest.json`.
+- `episodes/index.json` no longer carries the four silent `similarity` divergences
+  found in the archive rows.
+- `counts.json` reported 100 reasoning events; the corpus has 61.
+- `episodes/tools.json` `truncation.max_message_chars` (8,131) and the observed
+  maximum (8,124) are now reported as two separate numbers, because they are two
+  different things.
+- Stale generated reports are gone from the tree: `verify_report.json` (superseded
+  by `verify.py` and `reports/validate.json`) and `secret_scan.json` (a scan of a
+  tree that no longer exists). Audit output is regenerated per run and gitignored.
+  `remediation_manifest.json` stays, because it is the ledger of the November
+  remediation rather than a report about the current tree.
+
+### Known and stated, not fixed
+
+- Four episodes carry reasoning; 68 do not. Thinking was not captured at this
+  corpus version, so this is pretraining material.
+- Two rows record `source_verified: false` because the task record had no SPDX id.
+  The conservative verdict is kept, and the reason travels with the row.
+- The supervised tier is two rows. That is a sample of the format, not a set.

@@ -159,7 +159,7 @@
   "schema": 1
  },
  "sample_path": "a535207a360b1f44.sample.jsonl",
- "sample_sha256": "42ca71e0e47b093f91a6c61f5c179661843150924b1d66a7a1248d1216a15117",
+ "sample_sha256": "40b12b60ec51532dfe906ba05a3021261900ead34a1a5026fc01b9d7e7b97aab",
  "schema_version": 2,
  "splits": [
   "action_only"
@@ -215,7 +215,7 @@
    "source": "hints.md",
    "unknown_paths": []
   },
-  "repo_dir": "/home/sumama/Private/MegaBit/megabit-data/repos/click-45ec183d5a",
+  "repo_dir": "<engine>",
   "result": "pass",
   "schema": 1,
   "target_commit": "051725fa7e0c69effc9107066d8791c5b99242c3",

@@ -573,7 +573,7 @@
   "similarity": 0.7803,
   "tests_passed": true,
   "seconds": 460.3,
-  "attempts": 1
+  "attempts": 2
  },
  {
   "task_id": "864a19a5d07ecac7",
@@ -2177,8 +2177,8 @@
  },
  {
   "task_id": "92eeee01d17788f6",
-  "repo_name": "click-45ec183d5a",
-  "repo_url": "/home/sumama/Private/MegaBit/megabit-data/repos/click-45ec183d5a",
+  "repo_name": "click",
+  "repo_url": "https://github.com/pallets/click",
   "license_spdx": "BSD-2-Clause",
   "base_commit": "083d566f2f4809c55dea9ea6d85ae37404da48bc",
   "target_commit": "8512acddabb12e2c641f098f638499501742ce0c",
@@ -2202,15 +2202,15 @@
   "composite": 0.9745,
   "review_rounds": 1,
   "status": "archive",
-  "similarity": 0.963,
-  "tests_passed": null,
+  "similarity": 0.9745,
+  "tests_passed": true,
   "seconds": null,
-  "attempts": null
+  "attempts": 1
  },
  {
   "task_id": "30f1260c8e387714",
-  "repo_name": "click-45ec183d5a",
-  "repo_url": "/home/sumama/Private/MegaBit/megabit-data/repos/click-45ec183d5a",
+  "repo_name": "click",
+  "repo_url": "https://github.com/pallets/click",
   "license_spdx": "BSD-2-Clause",
   "base_commit": "45be1caa7e09688fbae58e39d0846e6b19c3e6ac",
   "target_commit": "a25bf1300142bc30369920e3bca740efb92c4575",
@@ -2234,10 +2234,10 @@
   "composite": 0.6681,
   "review_rounds": 1,
   "status": "archive",
-  "similarity": 0.5606,
-  "tests_passed": null,
+  "similarity": 0.6681,
+  "tests_passed": true,
   "seconds": null,
-  "attempts": null
+  "attempts": 1
  },
  {
   "task_id": "1d47fe41d7c98207",
@@ -2266,15 +2266,15 @@
   "composite": 0.5345,
   "review_rounds": 1,
   "status": "archive",
-  "similarity": 0.3912,
-  "tests_passed": null,
+  "similarity": 0.5345,
+  "tests_passed": true,
   "seconds": null,
-  "attempts": null
+  "attempts": 1
  },
  {
   "task_id": "47f552c39ae342da",
-  "repo_name": "click-45ec183d5a",
-  "repo_url": "/home/sumama/Private/MegaBit/megabit-data/repos/click-45ec183d5a",
+  "repo_name": "click",
+  "repo_url": "https://github.com/pallets/click",
   "license_spdx": "BSD-2-Clause",
   "base_commit": "5fb4c01fb3a54b86dd7937c3e0ad8fbd71363072",
   "target_commit": "506e4e7f4eb72f83739feb700ab1f82c3cc91c70",
@@ -2298,9 +2298,9 @@
   "composite": 0.4597,
   "review_rounds": 1,
   "status": "archive",
-  "similarity": 0.2689,
-  "tests_passed": null,
+  "similarity": 0.4597,
+  "tests_passed": true,
   "seconds": null,
-  "attempts": null
+  "attempts": 1
  }
 ]

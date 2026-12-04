@@ -1,0 +1,41 @@
+name: audit
+
+# Every push runs the same gates a consumer can run offline. A corpus that
+# cannot prove itself in CI is a claim, not a dataset.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Audit the corpus
+        run: make audit
+
+      - name: Rebuild the archive and compare with a fresh build
+        run: |
+          make release
+          python3 scripts/verify_release.py
+
+      - name: Upload the archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: megabit-trajectories
+          path: |
+            dist/*.zip
+            dist/*.sha256
+            release_manifest.json
+          retention-days: 14

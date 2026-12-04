@@ -36,7 +36,7 @@
       "detail": "ticket written to ticket.md (attempt 1)",
       "name": "run_ticket_agent",
       "ok": true,
-      "path": "/home/sumama/Private/MegaBit/megabit-data/episodes/af381a10e779f1a2/ticket.md",
+      "path": "<engine>",
       "seconds": 129.986,
       "step": 2
     },
@@ -102,7 +102,7 @@
       "step": 6
     },
     {
-      "cache_dir": "/home/sumama/Private/MegaBit/megabit-data/cache/packaging",
+      "cache_dir": "<engine>",
       "cache_hit": true,
       "detail": "installed 7 dep line(s), verified 7 probe(s) (languages=['python'])",
       "dropped": [],
@@ -228,7 +228,7 @@
       "step": 8
     },
     {
-      "detail": "deleted /home/sumama/Private/MegaBit/megabit-data/episodes/af381a10e779f1a2/.megabit_ref",
+      "detail": "deleted <engine>",
       "name": "delete_reference",
       "ok": true,
       "seconds": 0.031,

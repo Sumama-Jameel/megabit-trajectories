@@ -165,23 +165,26 @@ def main() -> int:
         print(f"layout: {layout} ({len(dirs)} episode dirs)")
     failures = 0
 
-    manifest_path = ROOT / "training_manifest.json"
-    if manifest_path.exists():
+    catalog_path = ROOT / "catalog.json"
+    if catalog_path.exists():
         try:
-            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-            rows = manifest.get("episodes") or []
+            catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+            rows = catalog.get("episodes") or []
             if len(rows) != len(dirs):
-                print("FAIL training_manifest episode count mismatch")
+                print("FAIL catalog episode count mismatch")
                 failures += 1
             for row in rows:
                 rel, digest = row.get("path"), row.get("sha256")
                 target = ROOT / str(rel)
                 if not target.is_file() or sha256(target) != digest:
-                    print(f"FAIL training_manifest checksum: {row.get('episode')}")
+                    print(f"FAIL catalog checksum: {row.get('task_id')}")
                     failures += 1
         except Exception as exc:
-            print(f"FAIL training_manifest unreadable: {exc}")
+            print(f"FAIL catalog unreadable: {exc}")
             failures += 1
+    else:
+        print("FAIL catalog.json missing: run scripts/build_splits.py")
+        failures += 1
     for ep in dirs:
         problems = check_episode(ep)
         if problems:

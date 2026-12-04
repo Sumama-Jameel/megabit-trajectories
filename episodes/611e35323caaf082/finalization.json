@@ -1,77 +1,77 @@
 {
-  "attempt_segments": [
-    {
-      "degenerate": false,
-      "included": false,
-      "index": 0,
-      "session_id": "8eba38038fd448acb1d19053a01ca91a",
-      "superseded_by": 2,
-      "tests_passed": true,
-      "tool_calls": 25
-    },
-    {
-      "degenerate": false,
-      "included": false,
-      "index": 1,
-      "session_id": "8eba38038fd448acb1d19053a01ca91a",
-      "superseded_by": 2,
-      "tests_passed": true,
-      "tool_calls": 25
-    },
-    {
-      "degenerate": false,
-      "included": true,
-      "index": 2,
-      "session_id": "8eba38038fd448acb1d19053a01ca91a",
-      "tests_passed": true,
-      "tool_calls": 11
-    }
+ "attempt_segments": [
+  {
+   "degenerate": false,
+   "included": false,
+   "index": 0,
+   "session_id": "8eba38038fd448acb1d19053a01ca91a",
+   "superseded_by": 2,
+   "tests_passed": true,
+   "tool_calls": 25
+  },
+  {
+   "degenerate": false,
+   "included": false,
+   "index": 1,
+   "session_id": "8eba38038fd448acb1d19053a01ca91a",
+   "superseded_by": 2,
+   "tests_passed": true,
+   "tool_calls": 25
+  },
+  {
+   "degenerate": false,
+   "included": true,
+   "index": 2,
+   "session_id": "8eba38038fd448acb1d19053a01ca91a",
+   "tests_passed": true,
+   "tool_calls": 11
+  }
+ ],
+ "export_committed": true,
+ "outcome": "valid",
+ "raw_path": "<MEGABIT_DATA>/episodes/611e35323caaf082/611e35323caaf082.episode.jsonl",
+ "raw_sha256": "5d6114f123e15d4950b14465f86794970cda0622f0a8fb26ecfb21a7fba75598",
+ "reexported_at": "2026-10-03T07:47:32Z",
+ "relabel": {
+  "at": "2026-10-16T15:37:23.309081+00:00",
+  "changes": [
+   {
+    "evidence": "final done event of the shipped segment",
+    "field": "terminal",
+    "from": "",
+    "to": "final_answer"
+   }
   ],
-  "export_committed": true,
-  "outcome": "valid",
-  "raw_path": "<MEGABIT_DATA>/episodes/611e35323caaf082/611e35323caaf082.episode.jsonl",
+  "tool": "megabit relabel"
+ },
+ "remediation": {
+  "adopted_at": "2026-11-17T09:32:47Z",
+  "evidence_dir": "evidence/",
+  "kind": "megabit.remediation_adoption",
+  "previous_sample_sha256": "5567e745c3771c67b1400130a008dc6beafe251d7fca59e7b19fd9e8ea87dee1",
   "raw_sha256": "5d6114f123e15d4950b14465f86794970cda0622f0a8fb26ecfb21a7fba75598",
-  "reexported_at": "2026-10-03T07:47:32Z",
-  "relabel": {
-    "at": "2026-10-16T15:37:23.309081+00:00",
-    "changes": [
-      {
-        "evidence": "final done event of the shipped segment",
-        "field": "terminal",
-        "from": "",
-        "to": "final_answer"
-      }
-    ],
-    "tool": "megabit relabel"
-  },
-  "remediation": {
-    "adopted_at": "2026-11-17T09:32:47Z",
-    "evidence_dir": "evidence/",
-    "kind": "megabit.remediation_adoption",
-    "previous_sample_sha256": "5567e745c3771c67b1400130a008dc6beafe251d7fca59e7b19fd9e8ea87dee1",
-    "raw_sha256": "5d6114f123e15d4950b14465f86794970cda0622f0a8fb26ecfb21a7fba75598",
-    "remediation_version": "2026-11-17-r2",
-    "report": "REMEDIATION_REPORT_2026-11-17.md",
-    "sample_sha256": "e7f374ac8c00b6b5298f81424ecc75ed917dfe2466d1ea188850e7f3a333cf58",
-    "split": "action_only",
-    "split_reason": "reasoning_unrecoverable_v1"
-  },
-  "review_rounds": 3,
-  "sample_path": "<MEGABIT_DATA>/episodes/611e35323caaf082/611e35323caaf082.sample.jsonl",
-  "sample_rebuilt_at": "2026-12-03T00:00:00Z",
-  "sample_sha256": "cf7ab7a9e11ebaac08576553c628604dcad20408c2b6f38b17f67a22a5dc70a5",
-  "schema": 1,
-  "segment": {
-    "degenerate": false,
-    "segments": 3,
-    "selected_segment": 2,
-    "tests_passed": true,
-    "tool_calls": 11
-  },
-  "session_id": "8eba38038fd448acb1d19053a01ca91a",
-  "task_id": "611e35323caaf082",
-  "terminal_state": "final_answer",
+  "remediation_version": "2026-11-17-r2",
+  "report": "REMEDIATION_REPORT_2026-11-17.md",
+  "sample_sha256": "e7f374ac8c00b6b5298f81424ecc75ed917dfe2466d1ea188850e7f3a333cf58",
+  "split": "action_only",
+  "split_reason": "reasoning_unrecoverable_v1"
+ },
+ "review_rounds": 3,
+ "sample_path": "<MEGABIT_DATA>/episodes/611e35323caaf082/611e35323caaf082.sample.jsonl",
+ "sample_rebuilt_at": "2026-12-03T00:00:00Z",
+ "sample_sha256": "e68f4b13999cb57a857cb88a80ec4bf6f57d30c9b5d9c3586783cb47e575992a",
+ "schema": 1,
+ "segment": {
+  "degenerate": false,
+  "segments": 3,
+  "selected_segment": 2,
   "tests_passed": true,
-  "tests_ran": true,
   "tool_calls": 11
+ },
+ "session_id": "8eba38038fd448acb1d19053a01ca91a",
+ "task_id": "611e35323caaf082",
+ "terminal_state": "final_answer",
+ "tests_passed": true,
+ "tests_ran": true,
+ "tool_calls": 11
 }

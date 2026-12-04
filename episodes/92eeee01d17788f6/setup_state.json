@@ -102,7 +102,7 @@
       },
       "name": "run_ticket_agent",
       "ok": true,
-      "path": "/home/sumama/Private/MegaBit/megabit-data/episodes/92eeee01d17788f6/ticket.md",
+      "path": "<engine>",
       "seconds": 16.241,
       "step": 2,
       "writer": "renderer"
@@ -186,7 +186,7 @@
       "step": 6
     },
     {
-      "cache_dir": "/home/sumama/Private/MegaBit/megabit-data/cache/click-45ec183d5a",
+      "cache_dir": "<engine>",
       "cache_hit": true,
       "detail": "installed 2 dep line(s), verified 3 probe(s) (languages=['python', 'c', 'cpp'])",
       "dropped": [],
@@ -291,7 +291,7 @@
       "step": 8
     },
     {
-      "detail": "deleted /home/sumama/Private/MegaBit/megabit-data/episodes/92eeee01d17788f6/.megabit_ref",
+      "detail": "deleted <engine>",
       "name": "delete_reference",
       "ok": true,
       "seconds": 0.014,

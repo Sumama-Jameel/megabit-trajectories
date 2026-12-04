@@ -38,7 +38,7 @@
   "source": "hints.md",
   "unknown_paths": []
  },
- "repo_dir": "/home/sumama/Private/MegaBit/megabit-data/repos/cli-212cc5c7c9",
+ "repo_dir": "<engine>",
  "result": "pass",
  "schema": 1,
  "target_commit": "51aa0409e6cf82a96a0b4f616c6b41e1c5549fee",

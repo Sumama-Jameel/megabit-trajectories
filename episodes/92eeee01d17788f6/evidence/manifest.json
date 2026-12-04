@@ -816,7 +816,7 @@
   "model": "deepseek-v4.1-flash:free",
   "qa_tests_seeded": true,
   "repo_name": "click-45ec183d5a",
-  "repo_url": "/home/sumama/Private/MegaBit/megabit-data/repos/click-45ec183d5a",
+  "repo_url": "<engine>",
   "session_id": "2924e8cefb284946a9aa64f7fe1b7a05",
   "source_verified": true,
   "source_verify_evidence": {
@@ -1226,7 +1226,7 @@
     "truncated": false
    }
   ],
-  "raw_dir": "/home/sumama/Private/MegaBit/megabit-data/episodes/92eeee01d17788f6/raw/provider",
+  "raw_dir": "<engine>",
   "raw_exchange_count": 18,
   "reason": null,
   "reasoning_chars": 20486,
@@ -1279,7 +1279,7 @@
   "schema": 1
  },
  "sample_path": "92eeee01d17788f6.sample.jsonl",
- "sample_sha256": "2003879403809925abe20bcc9ff4414ce224b98e5aba1582f89a8aac0f364e36",
+ "sample_sha256": "1c964955a52503405e8951f4ae373a3f48f4273a2b495229cdab0bd3cfa29aaa",
  "schema_version": 2,
  "splits": [
   "sft"
@@ -1306,7 +1306,7 @@
    "source": "hints.md",
    "unknown_paths": []
   },
-  "repo_dir": "/home/sumama/Private/MegaBit/megabit-data/repos/click-45ec183d5a-b6760e3489",
+  "repo_dir": "<engine>",
   "result": "pass",
   "schema": 1,
   "target_commit": "8512acddabb12e2c641f098f638499501742ce0c",

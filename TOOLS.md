@@ -37,9 +37,11 @@ Its paired tool turn keeps the exact rejection text and carries
 arguments. `convert_formats.py` maps a kept call to an honest text note in
 OpenAI format so a strict chat loader never crashes on the broken JSON.
 
-`training_manifest.json` names the canonical training file and sha256 for all
-72 episodes, and `verify.py` checks those checksums. Old readers that glob
-`*.sample.jsonl` now see exactly 72 samples.
+`catalog.json` lists all 72 episodes with the sha256 of each sample and the tier
+it belongs to, and `verify.py` checks those checksums. It is an audit view, not a
+training input: `splits/sft.json` and `splits/cpt.json` are the two files that
+state eligibility. Readers that glob `*.sample.jsonl` see exactly 72 samples, four
+of which are archived and two of which are research material.
 
 ---
 
@@ -131,7 +133,7 @@ tools at once. A sample with split turns shows up as `violations=1`.
 
 The corpus uses one canonical vocabulary: `read`, `glob`, `grep`, `edit`,
 `write`, `bash`, `todo_write`, `todoread`. If your harness calls the shell
-something else, this script rewrites the names instead of you editing 66 JSONL
+something else, this script rewrites the names instead of you editing 72 JSONL
 files by hand.
 
 It rewrites `messages[].tool_calls[].name`, `messages[].name` on tool

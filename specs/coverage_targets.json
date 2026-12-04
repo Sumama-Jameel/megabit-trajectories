@@ -1,0 +1,61 @@
+{
+  "kind": "megabit.dataset.coverage.targets",
+  "schema": 1,
+  "note": "What this release promises a consumer. scripts/audit_value.py computes every value from the corpus, compares it with the minimum here, and publishes the gap. A corpus that claims five repositories and ships three is a lie a trainer discovers later.",
+  "dimensions": [
+    {
+      "id": "repositories",
+      "minimum": 5,
+      "unit": "upstream repositories",
+      "reason": "one repository teaches its own conventions, not general ones"
+    },
+    {
+      "id": "languages",
+      "minimum": 1,
+      "unit": "languages",
+      "reason": "Python only at this release; stated so nobody assumes otherwise"
+    },
+    {
+      "id": "models",
+      "minimum": 2,
+      "unit": "generating models",
+      "reason": "one model's habits become the corpus's habits"
+    },
+    {
+      "id": "tools",
+      "minimum": 6,
+      "unit": "distinct tools with calls",
+      "reason": "a tool-calling corpus that only shells out teaches one shape"
+    },
+    {
+      "id": "episodes",
+      "minimum": 60,
+      "unit": "episodes",
+      "reason": "below this, per-repository noise dominates any measurement"
+    },
+    {
+      "id": "verified_share",
+      "minimum": 0.9,
+      "unit": "share of episodes verified at export",
+      "reason": "the archive is for provenance, not for training"
+    },
+    {
+      "id": "sft_rows",
+      "minimum": 2,
+      "unit": "instruction-tuning rows",
+      "reason": "a supervised tier of one row is a sample, not a set"
+    },
+    {
+      "id": "failure_signal",
+      "minimum": 30,
+      "unit": "tool results recording an error",
+      "reason": "recovery is the capability this corpus exists to teach"
+    },
+    {
+      "id": "reasoning_episodes",
+      "minimum": 4,
+      "unit": "episodes with captured reasoning",
+      "reason": "reasoning is a bonus at this version, not a promise; the floor records what arrived"
+    }
+  ]
+}

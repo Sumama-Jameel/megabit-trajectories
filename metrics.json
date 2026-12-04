@@ -1,0 +1,131 @@
+{
+ "attempts": {
+  "1": 65,
+  "2": 5,
+  "3": 2
+ },
+ "corpus": {
+  "episodes_with_call_evidence": 72,
+  "episodes_with_restore_evidence": 7,
+  "left_out_tool_calls": 305,
+  "note": "Call accounting as the exporter recorded it in evidence/calls.json. restored = failure recovery + rejection example. left_out calls exist in the raw log and are not in the sample, mainly duplicate tails and the quarantined corrupt call.",
+  "raw_tool_calls": 2787,
+  "restored_failure_recovery": 294,
+  "restored_rejection_example": 1,
+  "restored_tool_calls": 295,
+  "sample_tool_calls": 2482
+ },
+ "episodes": 72,
+ "files": {
+  "episode_dirs": 72,
+  "evidence_manifests": 72,
+  "index_rows": 72,
+  "payload_bytes": 79610924,
+  "payload_files": 2567,
+  "payload_mb": 79.6
+ },
+ "generated_by": "scripts/metrics.py",
+ "kind": "megabit.dataset.metrics",
+ "licenses": {
+  "Apache-2.0": 28,
+  "BSD-2-Clause": 9,
+  "BSD-3-Clause": 17,
+  "MIT": 18
+ },
+ "messages": {
+  "assistant_turns_with_calls": 1892,
+  "by_role": {
+   "assistant": 1962,
+   "system": 72,
+   "tool": 2482,
+   "user": 72
+  },
+  "chars_max_per_episode": 230301,
+  "chars_median_per_episode": 60803,
+  "chars_total": 5032303,
+  "max_content_chars": 8124,
+  "max_content_episode": "21721c8be6eec2d5",
+  "text_only_answer_turns": 70,
+  "total": 4588
+ },
+ "models": {
+  "codestral-latest": 1,
+  "deepseek-v4.1-flash:free": 37,
+  "stealth/space-bunny-alpha": 34
+ },
+ "note": "Every number here is computed from the files. Documentation renders these values and never restates them.",
+ "quality": {
+  "ends_with_final_answer": 70,
+  "tests_passed": 72,
+  "tool_error_results": 60,
+  "tooling_artifacts_classified": 2,
+  "verification_passed": 72
+ },
+ "reasoning": {
+  "chars": 241581,
+  "episodes_unrecoverable": 2,
+  "episodes_with_reasoning": 4,
+  "episodes_without_reasoning": 68,
+  "messages": 61
+ },
+ "repos": {
+  "attrs": 18,
+  "cli": 2,
+  "click": 24,
+  "packaging": 22,
+  "tenacity": 6
+ },
+ "review_rounds": {
+  "1": 69,
+  "2": 1,
+  "3": 2
+ },
+ "schema": 1,
+ "similarity": {
+  "composite_median": 0.6593,
+  "composite_p25": 0.5657,
+  "composite_p75": 0.8089,
+  "exact_matches": 7,
+  "line_median": 0.567
+ },
+ "splits": {
+  "cpt": 62,
+  "quarantine": 6,
+  "research": 2,
+  "sft": 2
+ },
+ "terminal_state": {
+  "final_answer": 70,
+  "iteration_cap": 2
+ },
+ "tool_calls": {
+  "by_name": {
+   "bash": 1021,
+   "edit": 298,
+   "glob": 3,
+   "grep": 218,
+   "read": 760,
+   "todo_write": 157,
+   "todoread": 1,
+   "write": 24
+  },
+  "max_per_episode": 100,
+  "mean_per_episode": 34.5,
+  "median_per_episode": 29,
+  "min_per_episode": 11,
+  "total": 2482,
+  "turns_with_parallel_calls": 489
+ },
+ "tooling": {
+  "declared_tools": 8,
+  "tools_file_sha256": "8ca64221b2a813b99a635e5de28fd96b2137919d817b6b164ecb14bf866f3af0",
+  "tools_payload_sha256": "567b873c0f5cce01f8591d33976d6a8f8af8a0fec56729ca7b9e824b6b5adb8d",
+  "truncation_marker_present": true
+ },
+ "truncation": {
+  "configured_bound_chars": 8131,
+  "dropped_chars": 3492485,
+  "messages": 152,
+  "observed_max_message_chars": 8124
+ }
+}

@@ -289,7 +289,7 @@
   "schema": 1
  },
  "sample_path": "1f3dfd68ce2f10fd.sample.jsonl",
- "sample_sha256": "28bc4f7a0387aec8016f161ac1ff50a55d0eacfc4de2399825f3d7bb74f1a80c",
+ "sample_sha256": "80cb01ae523cc479cd6024c4b1970f67fbe2c1b196d7cb06f65d687fadfceeb6",
  "schema_version": 2,
  "splits": [
   "action_only"
@@ -325,7 +325,7 @@
    "source": "hints.md",
    "unknown_paths": []
   },
-  "repo_dir": "/home/sumama/Private/MegaBit/megabit-data/repos/tenacity-e9dd6a3faf",
+  "repo_dir": "<engine>",
   "result": "pass",
   "schema": 1,
   "target_commit": "39eb157a686a8642646807c64d0791de35a0910a",

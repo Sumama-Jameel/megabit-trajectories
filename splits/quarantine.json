@@ -1,0 +1,73 @@
+{
+ "count": 6,
+ "episodes": [
+  {
+   "bytes": 183200,
+   "messages": 52,
+   "path": "episodes/1d47fe41d7c98207/1d47fe41d7c98207.sample.jsonl",
+   "rule": "R0",
+   "sha256": "6fee838a9d33633207a742bd1b669f87816c52208f16c9e6708bc297b3549b54",
+   "task_id": "1d47fe41d7c98207",
+   "tier": "quarantine",
+   "tool_calls": 25
+  },
+  {
+   "bytes": 168036,
+   "messages": 42,
+   "path": "episodes/30f1260c8e387714/30f1260c8e387714.sample.jsonl",
+   "rule": "R0",
+   "sha256": "779d7895176988982b56e3e5cc6f42a3257a253f8b5af54fae59d7a4f1812df4",
+   "task_id": "30f1260c8e387714",
+   "tier": "quarantine",
+   "tool_calls": 24
+  },
+  {
+   "bytes": 204748,
+   "messages": 55,
+   "path": "episodes/47f552c39ae342da/47f552c39ae342da.sample.jsonl",
+   "rule": "R0",
+   "sha256": "832a108175a1330db88dced2baeda730ccfd13a56ed9a9d202e7e12f31ace8c6",
+   "task_id": "47f552c39ae342da",
+   "tier": "quarantine",
+   "tool_calls": 30
+  },
+  {
+   "bytes": 52927,
+   "messages": 30,
+   "path": "episodes/490a433138e1fe8e/490a433138e1fe8e.sample.jsonl",
+   "rule": "R2",
+   "sha256": "744365f2afda324ed4182927f446d534e601031883053605bb0efbc7298bc272",
+   "task_id": "490a433138e1fe8e",
+   "tier": "quarantine",
+   "tool_calls": 14
+  },
+  {
+   "bytes": 96100,
+   "messages": 25,
+   "path": "episodes/92eeee01d17788f6/92eeee01d17788f6.sample.jsonl",
+   "rule": "R0",
+   "sha256": "1c964955a52503405e8951f4ae373a3f48f4273a2b495229cdab0bd3cfa29aaa",
+   "task_id": "92eeee01d17788f6",
+   "tier": "quarantine",
+   "tool_calls": 14
+  },
+  {
+   "bytes": 202334,
+   "messages": 97,
+   "path": "episodes/966101f98864fafa/966101f98864fafa.sample.jsonl",
+   "rule": "R1",
+   "sha256": "4974b650a9d85ed7e3a1853395d5f540ca1887ba027b00ad35dc31272ea558c0",
+   "task_id": "966101f98864fafa",
+   "tier": "quarantine",
+   "tool_calls": 51
+  }
+ ],
+ "generated_by": "scripts/build_splits.py",
+ "kind": "megabit.dataset.split",
+ "messages": 301,
+ "purpose": "Held out. Archived sessions, network dependent sessions and test only sessions. Kept for provenance, never handed to a trainer.",
+ "rules": "schema/split.rules.json",
+ "schema": 1,
+ "tier": "quarantine",
+ "tool_calls": 158
+}

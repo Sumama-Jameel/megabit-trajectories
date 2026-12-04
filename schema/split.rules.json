@@ -1,0 +1,82 @@
+{
+  "kind": "megabit.dataset.split.rules",
+  "schema": 1,
+  "evaluated": "first match wins, in file order",
+  "on_no_match": "quarantine with flag unclassified",
+  "note": "Tier membership is decided here and nowhere else. build_splits.py applies this file and records the rule id on every row, so a reviewer can see why a row is in a tier without reading code.",
+  "inputs": {
+    "status": "episodes/index.json status, before reconciliation",
+    "split": "episodes/index.json split, the historical annotation",
+    "terminal_state": "episodes/index.json terminal_state",
+    "tests_passed": "episodes/index.json tests_passed",
+    "git_guidance": "episodes/<id>/evidence/briefing_policy.json git_guidance"
+  },
+  "rules": [
+    {
+      "id": "R0",
+      "when": {"status": "archive"},
+      "tier": "quarantine",
+      "reason": "archived",
+      "note": "Archived rows are kept for provenance and never handed to a trainer."
+    },
+    {
+      "id": "R1",
+      "when": {"split": "quarantine_test_only"},
+      "tier": "quarantine",
+      "reason": "test_only_session"
+    },
+    {
+      "id": "R2",
+      "when": {"split": "network_dependent"},
+      "tier": "quarantine",
+      "reason": "network_dependent"
+    },
+    {
+      "id": "R3",
+      "when": {"split": "research_only"},
+      "tier": "research",
+      "reason": "research_only",
+      "note": "Research rows are study material, not training material."
+    },
+    {
+      "id": "R4",
+      "when": {"split": "legacy_unplanned"},
+      "tier": "cpt",
+      "reason": "legacy_unplanned",
+      "note": "Verified work recorded before the plan signal existed. Useful for continued pretraining, not for SFT, because no plan is visible."
+    },
+    {
+      "id": "R5",
+      "when": {"split": "action_only", "terminal_state": "final_answer", "tests_passed": true},
+      "tier": "cpt",
+      "reason": "planned_action_trajectory"
+    },
+    {
+      "id": "R6",
+      "when": {"split": "sft", "git_guidance": "correct", "tests_passed": true},
+      "tier": "sft",
+      "reason": "sft_planned_verified"
+    },
+    {
+      "id": "R7",
+      "when": {"split": "sft", "git_guidance": "false_git_useless", "tests_passed": true},
+      "tier": "sft",
+      "reason": "sft_git_guidance_negative",
+      "flags": {"negative_example": "false_git_useless"},
+      "note": "The row records an agent that reached for git where git was useless. That is supervision worth keeping, and it is labelled rather than hidden."
+    },
+    {
+      "id": "R8",
+      "when": {"split": "sft", "git_guidance": "correct", "tests_passed": null},
+      "tier": "quarantine",
+      "reason": "sft_unverified"
+    }
+  ],
+  "expected_outcome": {
+    "measured_on": "72 rows, 2026-12-04",
+    "cpt": 62,
+    "sft": 2,
+    "research": 2,
+    "quarantine": 6
+  }
+}

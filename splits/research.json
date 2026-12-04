@@ -1,0 +1,33 @@
+{
+ "count": 2,
+ "episodes": [
+  {
+   "bytes": 335559,
+   "messages": 182,
+   "path": "episodes/21721c8be6eec2d5/21721c8be6eec2d5.sample.jsonl",
+   "rule": "R3",
+   "sha256": "8b9304c9160176d41dde3ce5fcdfc852d45f8dc8ef6bd78dd3cccf00d5f891ad",
+   "task_id": "21721c8be6eec2d5",
+   "tier": "research",
+   "tool_calls": 100
+  },
+  {
+   "bytes": 292392,
+   "messages": 177,
+   "path": "episodes/4f8401a368bba994/4f8401a368bba994.sample.jsonl",
+   "rule": "R3",
+   "sha256": "308ef29466788d67b6de7b6b253b84af7cb728e69305990699678b682ba1713f",
+   "task_id": "4f8401a368bba994",
+   "tier": "research",
+   "tool_calls": 95
+  }
+ ],
+ "generated_by": "scripts/build_splits.py",
+ "kind": "megabit.dataset.split",
+ "messages": 359,
+ "purpose": "Study material. Rows that are interesting to analyse and misleading to train on, because the session did not end in a shippable change.",
+ "rules": "schema/split.rules.json",
+ "schema": 1,
+ "tier": "research",
+ "tool_calls": 195
+}

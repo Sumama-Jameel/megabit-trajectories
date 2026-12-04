@@ -1,0 +1,51 @@
+{
+ "classification": {
+  "click/core.py": "source",
+  "click/decorators.py": "source",
+  "docs/complex.rst": "source",
+  "tests/test_context.py": "test"
+ },
+ "components": {
+  "composite_v1": 0.4377,
+  "file_overlap": 0.5,
+  "hunk_containment": 0.7862,
+  "line_similarity": 0.3741,
+  "source_file_overlap": 1.0,
+  "token_similarity": 0.2571
+ },
+ "derived": true,
+ "derived_by": "scripts/derive_file_match.py",
+ "derived_from": "evidence/manifest.json#diff_score.files",
+ "extra": [],
+ "extra_classification": {},
+ "extra_tests": [],
+ "kind": "megabit.file_match_report",
+ "license_only": false,
+ "matched": [
+  "click/core.py",
+  "click/decorators.py"
+ ],
+ "missing": [
+  "docs/complex.rst",
+  "tests/test_context.py"
+ ],
+ "missing_classification": {
+  "docs/complex.rst": "source",
+  "tests/test_context.py": "test"
+ },
+ "missing_source": [
+  "docs/complex.rst"
+ ],
+ "missing_tests": [
+  "tests/test_context.py"
+ ],
+ "score": 0.5047,
+ "source_change": true,
+ "source_coverage": true,
+ "source_files_matched": [
+  "click/core.py",
+  "click/decorators.py"
+ ],
+ "status": "review",
+ "test_only_target": false
+}

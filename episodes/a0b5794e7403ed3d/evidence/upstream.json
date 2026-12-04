@@ -1,6 +1,6 @@
 {
   "base_is_ancestor": true,
-  "clone": "/home/sumama/Private/MegaBit/megabit-data/repos/packaging-5de5720acd",
+  "clone": "<engine>",
   "diff_files": 2,
   "diff_sha256": "a95a8997bfe480acac9d633a693759477cd950d27f7cdb4fa8c2ef7dfcd46ac0",
   "kind": "megabit.upstream",

@@ -1,0 +1,90 @@
+{
+  "kind": "megabit.dataset.contract",
+  "schema": 3,
+  "contract_version": "2026-12-04",
+  "notes": [
+    "Structural contract for a shipped episode pair: <id>.episode.jsonl (raw record, immutable) and <id>.sample.jsonl (chat format, derived).",
+    "validate.py reads this file and does not carry a second copy of the shape. Change the noise here once.",
+    "additionalProperties is false everywhere the corpus owns the shape, so an accidental new field fails a gate instead of shipping.",
+    "Message content is not constrained by type: tool output is a string, and content may be empty only on an assistant turn that carries tool_calls."
+  ],
+  "sample": {
+    "required": ["id", "messages", "metadata", "provenance", "tools", "verification"],
+    "allowed": ["id", "messages", "metadata", "produced_diff_sha256", "provenance", "remediation", "tools", "verification"],
+    "one_json_line": true
+  },
+  "message": {
+    "required": ["role", "content"],
+    "allowed": ["role", "content", "tool_calls", "tool_call_id", "name", "truncated", "error", "duration_ms", "original_chars", "dropped_chars", "reasoning_content"],
+    "roles": ["system", "user", "assistant", "tool"],
+    "assistant_content_may_be_empty_with_tool_calls": true,
+    "reasoning_allowed_on": ["assistant"]
+  },
+  "tool_call": {
+    "required": ["id", "type", "name", "arguments", "function"],
+    "allowed": ["id", "type", "name", "arguments", "function", "arguments_raw", "parse_status", "raw_arguments_available"],
+    "type_value": "function",
+    "function_required": ["name", "arguments"],
+    "arguments_must_be_object": true,
+    "corrupt_call_shape": {
+      "note": "A call the model emitted with unparseable arguments keeps its raw text and is marked, never silently repaired.",
+      "required": ["parse_status", "arguments_raw"],
+      "parse_status_value": "error"
+    }
+  },
+  "tool_result": {
+    "required": ["role", "tool_call_id", "name", "content"],
+    "allowed": ["role", "tool_call_id", "name", "content", "truncated", "error", "duration_ms", "original_chars", "dropped_chars"],
+    "must_follow_its_call_turn": true
+  },
+  "metadata": {
+    "required": ["attempt_segments", "attempts", "composite_similarity", "ends_with_final_answer", "messages_normalization", "model", "reasoning_available", "review_rounds", "session_id", "split", "split_reason", "terminal_state", "tests_passed", "tests_ran", "tool_calls", "tool_names_used", "tool_outputs_truncated", "tool_spec_sha256", "tool_spec_version"],
+    "allowed": ["tooling_artifacts", "attempt_segments", "attempts", "composite_similarity", "ends_with_final_answer", "messages_normalization", "model", "model_reasoning_capable", "reasoning_available", "reasoning_capture_status", "reasoning_kind", "reasoning_raw_exchange_count", "reasoning_request_ids", "reasoning_secret_redactions", "reasoning_segments", "reasoning_segments_sha256", "reasoning_unrecoverable", "review_rounds", "session_id", "similarity", "similarity_breakdown", "split", "split_reason", "terminal_state", "tests_passed", "tests_ran", "tool_calls", "tool_name_aliases", "tool_names_canonicalized", "tool_names_unmapped", "tool_names_used", "tool_output_policy", "tool_outputs_truncated", "tool_spec_sha256", "tool_spec_version", "v2", "produced_diff_artifacts"],
+    "similarity_keys_are_duplicates": ["similarity", "composite_similarity"]
+  },
+  "provenance": {
+    "required": ["base_commit", "generator", "generator_version", "harness", "license_spdx", "mode", "model", "repo_name", "repo_url", "session_id", "source_verified", "source_verify_reason", "target_commit", "target_message", "task_fingerprint", "task_id", "task_mac_valid", "ticket_summary"],
+    "allowed": ["base_commit", "contract_engine", "generator", "generator_version", "harness", "license_spdx", "mode", "model", "qa_tests_seeded", "repo_name", "repo_url", "session_id", "source_verified", "source_verify_reason", "target_commit", "target_message", "task_fingerprint", "task_id", "task_mac_valid", "ticket_summary", "verification_line_similarity", "verification_passed"],
+    "repo_url_must_match": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+    "repo_name_must_equal_url_basename": true,
+    "commit_must_be_sha1": true
+  },
+  "truncation": {
+    "marker_present_when_truncated": true,
+    "observed_max_message_chars": 8124,
+    "configured_bound_chars": 8131,
+    "note": "The observed maximum is a measurement. The configured bound is arithmetic from head plus tail plus marker. Both are published, never merged into one number."
+  },
+  "tools": {
+    "file": "episodes/tools.json",
+    "payload_digest_field": "sha256",
+    "payload_digest_covers": "canonical JSON of the tools array, sort_keys, separators (',', ':')",
+    "canonical_names_field": "canonical_names",
+    "note": "The sha256 field inside tools.json is a digest of the tools payload, not of the file. The file digest is published by metrics.json and the release manifest. L6 proves the payload digest; nothing claims the other."
+  },
+  "paths": {
+    "forbidden_patterns": ["(^|[\"' /])/home/[A-Za-z0-9._-]+/", "(^|[\"' /])/Users/[A-Za-z0-9._-]+/", "(^|[\"' /])/tmp/mb-"],
+    "applies_to": "every data file the corpus publishes except message content and tool records, and except the tooling that detects these patterns",
+    "windows_note": "A Windows path in tool output such as C:\\\\Users\\\\<user>\\\\AppData is a placeholder the agent read, not a workstation path, so it is content and stays. Only a real home directory of the producing machine is a leak.",
+    "content_policy": "Message content is the record of what the model saw. It is inventoried, never rewritten. forensic/content_path_inventory.json holds the reviewed set, and a new occurrence fails L10 until it is reviewed and the inventory is regenerated."
+  },
+  "splits": {
+    "tiers": ["cpt", "sft", "research", "quarantine"],
+    "rules_file": "schema/split.rules.json",
+    "files": {
+      "cpt": "splits/cpt.json",
+      "sft": "splits/sft.json",
+      "research": "splits/research.json",
+      "quarantine": "splits/quarantine.json"
+    }
+  },
+  "index": {
+    "file": "episodes/index.json",
+    "generated_by": "scripts/reconcile_index.py",
+    "status_values": ["verified", "archive"]
+  },
+  "metrics": {
+    "file": "metrics.json",
+    "generated_by": "scripts/metrics.py"
+  }
+}

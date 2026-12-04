@@ -11,7 +11,7 @@
   ],
   "export_committed": true,
   "outcome": "valid",
-  "raw_path": "/home/sumama/Private/MegaBit/megabit-data/episodes/1d47fe41d7c98207/1d47fe41d7c98207.episode.jsonl",
+  "raw_path": "<engine>",
   "raw_sha256": "c4f77780074b4793c0dafe67dd0593e265dde85411491791880ca1c3868f39c7",
   "reasoning": {
     "available": true,
@@ -748,7 +748,7 @@
         "truncated": false
       }
     ],
-    "raw_dir": "/home/sumama/Private/MegaBit/megabit-data/episodes/1d47fe41d7c98207/raw/provider",
+    "raw_dir": "<engine>",
     "raw_exchange_count": 36,
     "reason": null,
     "reasoning_chars": 85908,
@@ -797,7 +797,7 @@
     "unrecoverable": false
   },
   "review_rounds": 1,
-  "sample_path": "/home/sumama/Private/MegaBit/megabit-data/episodes/1d47fe41d7c98207/1d47fe41d7c98207.sample.jsonl",
+  "sample_path": "<engine>",
   "sample_sha256": "6fee838a9d33633207a742bd1b669f87816c52208f16c9e6708bc297b3549b54",
   "schema": 1,
   "segment": {

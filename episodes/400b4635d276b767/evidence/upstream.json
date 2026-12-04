@@ -1,6 +1,6 @@
 {
   "base_is_ancestor": true,
-  "clone": "/home/sumama/Private/MegaBit/megabit-data/repos/tenacity-e9dd6a3faf",
+  "clone": "<engine>",
   "diff_files": 2,
   "diff_sha256": "fa102e268931f3f4ce1d2f894c3920602bddfa9c6c98d51fec5fddbe44ab6a80",
   "kind": "megabit.upstream",
