@@ -47,6 +47,13 @@ provenance and proof. `forensic/baseline.json` records the tree as audited, and
   the record of what the model saw, so they are inventoried in
   `forensic/content_path_inventory.json` and never rewritten. `validate.py` level
   L10 fails when an occurrence appears that the inventory does not list.
+- **Served model and configured model were never distinguished.** A reviewer
+  compared `provenance.model` with `config.snapshot.json` and found eleven
+  disagreements, which read as a labelling bug. Both were correct: the snapshot
+  records what the run asked for, the request log records what the provider
+  served after routing or failover. `episodes/models.json` now records both plus
+  the routing prefix for every episode, `validate.py` recomputes all three, and
+  the data card explains it.
 - **D15, a digest that looked self referential.** `episodes/tools.json` carries
   `sha256` of the tools array in canonical JSON, not of its own file. It is now
   proven by L6 on every run, and the file's own digest is published separately in

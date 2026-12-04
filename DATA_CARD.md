@@ -73,16 +73,31 @@ redistribute derived data, keep the upstream notices.
 ### Generating models
 
 <!-- metrics:begin models -->
-| Model | Episodes |
+| Served model | Episodes |
 |---|---|
 | `deepseek-v4.1-flash:free` | 37 |
 | `stealth/space-bunny-alpha` | 34 |
 | `codestral-latest` | 1 |
+
+| Configured model | Episodes |
+|---|---|
+| `stealth/space-bunny-alpha` | 34 |
+| `deepseek-v4.1-flash:free` | 28 |
+| `qwen/qwen3.8-max:free` | 6 |
+| `z-ai/glm-5.3-flash:free` | 4 |
+
+The provider served a different model than the run configured on 11 of 72 episodes, through routing or failover (`pinned_primary` 60, `tokenharbor_deepseek_v41_flash_free` 10, `empero_qwen38_27b_fp8` 1, `failover` 1). `episodes/models.json` records both for every episode, and `provenance.model` is always the served model.
 <!-- metrics:end models -->
 
 The model is recorded per episode in `provenance.model`. It matters for training
 because a model's habits become the corpus's habits, and three sources is a wider
 base than one.
+
+`provenance.model` is the model the provider **served**, read from the request log.
+`config.snapshot.json` names the model the run **configured**, and on eleven
+episodes the provider routed or failed over to something else. Both are published
+in `episodes/models.json` with the routing prefix, so the disagreement a reviewer
+finds between a sample and its config snapshot is explained rather than silent.
 
 ### Sessions, attempts and reviews
 
@@ -177,6 +192,11 @@ Signals that are published but not promised:
 
 These are the limits a consumer should hold us to:
 
+- **This is a tool-calling corpus, not a coding-performance corpus.** It teaches
+  the shape of a session: read, plan, call, fail, repair. Fine-tuning on it
+  improved tool-call emission and did not improve coding or tool selection, and
+  it barely generalised to an external tool benchmark. Read the corpus that way
+  and it is useful; read it as a coding benchmark and it will disappoint you.
 - **Python only.** Five mainstream libraries: packaging, click, attrs, tenacity,
   cli. No systems code, no frontend, no infrastructure.
 - **The tickets are near-spec.** Each names the files to look at, and each episode
@@ -188,6 +208,16 @@ These are the limits a consumer should hold us to:
   is the transcript in order, not a labelled rationale.
 - **Small.** 72 episodes and about 1.3M tokens. A component in a mixture, not a
   corpus to train on alone.
+- **No standalone no-tool task.** The 70 text-only assistant turns are final
+  answers inside tool sessions, not independent questions answered without a
+  tool. Train on this corpus alone and a model can drift toward calling a tool
+  for everything; add no-tool examples to the mixture if that matters to you.
+- **Tool distribution is uneven.** `bash` is 1,021 of 2,482 calls; `glob` has 3
+  and `todoread` has 1. The corpus teaches shell-driven work far better than
+  navigation, and a model trained on it will over-use the shell.
+- **Parallel-call turns may carry an empty content string**, never a missing one.
+  The narration that announces a batch sits in the turn before it, so a
+  three-call turn with `content: ""` is the shipped shape rather than damage.
 - **Two episodes hit the iteration cap** and are labelled `research`. Two more
   produced only a test log; that log is classified under `tooling_artifacts`
   instead of posing as a source change.
@@ -335,7 +365,7 @@ python3 scripts/audit_value.py
 ## Size
 
 <!-- metrics:begin size -->
-2,567 files, 79.6 MB under `episodes/`, plus the split, schema and documentation files. The release archive total is recorded in `release_manifest.json`.
+2,568 files, 79.6 MB under `episodes/`, plus the split, schema and documentation files. The release archive total is recorded in `release_manifest.json`.
 <!-- metrics:end size -->
 
 ## Intended use

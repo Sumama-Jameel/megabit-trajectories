@@ -210,6 +210,11 @@ def build() -> dict:
         splits[tier] = (json.loads(path.read_text(encoding="utf-8")).get("count", 0)
                         if path.exists() else 0)
 
+    model_index = {}
+    model_index_path = ROOT / "episodes" / "models.json"
+    if model_index_path.exists():
+        model_index = json.loads(model_index_path.read_text(encoding="utf-8"))
+
     tools_path = ROOT / "episodes" / "tools.json"
     tools_doc = json.loads(tools_path.read_text(encoding="utf-8"))
     payload = json.dumps(tools_doc["tools"], sort_keys=True, separators=(",", ":"))
@@ -292,6 +297,9 @@ def build() -> dict:
         "review_rounds": dict(sorted(review_rounds.items())),
         "terminal_state": dict(sorted(terminal.items())),
         "models": dict(sorted(models.items())),
+        "models_configured": dict(sorted((model_index.get("configured") or {}).items())),
+        "models_rerouted": model_index.get("rerouted", 0),
+        "model_routes": dict(sorted((model_index.get("routes") or {}).items())),
         "repos": dict(sorted(repos.items())),
         "splits": splits,
         "tooling": {

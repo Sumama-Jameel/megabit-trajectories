@@ -301,6 +301,7 @@ Most of these are bigger. Rig is two orders of magnitude bigger with a trained m
 - **Python only.** Five mainstream libraries. No systems code, no frontend, no infrastructure.
 - **The tickets are near-spec.** Every ticket names the files to look at and every episode ships a hints file with paths; the QA tests are seeded from the human patch. The median recorded change is 22 added and 5 removed lines over 2 files.
 - **Not contamination-free.** The target commit is public, so the fix is derivable from upstream. Use it for training and research, not as a clean leaderboard.
+- **Tool-heavy, and unevenly so.** `bash` is 1,021 of 2,482 calls, `glob` has 3, `todoread` has 1. There is no standalone no-tool task: the 70 text-only turns are final answers inside a tool session. A model trained on this alone drifts toward always calling a tool.
 - **Two episodes are labelled `research_only`** because they ended at the iteration cap, and both record an agent-written test log inside their final diff. They are kept and flagged, not hidden.
 - **Fine-tuning results live in [megabit-finetune](https://github.com/Sumama-Jameel/megabit-finetune).** Check it before training or fine-tuning on this corpus; it holds the pipelines, evaluation harness, and all the reported numbers.
 

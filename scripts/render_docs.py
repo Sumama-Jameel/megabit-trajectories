@@ -180,10 +180,25 @@ def block_licenses(metrics: dict) -> str:
 
 
 def block_models(metrics: dict) -> str:
-    lines = ["| Model | Episodes |", "|---|---|"]
+    configured = metrics.get("models_configured") or {}
+    lines = ["| Served model | Episodes |", "|---|---|"]
     for model, count in sorted(metrics["models"].items(),
                                key=lambda kv: (-kv[1], kv[0])):
         lines.append(f"| `{model}` | {count} |")
+    if configured:
+        lines += ["", "| Configured model | Episodes |", "|---|---|"]
+        for model, count in sorted(configured.items(),
+                                   key=lambda kv: (-kv[1], kv[0])):
+            lines.append(f"| `{model}` | {count} |")
+        rerouted = metrics.get("models_rerouted", 0)
+        routes = metrics.get("model_routes") or {}
+        detail = ", ".join(f"`{name}` {count}" for name, count in
+                           sorted(routes.items(), key=lambda kv: (-kv[1], kv[0])))
+        lines += ["",
+                  f"The provider served a different model than the run configured on "
+                  f"{rerouted} of {metrics['episodes']} episodes, through routing or "
+                  f"failover ({detail}). `episodes/models.json` records both for "
+                  f"every episode, and `provenance.model` is always the served model."]
     return "\n".join(lines)
 
 

@@ -22,6 +22,7 @@ check:
 	$(PYTHON) scripts/sanitize_paths.py --check
 	$(PYTHON) scripts/rehash.py --check
 	$(PYTHON) scripts/reconcile_index.py --check
+	$(PYTHON) scripts/build_model_index.py --check
 	$(PYTHON) scripts/build_splits.py --check
 	$(PYTHON) scripts/metrics.py --check
 	$(PYTHON) scripts/render_docs.py --check
@@ -45,6 +46,7 @@ splits:
 	$(PYTHON) scripts/build_splits.py
 
 release: splits metrics docs
+	$(PYTHON) scripts/build_model_index.py --apply
 	$(PYTHON) scripts/check_evidence.py --quiet
 	$(PYTHON) scripts/validate.py --full --quiet
 	$(PYTHON) scripts/release.py

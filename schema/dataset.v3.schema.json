@@ -78,6 +78,12 @@
       "quarantine": "splits/quarantine.json"
     }
   },
+  "models": {
+    "file": "episodes/models.json",
+    "generated_by": "scripts/build_model_index.py",
+    "note": "provenance.model is the model the provider served, read from the request log. provenance.model_configured is not a field; the configured model lives here, because it differs on some episodes when routing or failover picked another model. A consumer that compares provenance.model with config.snapshot.json will see a disagreement on purpose, and this file is the explanation.",
+    "fields": ["task_id", "configured", "served", "published", "route", "rerouted"]
+  },
   "index": {
     "file": "episodes/index.json",
     "generated_by": "scripts/reconcile_index.py",

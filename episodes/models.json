@@ -1,0 +1,603 @@
+{
+ "configured": {
+  "deepseek-v4.1-flash:free": 28,
+  "qwen/qwen3.8-max:free": 6,
+  "stealth/space-bunny-alpha": 34,
+  "z-ai/glm-5.3-flash:free": 4
+ },
+ "episodes": [
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "012ad533e237baaf"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "032c699ac1c2d252"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "0571b7eb5d6b7555"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "1039a0159065c3b0"
+  },
+  {
+   "configured": "qwen/qwen3.8-max:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": true,
+   "route": "tokenharbor_deepseek_v41_flash_free",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "114f10e73ae47ce3"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "12817d803e8f9f1c"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "1b1f2e9f7ff0fd2a"
+  },
+  {
+   "configured": "qwen/qwen3.8-max:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": true,
+   "route": "tokenharbor_deepseek_v41_flash_free",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "1bdf5e7c144469b8"
+  },
+  {
+   "configured": "z-ai/glm-5.3-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": true,
+   "route": "tokenharbor_deepseek_v41_flash_free",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "1d47fe41d7c98207"
+  },
+  {
+   "configured": "qwen/qwen3.8-max:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": true,
+   "route": "tokenharbor_deepseek_v41_flash_free",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "1eb9f1613651e8fb"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "codestral-latest",
+   "rerouted": true,
+   "route": "failover",
+   "served": "codestral-latest",
+   "task_id": "1f3dfd68ce2f10fd"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "21721c8be6eec2d5"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "2288ac90554bcfa6"
+  },
+  {
+   "configured": "qwen/qwen3.8-max:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": true,
+   "route": "tokenharbor_deepseek_v41_flash_free",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "23fcc876cc35b523"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "25e452d88c01814e"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "2b67051b08a2794f"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "2d6f3e5f14681273"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "2f219d6f06d064cc"
+  },
+  {
+   "configured": "z-ai/glm-5.3-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": true,
+   "route": "tokenharbor_deepseek_v41_flash_free",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "30f1260c8e387714"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "31fc77740af45bd4"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "33da938be0a526fb"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "349db9dae0e05b9e"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "3a35d6717919075a"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "3fc1a5fb92713be9"
+  },
+  {
+   "configured": "qwen/qwen3.8-max:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": true,
+   "route": "tokenharbor_deepseek_v41_flash_free",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "400b4635d276b767"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "407fa06b826e1657"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "44a7dbbd48675f67"
+  },
+  {
+   "configured": "qwen/qwen3.8-max:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": true,
+   "route": "tokenharbor_deepseek_v41_flash_free",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "467619066bf26662"
+  },
+  {
+   "configured": "z-ai/glm-5.3-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": true,
+   "route": "tokenharbor_deepseek_v41_flash_free",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "47f552c39ae342da"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "490a433138e1fe8e"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "4c434330ee44b096"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "4f8401a368bba994"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "5760e3b4271e5d3e"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "57b500b3a9ee36b6"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "empero_qwen38_27b_fp8",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "611e35323caaf082"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "73246683fe7ee6c6"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "7bd0a927168a14f3"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "7d2d3557467897b4"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "81a8b6b065bafe21"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "864a19a5d07ecac7"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "86fc0604d03248ba"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "8a4bf108bb03b794"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "8b48d640ad1f1576"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "8bb1081352bda3fc"
+  },
+  {
+   "configured": "z-ai/glm-5.3-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": true,
+   "route": "tokenharbor_deepseek_v41_flash_free",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "92eeee01d17788f6"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "94dab878e2c9a0ec"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "966101f98864fafa"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "979988594a97aafb"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "99a4bccd5addbb0e"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "9abc66072ab1bc9b"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "a066c3d9cbcb7e18"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "a0b5794e7403ed3d"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "a535207a360b1f44"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "a5e823c9f6618766"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "aeb75d2533b23d63"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "af381a10e779f1a2"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "afd00fe36c2ad88c"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "b37ef87e467d64e6"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "b8d783f57b4b84eb"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "b9e9143d07b01282"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "c929463c84ceb538"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "d6f539cc3e8728e8"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "d6f9cc39994bea23"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "e053a2849dddbebe"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "e0de8e048c30d0d6"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "e26dcadd33b6e8a6"
+  },
+  {
+   "configured": "deepseek-v4.1-flash:free",
+   "published": "deepseek-v4.1-flash:free",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "deepseek-v4.1-flash:free",
+   "task_id": "e3a02407766bdf33"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "ebaa0de9c4092fd4"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "efd63c576c434d63"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "f20d68038c27594c"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "fd65634c348f1601"
+  },
+  {
+   "configured": "stealth/space-bunny-alpha",
+   "published": "stealth/space-bunny-alpha",
+   "rerouted": false,
+   "route": "pinned_primary",
+   "served": "stealth/space-bunny-alpha",
+   "task_id": "fe34f71ffe61ad61"
+  }
+ ],
+ "generated_by": "scripts/build_model_index.py",
+ "kind": "megabit.model.index",
+ "models": {
+  "codestral-latest": 1,
+  "deepseek-v4.1-flash:free": 37,
+  "stealth/space-bunny-alpha": 34
+ },
+ "note": "configured is the model the run asked for, from config.snapshot.json. served is the model the provider actually used, from the request log. route is the provider prefix the log added. rerouted is true when routing or failover served a different model than the one configured.",
+ "published_mismatches": 0,
+ "rerouted": 11,
+ "routes": {
+  "empero_qwen38_27b_fp8": 1,
+  "failover": 1,
+  "pinned_primary": 60,
+  "tokenharbor_deepseek_v41_flash_free": 10
+ },
+ "schema": 1
+}

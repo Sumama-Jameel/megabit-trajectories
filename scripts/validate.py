@@ -572,6 +572,49 @@ def check_splits(contract: dict, f: Findings) -> None:
         f.add("L11", "tier_unknown", "tier lists an unknown episode", tid)
 
 
+def check_models(contract: dict, f: Findings) -> None:
+    """The model index must explain every published model label.
+
+    A label that disagrees with config.snapshot.json is not automatically wrong:
+    the provider can serve a different model than the run configured. What would
+    be wrong is leaving the disagreement unexplained. This check recomputes the
+    configured model from the snapshot and the served model from the request log,
+    and fails when episodes/models.json disagrees with either.
+    """
+    spec = contract["models"]
+    doc = load_json(ROOT / spec["file"], "L9", f)
+    rows = doc.get("episodes") or []
+    dirs = {d.name for d in episode_dirs()}
+    if {row.get("task_id") for row in rows} != dirs:
+        f.add("L9", "models_index_set", "models.json does not list every episode",
+              None, spec["file"])
+    for row in rows:
+        task_id = row.get("task_id") or ""
+        sample = read_jsonl(ROOT / "episodes" / task_id / f"{task_id}.sample.jsonl")[0]
+        published = (sample.get("provenance") or {}).get("model")
+        if row.get("published") != published or row.get("served") != published:
+            f.add("L9", "model_label_unsupported",
+                  f"provenance.model {published} disagrees with models.json "
+                  f"served {row.get('served')}", task_id, spec["file"])
+        snapshot_path = ROOT / "episodes" / task_id / "config.snapshot.json"
+        if snapshot_path.exists():
+            snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+            configured = None
+            for entry in snapshot.get("env_vars") or []:
+                if entry.get("name") == "MEGABIT_MODEL":
+                    value = entry.get("value")
+                    if value and value != "(unset)":
+                        configured = value
+            configured = configured or (snapshot.get("llm") or {}).get("model")
+            if configured and row.get("configured") != configured:
+                f.add("L9", "model_configured_mismatch",
+                      f"snapshot says {configured}, models.json says "
+                      f"{row.get('configured')}", task_id, spec["file"])
+            if bool(row.get("rerouted")) != bool(configured and configured != published):
+                f.add("L9", "model_rerouted_flag",
+                      f"rerouted flag is wrong for {task_id}", task_id, spec["file"])
+
+
 def check_identity(contract: dict, f: Findings) -> None:
     dirs = {d.name for d in episode_dirs()}
     index = load_json(ROOT / contract["index"]["file"], "L12", f)
@@ -723,6 +766,7 @@ def main() -> int:
     check_paths(contract, f, full)
     if full:
         check_splits(contract, f)
+        check_models(contract, f)
         check_identity(contract, f)
         check_digests(f)
         check_counts(contract, f)

@@ -20,8 +20,8 @@
   "episode_dirs": 72,
   "evidence_manifests": 72,
   "index_rows": 72,
-  "payload_bytes": 79610924,
-  "payload_files": 2567,
+  "payload_bytes": 79628158,
+  "payload_files": 2568,
   "payload_mb": 79.6
  },
  "generated_by": "scripts/metrics.py",
@@ -48,11 +48,24 @@
   "text_only_answer_turns": 70,
   "total": 4588
  },
+ "model_routes": {
+  "empero_qwen38_27b_fp8": 1,
+  "failover": 1,
+  "pinned_primary": 60,
+  "tokenharbor_deepseek_v41_flash_free": 10
+ },
  "models": {
   "codestral-latest": 1,
   "deepseek-v4.1-flash:free": 37,
   "stealth/space-bunny-alpha": 34
  },
+ "models_configured": {
+  "deepseek-v4.1-flash:free": 28,
+  "qwen/qwen3.8-max:free": 6,
+  "stealth/space-bunny-alpha": 34,
+  "z-ai/glm-5.3-flash:free": 4
+ },
+ "models_rerouted": 11,
  "note": "Every number here is computed from the files. Documentation renders these values and never restates them.",
  "quality": {
   "ends_with_final_answer": 70,
