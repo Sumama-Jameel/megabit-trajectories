@@ -15,6 +15,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from message_shape import rejection_pairing_problems  # noqa: E402
 
 
 def sha256(path: Path) -> str:
@@ -72,24 +74,7 @@ def _check_v2_sample(ep: Path, problems: list) -> None:
         problems.append("sample_v2 must contain exactly one JSON line")
         return
     messages = rows[0].get("messages") or []
-    kept: dict[str, dict] = {}
-    for m in messages:
-        for call in (m.get("tool_calls") or []):
-            if (call.get("parse_status") == "error"
-                    and isinstance(call.get("arguments_raw"), str)
-                    and call.get("arguments_raw")):
-                kept[str(call.get("id"))] = call
-    tool_by_id = {str(m.get("tool_call_id")): m for m in messages
-                  if m.get("role") == "tool"}
-    for cid, call in kept.items():
-        tool = tool_by_id.get(cid)
-        if tool is None:
-            problems.append(f"kept rejection has no tool result: {cid}")
-            continue
-        if tool.get("error") != "rejected":
-            problems.append(f"kept rejection lacks rejection marker: {cid}")
-        if not str(tool.get("content") or "").strip():
-            problems.append(f"kept rejection has no error text: {cid}")
+    problems.extend(rejection_pairing_problems(messages))
 
 
 def check_episode(ep: Path) -> list:

@@ -17,6 +17,8 @@ help:
 	@sed -n 's/^#   //p' Makefile | head -12
 
 check:
+	$(PYTHON) scripts/validate.py --selftest
+	$(PYTHON) retag_tools.py --selftest
 	$(PYTHON) verify.py --quiet
 	$(PYTHON) check_shape.py --quiet
 	$(PYTHON) scripts/sanitize_paths.py --check

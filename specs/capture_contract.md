@@ -47,6 +47,25 @@ honestly, and this file says which label it gets.
    would change the record.
 7. **The exporter states its accounting.** Raw calls, restored calls and left-out
    calls are recorded, not inferred by a consumer.
+8. **Messages are a strict chat record.** Every message has a string `content`;
+   an assistant turn may be empty only when it opens calls. No two assistant
+   turns sit next to each other. The system turn is first and unique, the user
+   turn is second and unique.
+9. **Call fields agree.** Flat `name` and `arguments` mirror `function.name` and
+   `function.arguments`; `arguments` is an object. A call the harness rejected
+   keeps its raw text under `arguments_raw` with `parse_status: error` and an
+   object `{}` in both argument fields.
+10. **Every result belongs to the call before it.** A tool result names its call,
+    carries string content, and sits in the block directly after that call turn.
+    Parallel results may appear in completion order, not call order.
+11. **Metadata is a view of the messages.** `tool_calls`, `tool_names_used`,
+    `tool_outputs_truncated`, `ends_with_final_answer`, `terminal_state` and
+    `merged_parallel_tool_calls` are derived from `messages[]`, never asserted
+    independently. The final text is not an accumulation of earlier assistant
+    turns.
+12. **A `sample_v2` layer is held to the same gate.** When a broken model-made
+    call is kept, the labeled wrapper and its rejection result are validated
+    with the same levels as the ordinary sample.
 
 ## Admission rules
 
@@ -81,3 +100,8 @@ honestly, and this file says which label it gets.
 | Documentation numbers match the data | `scripts/render_docs.py` and L20 |
 | Evidence completeness per tier | `scripts/check_evidence.py` and L15 |
 | Reproducible archive | `scripts/release.py`, `scripts/verify_release.py` |
+| Chat shape, call/result agreement, role order, final narration | L2, L3, L4, L5, L18, L23 in `scripts/validate.py` |
+| Metadata derived from messages, v2 kept rejections | L21, L22 in `scripts/validate.py` |
+| Shared rule implementation | `scripts/message_shape.py`, used by `check_shape.py`, `verify.py`, `validate.py` |
+| Gate self-test | `scripts/validate.py --selftest`, `retag_tools.py --selftest` |
+| Redaction offsets and digests | `scripts/sanitize_paths.py --refresh-map`, `scripts/rehash.py --check` |

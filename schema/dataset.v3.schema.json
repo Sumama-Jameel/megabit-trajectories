@@ -1,23 +1,41 @@
 {
   "kind": "megabit.dataset.contract",
   "schema": 3,
-  "contract_version": "2026-12-04",
+  "contract_version": "2026-12-05",
   "notes": [
     "Structural contract for a shipped episode pair: <id>.episode.jsonl (raw record, immutable) and <id>.sample.jsonl (chat format, derived).",
     "validate.py reads this file and does not carry a second copy of the shape. Change the noise here once.",
     "additionalProperties is false everywhere the corpus owns the shape, so an accidental new field fails a gate instead of shipping.",
-    "Message content is not constrained by type: tool output is a string, and content may be empty only on an assistant turn that carries tool_calls."
+    "Every message content is a string. Empty content is allowed only on an assistant turn that carries tool_calls; a null or missing content fails the gate before a strict chat template sees it.",
+    "Flat call fields (name, arguments) mirror the nested function object, and a tool result names and follows the call it answers."
   ],
   "sample": {
     "required": ["id", "messages", "metadata", "provenance", "tools", "verification"],
     "allowed": ["id", "messages", "metadata", "produced_diff_sha256", "provenance", "remediation", "tools", "verification"],
     "one_json_line": true
   },
+  "v2_sample": {
+    "suffix": ".sample_v2.jsonl",
+    "when_present": "validated with the same levels as the v1 sample",
+    "one_json_line": true,
+    "kept_rejection": {
+      "parse_status": "error",
+      "arguments_is_object": true,
+      "arguments_raw_required": true,
+      "paired_result_required": true,
+      "paired_result_error": "rejected",
+      "paired_result_content_nonempty": true
+    },
+    "note": "The v1 sample stays byte-for-byte as published. v2 keeps the broken call in a labeled wrapper, so a strict reader can branch on parse_status before parsing arguments."
+  },
   "message": {
     "required": ["role", "content"],
     "allowed": ["role", "content", "tool_calls", "tool_call_id", "name", "truncated", "error", "duration_ms", "original_chars", "dropped_chars", "reasoning_content"],
     "roles": ["system", "user", "assistant", "tool"],
     "assistant_content_may_be_empty_with_tool_calls": true,
+    "content_must_be_string": true,
+    "system_must_be_first_and_unique": true,
+    "user_must_be_second_and_unique": true,
     "reasoning_allowed_on": ["assistant"]
   },
   "tool_call": {
@@ -26,6 +44,9 @@
     "type_value": "function",
     "function_required": ["name", "arguments"],
     "arguments_must_be_object": true,
+    "flat_fields_must_mirror_function": ["name", "arguments"],
+    "arguments_raw_only_with_parse_status": "error",
+    "name_must_be_declared_in_sample_tools": true,
     "corrupt_call_shape": {
       "note": "A call the model emitted with unparseable arguments keeps its raw text and is marked, never silently repaired.",
       "required": ["parse_status", "arguments_raw"],
@@ -35,12 +56,22 @@
   "tool_result": {
     "required": ["role", "tool_call_id", "name", "content"],
     "allowed": ["role", "tool_call_id", "name", "content", "truncated", "error", "duration_ms", "original_chars", "dropped_chars"],
-    "must_follow_its_call_turn": true
+    "must_follow_its_call_turn": true,
+    "name_must_match_call": true,
+    "result_order_within_parallel_batch_is_completion_order": true
   },
   "metadata": {
     "required": ["attempt_segments", "attempts", "composite_similarity", "ends_with_final_answer", "messages_normalization", "model", "reasoning_available", "review_rounds", "session_id", "split", "split_reason", "terminal_state", "tests_passed", "tests_ran", "tool_calls", "tool_names_used", "tool_outputs_truncated", "tool_spec_sha256", "tool_spec_version"],
-    "allowed": ["tooling_artifacts", "attempt_segments", "attempts", "composite_similarity", "ends_with_final_answer", "messages_normalization", "model", "model_reasoning_capable", "reasoning_available", "reasoning_capture_status", "reasoning_kind", "reasoning_raw_exchange_count", "reasoning_request_ids", "reasoning_secret_redactions", "reasoning_segments", "reasoning_segments_sha256", "reasoning_unrecoverable", "review_rounds", "session_id", "similarity", "similarity_breakdown", "split", "split_reason", "terminal_state", "tests_passed", "tests_ran", "tool_calls", "tool_name_aliases", "tool_names_canonicalized", "tool_names_unmapped", "tool_names_used", "tool_output_policy", "tool_outputs_truncated", "tool_spec_sha256", "tool_spec_version", "v2", "produced_diff_artifacts"],
-    "similarity_keys_are_duplicates": ["similarity", "composite_similarity"]
+    "allowed": ["tooling_artifacts", "attempt_segments", "attempts", "composite_similarity", "ends_with_final_answer", "messages_normalization", "model", "model_reasoning_capable", "reasoning_available", "reasoning_capture_status", "reasoning_kind", "reasoning_raw_exchange_count", "reasoning_request_ids", "reasoning_secret_redactions", "reasoning_segments", "reasoning_segments_sha256", "reasoning_unrecoverable", "review_rounds", "session_id", "similarity", "similarity_breakdown", "split", "split_reason", "terminal_state", "tests_passed", "tests_ran", "tool_calls", "tool_name_aliases", "tool_names_canonicalized", "tool_names_unmapped", "tool_names_used", "tool_output_policy", "tool_outputs_truncated", "tool_spec_sha256", "tool_spec_version", "tool_naming", "v2", "remediation", "produced_diff_artifacts"],
+    "similarity_keys_are_duplicates": ["similarity", "composite_similarity"],
+    "derived_from_messages": {
+      "tool_calls": "count of tool_calls in messages",
+      "tool_names_used": "sorted distinct tool_call names",
+      "tool_outputs_truncated": "count of tool results carrying truncated true",
+      "ends_with_final_answer": "last turn is a text assistant answer with no calls",
+      "terminal_state": "final_answer exactly when ends_with_final_answer is true",
+      "messages_normalization.merged_parallel_tool_calls": "calls folded into compound turns, excluding kept rejections"
+    }
   },
   "provenance": {
     "required": ["base_commit", "generator", "generator_version", "harness", "license_spdx", "mode", "model", "repo_name", "repo_url", "session_id", "source_verified", "source_verify_reason", "target_commit", "target_message", "task_fingerprint", "task_id", "task_mac_valid", "ticket_summary"],

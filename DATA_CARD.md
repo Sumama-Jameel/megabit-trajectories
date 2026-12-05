@@ -343,6 +343,10 @@ gate passed on the licence hunk. It stays in the corpus as evidence and in no
 trainer file. `network_dependent` is `490a433138e1fe8e`: live httpbin.org in the
 coder and the seeded tests, no egress record, so not offline-reproducible.
 
+`metadata.tool_calls` counts calls in the shipped sample, not the raw attempt.
+`b37ef87e467d64e6` has 44 in v1 because one broken grep call is excluded; its
+`sample_v2.jsonl` keeps that call and has 45. Both raw records still say 45.
+
 ## Provenance and integrity
 
 - Every mined task is stamped with an HMAC; `provenance.task_mac_valid` records it.

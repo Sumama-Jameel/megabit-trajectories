@@ -12,12 +12,14 @@ the operation is lossless (rename there and back is byte-identical).
 
 What it rewrites
 ----------------
-* ``messages[].tool_calls[].name``
+* ``messages[].tool_calls[].name`` and ``[].function.name`` together
 * ``messages[].name`` on tool result messages
 * the per-sample ``tools`` catalog (``function.name``)
 * ``metadata.tool_names_used`` / ``tool_name_aliases`` / ``tool_spec_sha256``
 * ``episodes/tools.json``
-* the ``finalization.json`` sample digest, so ``verify.py`` still passes
+* the v2 kept-rejection sample when one ships beside the v1 sample
+* the recorded sample digests in ``finalization.json``, ``catalog.json``,
+  ``splits/*.json`` and ``redaction_map.json``
 
 It never rewrites message content. Prose that mentions a tool is evidence,
 not a name field.
@@ -54,6 +56,7 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -202,7 +205,8 @@ def effective_aliases(final: dict[str, str]) -> dict[str, str]:
         return dict(TOOL_NAME_ALIASES)
     table = {alias: final[canon]
              for alias, canon in TOOL_NAME_ALIASES.items() if canon in final}
-    table.update({canonical: name for canonical, name in final.items()})
+    table.update({canonical: name for canonical, name in final.items()
+                  if canonical != name})
     return table
 
 
@@ -265,6 +269,16 @@ def rename_tools(tools: list[dict], final: dict[str, str], *,
     return out
 
 
+def dumps_sample(record: dict) -> str:
+    """Serialize a sample without introducing forbidden line separators.
+
+    Non-ASCII prose stays literal, as the published files carry it, but U+2028
+    and U+2029 are written as JSON escapes so the text-hygiene gate still holds.
+    """
+    text = json.dumps(record, ensure_ascii=False, default=str)
+    return text.replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
+
 def rename_sample(record: dict, final: dict[str, str], *,
                   current: dict[str, str] | None = None) -> dict:
     table = translation(final, current)
@@ -274,6 +288,9 @@ def rename_sample(record: dict, final: dict[str, str], *,
             name = call.get("name")
             if name in table:
                 call["name"] = table[name]
+            fn = call.get("function")
+            if isinstance(fn, dict) and fn.get("name") in table:
+                fn["name"] = table[fn["name"]]
         if msg.get("role") == "tool":
             name = msg.get("name")
             if name in table:
@@ -336,6 +353,52 @@ def snapshot(path: Path, root: Path, backup_dir: Path) -> None:
     shutil.copy2(path, target)
 
 
+def refresh_digest_records(root: Path, digest_map: dict[str, str],
+                           path_bytes: dict[str, int]) -> int:
+    """Move every recorded sample digest after a rename.
+
+    catalog.json, the tier files and redaction_map.json all name the published
+    sample bytes. Leaving one behind would make a renamed tree fail its own
+    integrity gates, which is exactly the failure this tool exists to avoid.
+    """
+    targets = ["catalog.json", "redaction_map.json"]
+    targets += [f"splits/{tier}.json" for tier in
+                ("cpt", "sft", "research", "quarantine")]
+    touched = 0
+    keys = {"sha256", "after_sha256", "sample_sha256"}
+    for rel in targets:
+        path = root / rel
+        if not path.is_file():
+            continue
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        changed = False
+
+        def walk(obj) -> None:
+            nonlocal changed
+            if isinstance(obj, dict):
+                for key, value in list(obj.items()):
+                    if key in keys and isinstance(value, str) and value in digest_map:
+                        obj[key] = digest_map[value]
+                        changed = True
+                        ref = obj.get("path") or obj.get("sample_path")
+                        if isinstance(ref, str) and ref in path_bytes:
+                            obj["bytes"] = path_bytes[ref]
+                    else:
+                        walk(value)
+            elif isinstance(obj, list):
+                for item in obj:
+                    walk(item)
+
+        walk(doc)
+        if changed:
+            atomic_write_text(path, json.dumps(doc, indent=1, sort_keys=True) + "\n")
+            touched += 1
+    return touched
+
+
 def retag_corpus(corpus: Path, mapping: dict[str, str], *,
                  out: Path | None = None,
                  in_place: bool = False,
@@ -366,38 +429,50 @@ def retag_corpus(corpus: Path, mapping: dict[str, str], *,
 
     samples = 0
     raw_events = 0
+    digest_map: dict[str, str] = {}
+    path_bytes: dict[str, int] = {}
     for ep_dir in sorted(d for d in (root / "episodes").iterdir() if d.is_dir()):
         tid = ep_dir.name
-        sample_path = ep_dir / f"{tid}.sample.jsonl"
-        if not sample_path.is_file():
-            continue
-        if backup_dir:
-            snapshot(sample_path, root, backup_dir)
-        record = json.loads(sample_path.read_text(encoding="utf-8")
-                            .strip().split("\n")[0])
-        renamed = rename_sample(record, final, current=current)
-        atomic_write_text(sample_path, json.dumps(renamed, default=str) + "\n")
-        samples += 1
-
         raw_path = ep_dir / f"{tid}.episode.jsonl"
         fin_path = ep_dir / "finalization.json"
+        sample_paths = [ep_dir / f"{tid}.sample.jsonl"]
+        v2_path = ep_dir / f"{tid}.sample_v2.jsonl"
+        if v2_path.is_file():
+            sample_paths.append(v2_path)
+        for sample_path in sample_paths:
+            if not sample_path.is_file():
+                continue
+            if backup_dir:
+                snapshot(sample_path, root, backup_dir)
+            old_digest = sha256_file(sample_path)
+            record = json.loads(sample_path.read_text(encoding="utf-8")
+                                .strip().split("\n")[0])
+            renamed = rename_sample(record, final, current=current)
+            atomic_write_text(sample_path, dumps_sample(renamed) + "\n")
+            rel = sample_path.relative_to(root).as_posix()
+            digest_map[old_digest] = sha256_file(sample_path)
+            path_bytes[rel] = sample_path.stat().st_size
+            samples += 1
+            if sample_path == sample_paths[0] and fin_path.is_file():
+                if backup_dir:
+                    snapshot(fin_path, root, backup_dir)
+                try:
+                    fin = json.loads(fin_path.read_text(encoding="utf-8"))
+                    fin = fin if isinstance(fin, dict) else {}
+                except (OSError, json.JSONDecodeError):
+                    fin = {}
+                fin["sample_sha256"] = digest_map[old_digest]
+                if scope == "all" and raw_path.is_file():
+                    fin["raw_sha256"] = sha256_file(raw_path)
+                fin["tool_name_map"] = dict(final)
+                atomic_write_text(fin_path, json.dumps(fin, indent=2) + "\n")
+
         if scope == "all" and raw_path.is_file():
             if backup_dir:
                 snapshot(raw_path, root, backup_dir)
             raw_events += rewrite_raw_names(raw_path, final)
-        if fin_path.is_file():
-            if backup_dir:
-                snapshot(fin_path, root, backup_dir)
-            try:
-                fin = json.loads(fin_path.read_text(encoding="utf-8"))
-                fin = fin if isinstance(fin, dict) else {}
-            except (OSError, json.JSONDecodeError):
-                fin = {}
-            fin["sample_sha256"] = sha256_file(sample_path)
-            if scope == "all" and raw_path.is_file():
-                fin["raw_sha256"] = sha256_file(raw_path)
-            fin["tool_name_map"] = dict(final)
-            atomic_write_text(fin_path, json.dumps(fin, indent=2) + "\n")
+
+    refreshed = refresh_digest_records(root, digest_map, path_bytes)
 
     tools_path = root / "episodes" / "tools.json"
     if tools_path.is_file():
@@ -425,6 +500,7 @@ def retag_corpus(corpus: Path, mapping: dict[str, str], *,
         "name_map": final,
         "samples_rewritten": samples,
         "raw_events_renamed": raw_events,
+        "digest_records_refreshed": refreshed,
     }
 
 
@@ -436,18 +512,36 @@ def check_corpus(corpus: Path, mapping: dict[str, str]) -> list[str]:
     final = validate_name_map(mapping, known_sources=current)
     expected = set(final.values())
     problems: list[str] = []
-    for sample_path in sorted(episodes.glob("*/*.sample.jsonl")):
+    paths = sorted(list(episodes.glob("*/*.sample.jsonl"))
+                   + list(episodes.glob("*/*.sample_v2.jsonl")))
+    for sample_path in paths:
         tid = sample_path.parent.name
         try:
             record = json.loads(sample_path.read_text(encoding="utf-8")
-                                .strip().split("\n")[0])
+                                 .strip().split("\n")[0])
         except (OSError, json.JSONDecodeError) as exc:
             problems.append(f"{tid}: unreadable sample ({exc})")
             continue
-        names = {str(c.get("name")) for m in record.get("messages") or []
-                 for c in (m.get("tool_calls") or [])}
-        names |= {str(m.get("name")) for m in record.get("messages") or []
-                  if m.get("role") == "tool"}
+        names: set[str] = set()
+        calls_by_id: dict[str, str] = {}
+        for m in record.get("messages") or []:
+            for c in (m.get("tool_calls") or []):
+                flat = str(c.get("name"))
+                nested = str((c.get("function") or {}).get("name"))
+                if flat != nested:
+                    problems.append(
+                        f"{tid} {sample_path.name}: flat name {flat!r} != "
+                        f"function.name {nested!r}")
+                calls_by_id[str(c.get("id"))] = flat
+                names.add(flat)
+            if m.get("role") == "tool":
+                cid = str(m.get("tool_call_id"))
+                result_name = str(m.get("name"))
+                if cid in calls_by_id and calls_by_id[cid] != result_name:
+                    problems.append(
+                        f"{tid} {sample_path.name}: result {result_name!r} "
+                        f"!= call {calls_by_id[cid]!r}")
+                names.add(result_name)
         stray = sorted(n for n in names if n not in expected)
         if stray:
             problems.append(f"{tid}: names outside the profile: {stray}")
@@ -462,7 +556,70 @@ def check_corpus(corpus: Path, mapping: dict[str, str]) -> list[str]:
                                 f"{stray_tools}")
         else:
             problems.append(f"{tid}: no tools catalog in the sample")
+        meta = record.get("metadata") or {}
+        used = sorted(str(n) for n in (meta.get("tool_names_used") or []))
+        if used and used != sorted(names):
+            problems.append(f"{tid}: metadata.tool_names_used disagrees with calls")
     return problems
+
+
+# ---------------------------------------------------------------------- self test
+def selftest() -> int:
+    """Rename there and back on a synthetic tree, then prove both directions.
+
+    The test uses one real sample as a fixture, never the corpus as a target.
+    A failure here means a renamed tree could ship with a flat name, a nested
+    name and a catalog that disagree.
+    """
+    home = Path(__file__).resolve().parent
+    tid = "012ad533e237baaf"
+    sample_rel = Path("episodes") / tid / f"{tid}.sample.jsonl"
+    mapping = {"bash": "shell", "read": "view"}
+    inverse = {"shell": "bash", "view": "read"}
+    failures = 0
+
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp) / "base"
+        (base / "episodes" / tid).mkdir(parents=True)
+        shutil.copy2(home / sample_rel, base / sample_rel)
+        shutil.copy2(home / "episodes" / "tools.json",
+                     base / "episodes" / "tools.json")
+
+        out = Path(tmp) / "out"
+        retag_corpus(base, mapping, out=out)
+        problems = check_corpus(out, mapping)
+        if problems:
+            failures += 1
+            for problem in problems:
+                print(f"FAIL renamed tree: {problem}")
+        else:
+            print("ok   renamed tree: flat, nested, results and catalog agree")
+
+        renamed = json.loads((out / sample_rel).read_text(encoding="utf-8")
+                             .strip().split("\n")[0])
+        pairs = []
+        for message in renamed.get("messages") or []:
+            for call in (message.get("tool_calls") or []):
+                pairs.append((call.get("name"),
+                              (call.get("function") or {}).get("name")))
+        if any(a != b for a, b in pairs):
+            failures += 1
+            print("FAIL flat and nested names diverged after rename")
+        else:
+            print(f"ok   {len(pairs)} calls keep flat and nested names equal")
+
+        back = Path(tmp) / "back"
+        retag_corpus(out, inverse, out=back)
+        original = (base / sample_rel).read_bytes()
+        restored = (back / sample_rel).read_bytes()
+        if original != restored:
+            failures += 1
+            print("FAIL inverse rename is not byte identical")
+        else:
+            print("ok   rename there and back is byte identical")
+
+    print(f"\n{'pass' if not failures else 'FAIL'}: retag self-test")
+    return 1 if failures else 0
 
 
 # ------------------------------------------------------------------------ cli
@@ -489,6 +646,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="copy every touched file here before writing")
     parser.add_argument("--check", action="store_true",
                         help="validate a tree against the mapping; exit 1 on drift")
+    parser.add_argument("--selftest", action="store_true",
+                        help="rename there and back on a synthetic tree and verify")
     parser.add_argument("--report", default=None,
                         help="write the retag report to this path")
     args = parser.parse_args(argv)
@@ -496,6 +655,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.dump_profile:
         print(json.dumps(dump_profile(parse_name_map(args.map)), indent=2))
         return 0
+    if args.selftest:
+        return selftest()
 
     corpus = Path(args.corpus)
     mapping: dict[str, str] = {}

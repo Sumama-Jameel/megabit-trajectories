@@ -344,6 +344,144 @@ def apply() -> int:
     return 0
 
 
+def reanchor_by_context(frozen: str, current: str,
+                        pending: list[tuple[int, int, str, dict]]) -> list[int]:
+    """Locate replacement tokens when the file was rebuilt after sanitizing.
+
+    Context is cut at neighbouring replacement spans, so an adjacent pair of
+    removed paths cannot swallow the other one's text.
+    """
+    offsets: list[int] = []
+    counts: dict[str, int] = {}
+    for _, _, token, _ in pending:
+        counts[token] = counts.get(token, 0) + 1
+    positions: dict[str, list[int]] = {
+        token: [i for i in range(len(current)) if current.startswith(token, i)]
+        for token in counts
+    }
+    if all(len(positions[token]) == count for token, count in counts.items()):
+        used: dict[str, int] = {}
+        for _, _, token, _ in pending:
+            index = used.get(token, 0)
+            offsets.append(positions[token][index])
+            used[token] = index + 1
+        return offsets
+    for index, (pos, length, token, _) in enumerate(pending):
+        left = pending[index - 1][0] + pending[index - 1][1] if index else 0
+        right = pending[index + 1][0] if index + 1 < len(pending) else len(frozen)
+        chosen = None
+        for ctx in (48, 160, 512):
+            before = frozen[max(left, pos - ctx):pos]
+            after = frozen[pos + length:min(right, pos + length + ctx)]
+            needle = before + token + after
+            found = current.find(needle)
+            if found >= 0 and current.find(needle, found + 1) < 0:
+                chosen = found + len(before)
+                break
+        if chosen is None:
+            tokens = [i for i in range(len(current))
+                      if current.startswith(token, i)]
+            if len(tokens) != 1:
+                raise ValueError(f"replacement {token!r} is not unique")
+            chosen = tokens[0]
+        offsets.append(chosen)
+    return offsets
+
+
+def refresh_map() -> int:
+    """Re-anchor the recorded byte offsets to the published files.
+
+    The map was written before a later sample rebuild moved the metadata
+    farther down the file, so its offsets no longer point at the replacement
+    tokens. The original strings still exist at the frozen tag. Find each one
+    by its recorded digest, then locate the same context in the current file.
+    Only the map changes; no corpus file is rewritten.
+    """
+    path = MAP_PATH
+    if not path.exists():
+        print("nothing to refresh: redaction_map.json missing")
+        return 2
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    files = doc.get("files") or {}
+    notes: list[str] = []
+    obsolete: list[str] = []
+    for rel, entry in sorted(files.items()):
+        current_path = ROOT / rel
+        if not current_path.is_file():
+            obsolete.append(rel)
+            continue
+        try:
+            result = subprocess.run(
+                ["git", "show", f"{FROZEN_TAG}:{rel}"],
+                cwd=ROOT, capture_output=True, text=True)
+        except OSError as exc:
+            print(f"FAIL {rel}: cannot read the frozen version ({exc})")
+            return 1
+        if result.returncode != 0:
+            print(f"FAIL {rel}: not present at {FROZEN_TAG}")
+            return 1
+        frozen = result.stdout
+        current = current_path.read_text(encoding="utf-8")
+        replacements = entry.get("replacements") or []
+        if any(current.count(item["replacement"]) == 0 for item in replacements):
+            # A later reconciliation removed the path outright (for example a
+            # local clone name became a canonical GitHub URL). There is no
+            # redaction left in the published bytes to account for.
+            obsolete.append(rel)
+            continue
+        entry["before_sha256"] = sha256_text(frozen)
+        pending = []
+        seen: dict[str, int] = {}
+        for item in entry.get("replacements") or []:
+            length = int(item["removed_chars"])
+            target = item["removed_sha256"]
+            hits = [i for i in range(len(frozen) - length + 1)
+                    if sha256_text(frozen[i:i + length]) == target]
+            used = seen.get(target, 0)
+            if not hits or used >= len(hits):
+                print(f"FAIL {rel}: removed text matched {len(hits)} times")
+                return 1
+            seen[target] = used + 1
+            pending.append((hits[used], length, item["replacement"], item))
+        pending.sort(key=lambda row: row[0])
+        pieces: list[str] = []
+        offsets: list[int] = []
+        last = 0
+        for pos, length, token, _ in pending:
+            pieces.append(frozen[last:pos])
+            offsets.append(sum(len(piece) for piece in pieces))
+            pieces.append(token)
+            last = pos + length
+        pieces.append(frozen[last:])
+        rebuilt = "".join(pieces)
+        if rebuilt != current and len(rebuilt) != len(current):
+            try:
+                offsets = reanchor_by_context(frozen, current, pending)
+            except ValueError as exc:
+                print(f"FAIL {rel}: {exc}")
+                return 1
+        for (_, _, token, item), offset in zip(pending, offsets):
+            if not current.startswith(token, offset):
+                print(f"FAIL {rel}: replacement token is not at offset {offset}")
+                return 1
+            item["offset"] = offset
+        entry["after_sha256"] = sha256_file(current_path)
+        notes.append(rel)
+    for rel in obsolete:
+        files.pop(rel, None)
+    doc["files"] = files
+    doc["totals"] = {
+        "files": len(files),
+        "occurrences": sum(int(e.get("occurrences") or 0)
+                           for e in files.values()),
+    }
+    path.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n",
+                    encoding="utf-8")
+    print(f"re-anchored {len(notes)} redaction records to the published files; "
+          f"dropped {len(obsolete)} with no replacement left in the data")
+    return 0
+
+
 def revert() -> int:
     if not MAP_PATH.exists():
         print("nothing to revert: redaction_map.json missing")
@@ -370,8 +508,12 @@ def main() -> int:
     group.add_argument("--apply", action="store_true")
     group.add_argument("--inventory", action="store_true")
     group.add_argument("--revert", action="store_true")
+    group.add_argument("--refresh-map", action="store_true",
+                       help="re-anchor redaction_map.json offsets to published bytes")
     args = parser.parse_args()
 
+    if args.refresh_map:
+        return refresh_map()
     if args.revert:
         return revert()
     if args.inventory:

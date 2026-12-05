@@ -37,6 +37,12 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+from message_shape import (  # noqa: E402 - shared rules live in scripts/
+    sample_has_no_split_tool_blocks as _shared_no_split_blocks,
+    sample_merge_invariant as _shared_merge_invariant,
+)
+
 
 def sample_merge_invariant(messages: list[dict]) -> bool:
     """True when no two assistant turns sit next to each other.
@@ -60,11 +66,7 @@ def sample_merge_invariant(messages: list[dict]) -> bool:
     default: if the function is called and returns False, the sample
     still ships, but the publish gate records the violation.
     """
-    for i in range(len(messages) - 1):
-        if (messages[i].get("role") == "assistant"
-                and messages[i + 1].get("role") == "assistant"):
-            return False
-    return True
+    return _shared_merge_invariant(messages)
 
 
 def sample_has_no_split_tool_blocks(messages: list[dict]) -> bool:
@@ -77,7 +79,7 @@ def sample_has_no_split_tool_blocks(messages: list[dict]) -> bool:
     ``sample_merge_invariant``, expressed over the message stream rather
     than the raw events.
     """
-    return sample_merge_invariant(messages)
+    return _shared_no_split_blocks(messages)
 
 
 def check_sample_message_shape(sample_path: str) -> dict:

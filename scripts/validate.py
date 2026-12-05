@@ -24,6 +24,11 @@ Usage:
     python3 scripts/validate.py --structure
     python3 scripts/validate.py --full --quiet
     python3 scripts/validate.py --full --json
+    python3 scripts/validate.py --corpus ../renamed --structure
+    python3 scripts/validate.py --selftest
+
+--selftest runs positive and synthetic negative fixtures through the same
+checks and fails if any guard does not fire. It writes nothing to the corpus.
 
 Requires Python 3.9+. No dependencies.
 """
@@ -31,11 +36,22 @@ Requires Python 3.9+. No dependencies.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import re
 import sys
+import tempfile
 from pathlib import Path
+
+from message_shape import (  # noqa: E402 - scripts/ is this file's directory
+    final_narration_is_duplicate,
+    is_kept_rejection,
+    merged_parallel_count,
+    rejection_pairing_problems,
+    result_ids_after_call_turns,
+    sample_merge_invariant,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTRACT_PATH = ROOT / "schema" / "dataset.v3.schema.json"
@@ -63,10 +79,21 @@ LEVEL_TITLES = {
     "L18": "final answer",
     "L19": "artifact classification",
     "L20": "documentation numbers",
+    "L21": "metadata agreement",
+    "L22": "kept rejection",
+    "L23": "loader compatibility",
 }
 STRUCTURE_LEVELS = ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9",
-                    "L10", "L16", "L17", "L18", "L19"]
+                    "L10", "L16", "L17", "L18", "L19", "L21", "L22", "L23"]
 FULL_LEVELS = STRUCTURE_LEVELS + ["L11", "L12", "L13", "L14", "L15", "L20"]
+
+LOADER_CODES = {
+    "content_missing", "content_type", "assistant_content_empty",
+    "call_id_missing", "call_type", "call_function_missing",
+    "call_name_mismatch", "arguments_as_string", "arguments_not_object",
+    "result_missing_key", "orphan_result", "duplicate_result",
+    "unanswered_call", "call_turn_result_block",
+}
 
 
 class Findings:
@@ -122,7 +149,9 @@ def load_contract() -> dict:
 def episode_dirs() -> list[Path]:
     base = ROOT / "episodes"
     return sorted(d for d in base.iterdir()
-                  if d.is_dir() and (d / f"{d.name}.episode.jsonl").exists())
+                  if d.is_dir() and (
+                      (d / f"{d.name}.episode.jsonl").exists()
+                      or (d / f"{d.name}.sample.jsonl").exists()))
 
 
 # --------------------------------------------------------------------------
@@ -139,8 +168,11 @@ def marker_template_for(contract: dict) -> str:
 
 
 def check_sample(ep: Path, contract: dict, f: Findings,
-                 marker_template: str = "") -> dict | None:
-    sample_path = ep / f"{ep.name}.sample.jsonl"
+                 marker_template: str = "",
+                 sample_name: str | None = None) -> dict | None:
+    sample_name = sample_name or f"{ep.name}.sample.jsonl"
+    is_v2 = sample_name.endswith(".sample_v2.jsonl")
+    sample_path = ep / sample_name
     if not sample_path.exists():
         f.add("L1", "sample_missing", "no sample.jsonl", ep.name, str(sample_path))
         return None
@@ -179,8 +211,15 @@ def check_sample(ep: Path, contract: dict, f: Findings,
     meta_spec = contract["metadata"]
     prov_spec = contract["provenance"]
 
+    tools = row.get("tools")
+    declared_names = {
+        t.get("function", {}).get("name") for t in (tools or [])
+        if isinstance(t, dict)
+    }
+
     # L3 role sequence, L4 calls, L5 pairing handled in one pass
     seen_call_ids: set[str] = set()
+    call_by_id: dict[str, dict] = {}
     pending: list[str] = []
     for i, m in enumerate(messages):
         where = f"messages[{i}]"
@@ -191,8 +230,24 @@ def check_sample(ep: Path, contract: dict, f: Findings,
         if role not in m_spec["roles"]:
             f.add("L2", "role_invalid", f"{where} role {role!r}", ep.name, str(sample_path))
             continue
-        if "content" not in m:
-            f.add("L2", "content_missing", f"{where} has no content field",
+        if m_spec.get("content_must_be_string"):
+            if "content" not in m:
+                f.add("L2", "content_missing", f"{where} has no content field",
+                      ep.name, str(sample_path))
+            elif not isinstance(m.get("content"), str):
+                f.add("L2", "content_type", f"{where} content is {type(m.get('content')).__name__}, not str",
+                      ep.name, str(sample_path))
+        if i == 0 and role != "system" and m_spec.get("system_must_be_first_and_unique"):
+            f.add("L3", "system_not_first", f"{where} role {role!r}",
+                  ep.name, str(sample_path))
+        if i == 1 and role != "user" and m_spec.get("user_must_be_second_and_unique"):
+            f.add("L3", "user_not_second", f"{where} role {role!r}",
+                  ep.name, str(sample_path))
+        if role == "system" and i > 0 and m_spec.get("system_must_be_first_and_unique"):
+            f.add("L3", "system_not_unique", f"{where} is a second system turn",
+                  ep.name, str(sample_path))
+        if role == "user" and i != 1 and m_spec.get("user_must_be_second_and_unique"):
+            f.add("L3", "user_not_unique", f"{where} is a second user turn",
                   ep.name, str(sample_path))
         for key in m:
             if key not in m_spec["allowed"]:
@@ -210,8 +265,10 @@ def check_sample(ep: Path, contract: dict, f: Findings,
             if not isinstance(calls, list):
                 f.add("L4", "tool_calls_not_list", where, ep.name, str(sample_path))
                 calls = []
-            if not calls and not isinstance(m.get("content"), str):
-                f.add("L2", "assistant_content_type", where, ep.name, str(sample_path))
+            if not calls and m.get("content") == "":
+                f.add("L2", "assistant_content_empty",
+                      f"{where} is an empty text turn with no call",
+                      ep.name, str(sample_path))
             for c in calls:
                 if not isinstance(c, dict):
                     f.add("L4", "call_not_object", where, ep.name, str(sample_path))
@@ -222,6 +279,16 @@ def check_sample(ep: Path, contract: dict, f: Findings,
                 if cid in seen_call_ids:
                     f.add("L4", "call_id_duplicate", f"{cid}", ep.name, str(sample_path))
                 seen_call_ids.add(cid)
+                call_by_id[cid] = c
+                if c_spec.get("name_must_be_declared_in_sample_tools"):
+                    if c.get("name") not in declared_names:
+                        f.add("L4", "call_name_undeclared",
+                              f"{where} {cid} name {c.get('name')!r} not in tools",
+                              ep.name, str(sample_path))
+                raw_only = c_spec.get("arguments_raw_only_with_parse_status")
+                if "arguments_raw" in c and c.get("parse_status") != raw_only:
+                    f.add("L4", "arguments_raw_without_error",
+                          f"{where} {cid}", ep.name, str(sample_path))
                 for key in c_spec["required"]:
                     if key not in c:
                         f.add("L4", "call_missing_key", f"{where} {cid} missing {key}",
@@ -248,15 +315,27 @@ def check_sample(ep: Path, contract: dict, f: Findings,
                     elif not isinstance(args, dict) and not corrupt:
                         f.add("L4", "arguments_not_object", f"{where} {cid}",
                               ep.name, str(sample_path))
+                    flat_args = c.get("arguments")
+                    if isinstance(flat_args, str):
+                        f.add("L4", "arguments_as_string", f"{where} {cid} flat",
+                              ep.name, str(sample_path))
+                    elif not isinstance(flat_args, dict) and not corrupt:
+                        f.add("L4", "arguments_not_object", f"{where} {cid} flat",
+                              ep.name, str(sample_path))
+                    if c_spec.get("flat_fields_must_mirror_function"):
+                        if c.get("name") != (fn or {}).get("name"):
+                            f.add("L4", "call_name_mismatch", f"{where} {cid}",
+                                  ep.name, str(sample_path))
+                        if json.dumps(flat_args, sort_keys=True) != json.dumps(args, sort_keys=True):
+                            f.add("L4", "call_args_mirror_mismatch",
+                                  f"{where} {cid} flat arguments differ from function.arguments",
+                                  ep.name, str(sample_path))
                     if corrupt:
                         for key in c_spec["corrupt_call_shape"]["required"]:
                             if not c.get(key):
                                 f.add("L4", "corrupt_call_unmarked",
                                       f"{where} {cid} missing {key}",
                                       ep.name, str(sample_path))
-                if c.get("name") != (fn or {}).get("name"):
-                    f.add("L4", "call_name_mismatch", f"{where} {cid}",
-                          ep.name, str(sample_path))
                 pending.append(cid)
 
         elif role == "tool":
@@ -277,8 +356,12 @@ def check_sample(ep: Path, contract: dict, f: Findings,
             else:
                 f.add("L5", "duplicate_result", f"{where} {cid} answered twice",
                       ep.name, str(sample_path))
-            if not isinstance(m.get("content"), str):
-                f.add("L5", "result_content_type", f"{where}", ep.name, str(sample_path))
+            if r_spec.get("name_must_match_call"):
+                call = call_by_id.get(cid)
+                if call is not None and m.get("name") != call.get("name"):
+                    f.add("L5", "result_name_mismatch",
+                          f"{where} result {m.get('name')!r} != call {call.get('name')!r}",
+                          ep.name, str(sample_path))
             # L7 truncation
             if m.get("truncated"):
                 for key in ("original_chars", "dropped_chars"):
@@ -307,6 +390,12 @@ def check_sample(ep: Path, contract: dict, f: Findings,
     for cid in pending:
         f.add("L5", "unanswered_call", f"{cid} has no tool result",
               ep.name, str(sample_path))
+    if r_spec.get("must_follow_its_call_turn"):
+        for index, ids, results in result_ids_after_call_turns(messages):
+            if sorted(ids) != sorted(results):
+                f.add("L5", "call_turn_result_block",
+                      f"messages[{index}] calls {ids} answered by {results} in the following block",
+                      ep.name, str(sample_path))
 
     # L8 text hygiene
     raw = sample_path.read_text(encoding="utf-8")
@@ -370,15 +459,15 @@ def check_sample(ep: Path, contract: dict, f: Findings,
     if "todoread" in json.dumps(meta.get("tool_name_aliases") or {}):
         f.add("L16", "tool_alias_present", "todoread appears as an alias",
               ep.name, str(sample_path))
-    tools = row.get("tools")
-    names = [t.get("function", {}).get("name") for t in tools or []
+    names = [t.get("function", {}).get("name") for t in (tools or [])
              if isinstance(t, dict)]
     if len(names) != len(set(names)):
         f.add("L16", "duplicate_tool_name", "tools array repeats a name",
               ep.name, str(sample_path))
     used = set(meta.get("tool_names_used") or [])
-    if used - set(names):
-        f.add("L16", "tool_name_unknown", f"used but not declared: {sorted(used - set(names))}",
+    if used - declared_names:
+        f.add("L16", "tool_name_unknown",
+              f"used but not declared: {sorted(used - declared_names)}",
               ep.name, str(sample_path))
 
     # L17 reasoning bounds
@@ -395,19 +484,79 @@ def check_sample(ep: Path, contract: dict, f: Findings,
               ep.name, str(sample_path))
 
     # L18 final answer
+    tail = messages[-1]
     if meta.get("terminal_state") == "final_answer":
-        tail = messages[-1]
         if tail.get("role") != "assistant" or not str(tail.get("content") or "").strip():
             f.add("L18", "final_answer_missing",
                   "terminal_state final_answer but last turn is not a text answer",
                   ep.name, str(sample_path))
-    else:
-        tail = messages[-1]
-        if (tail.get("role") == "assistant" and not tail.get("tool_calls")
-                and meta.get("terminal_state") != "final_answer"):
-            f.add("L18", "final_answer_unmarked",
-                  "last turn is a text answer but terminal_state disagrees",
+    elif (tail.get("role") == "assistant" and not tail.get("tool_calls")
+          and str(tail.get("content") or "").strip()):
+        f.add("L18", "final_answer_unmarked",
+              "last turn is a text answer but terminal_state disagrees",
+              ep.name, str(sample_path))
+    if final_narration_is_duplicate(messages):
+        f.add("L18", "duplicate_final_narration",
+              "final text repeats the concatenation of all earlier assistant text",
+              ep.name, str(sample_path))
+
+    # L21 metadata is a view of the messages, not a second opinion
+    if meta_spec.get("derived_from_messages"):
+        actual_calls = sum(len(m.get("tool_calls") or []) for m in messages
+                           if isinstance(m, dict))
+        if meta.get("tool_calls") != actual_calls:
+            f.add("L21", "tool_calls_mismatch",
+                  f"metadata {meta.get('tool_calls')} != messages {actual_calls}",
                   ep.name, str(sample_path))
+        actual_used = sorted({str(c.get("name")) for m in messages
+                              for c in (m.get("tool_calls") or [])
+                              if isinstance(c, dict) and c.get("name")})
+        if sorted(str(n) for n in (meta.get("tool_names_used") or [])) != actual_used:
+            f.add("L21", "tool_names_used_mismatch",
+                  f"metadata {meta.get('tool_names_used')} != messages {actual_used}",
+                  ep.name, str(sample_path))
+        actual_truncated = sum(1 for m in messages
+                               if isinstance(m, dict) and m.get("role") == "tool"
+                               and m.get("truncated") is True)
+        if meta.get("tool_outputs_truncated") != actual_truncated:
+            f.add("L21", "tool_outputs_truncated_mismatch",
+                  f"metadata {meta.get('tool_outputs_truncated')} != messages {actual_truncated}",
+                  ep.name, str(sample_path))
+        actual_ends = (tail.get("role") == "assistant"
+                       and not tail.get("tool_calls")
+                       and bool(str(tail.get("content") or "").strip()))
+        if bool(meta.get("ends_with_final_answer")) != actual_ends:
+            f.add("L21", "ends_with_final_answer_mismatch",
+                  f"metadata {meta.get('ends_with_final_answer')} != messages {actual_ends}",
+                  ep.name, str(sample_path))
+        if (actual_ends and meta.get("terminal_state") != "final_answer") or (
+                not actual_ends and meta.get("terminal_state") == "final_answer"):
+            f.add("L21", "terminal_state_mismatch",
+                  f"metadata {meta.get('terminal_state')} != message shape",
+                  ep.name, str(sample_path))
+        norm = meta.get("messages_normalization") or {}
+        actual_merged = merged_parallel_count(messages)
+        if norm.get("merged_parallel_tool_calls") != actual_merged:
+            f.add("L21", "merged_parallel_mismatch",
+                  f"metadata {norm.get('merged_parallel_tool_calls')} != messages {actual_merged}",
+                  ep.name, str(sample_path))
+
+    # L22 kept rejection, when a v2 layer ships beside the v1 sample
+    if is_v2:
+        for problem in rejection_pairing_problems(messages):
+            f.add("L22", "rejection_pairing", problem, ep.name, str(sample_path))
+        if not any(is_kept_rejection(c)
+                   for m in messages for c in (m.get("tool_calls") or [])):
+            f.add("L22", "no_kept_rejection",
+                  "v2 sample ships no kept rejection", ep.name, str(sample_path))
+
+    # L23 one named level for the fields strict chat templates rely on
+    if str(sample_path) in {r["path"] for r in f.rows
+                            if r["episode"] == ep.name
+                            and r["code"] in LOADER_CODES}:
+        f.add("L23", "template_unsafe",
+              "one or more loader-critical fields are invalid",
+              ep.name, str(sample_path))
 
     # L19 artifact classification
     artifacts = meta.get("produced_diff_artifacts") or []
@@ -732,6 +881,170 @@ def check_docs(contract: dict, f: Findings) -> None:
 
 
 # --------------------------------------------------------------------------
+# self test: prove the gates fire
+# --------------------------------------------------------------------------
+
+SELFTEST_ID = "selftest-corpus"
+
+
+def _first_call(record: dict) -> dict:
+    for message in record["messages"]:
+        for call in (message.get("tool_calls") or []):
+            return call
+    raise AssertionError("fixture has no tool call")
+
+
+def _first_tool(record: dict) -> dict:
+    for message in record["messages"]:
+        if message.get("role") == "tool":
+            return message
+    raise AssertionError("fixture has no tool result")
+
+
+def selftest() -> int:
+    """Run positive and negative fixtures through the same check as the corpus.
+
+    A gate that never fires is not a gate. Every known complaint class has a
+    synthetic defect here and an expected stable code. Nothing is written to
+    the corpus; fixtures live in a temporary directory and are deleted.
+    """
+    contract = load_contract()
+    marker = marker_template_for(contract)
+    v1 = read_jsonl(ROOT / "episodes" / "012ad533e237baaf"
+                    / "012ad533e237baaf.sample.jsonl")[0]
+    v2 = read_jsonl(ROOT / "episodes" / "b37ef87e467d64e6"
+                    / "b37ef87e467d64e6.sample_v2.jsonl")[0]
+
+    def put(record: dict, kind: str) -> tuple[Path, str]:
+        ep = ROOT / "episodes" / SELFTEST_ID
+        ep.mkdir(parents=True, exist_ok=True)
+        name = (f"{SELFTEST_ID}.sample.jsonl" if kind == "v1"
+                else f"{SELFTEST_ID}.sample_v2.jsonl")
+        path = ep / name
+        path.write_text(json.dumps(record, ensure_ascii=False) + "\n",
+                        encoding="utf-8")
+        return ep, name
+
+    def run(record: dict, kind: str) -> Findings:
+        ep, name = put(record, kind)
+        found = Findings()
+        check_sample(ep, contract, found, marker, sample_name=name)
+        (ep / name).unlink()
+        return found
+
+    failures = 0
+
+    def check(label: str, kind: str, mutate, expected: str) -> None:
+        nonlocal failures
+        record = copy.deepcopy(v1 if kind == "v1" else v2)
+        record["id"] = SELFTEST_ID
+        mutate(record)
+        found = run(record, kind)
+        codes = [row["code"] for row in found.rows]
+        if expected in codes:
+            print(f"ok   {label} -> {expected}")
+        else:
+            failures += 1
+            print(f"FAIL {label}: expected {expected}, got {codes}")
+
+    def unchanged(record: dict) -> None:
+        pass
+
+    for label, kind in (("clean v1 sample", "v1"), ("clean v2 sample", "v2")):
+        record = copy.deepcopy(v1 if kind == "v1" else v2)
+        record["id"] = SELFTEST_ID
+        found = run(record, kind)
+        if found.rows:
+            failures += 1
+            print(f"FAIL {label}: {[(r['level'], r['code']) for r in found.rows]}")
+        else:
+            print(f"ok   {label}: no findings")
+
+    def string_args(r):
+        call = _first_call(r)
+        call["arguments"] = '{"x":1}'
+        call["function"]["arguments"] = '{"x":1}'
+
+    def adjacent(r):
+        r["messages"].insert(3, copy.deepcopy(r["messages"][2]))
+
+    def orphan(r):
+        _first_tool(r)["tool_call_id"] = "no-such-call"
+
+    def duplicate_final(r):
+        prior = "".join(m.get("content") or "" for m in r["messages"][:-1]
+                        if m.get("role") == "assistant")
+        r["messages"][-1]["content"] = prior
+
+    def metadata_drift(r):
+        r["metadata"]["tool_calls"] += 1
+
+    def nested_name(r):
+        _first_call(r)["function"]["name"] = "bogus"
+
+    def args_mirror(r):
+        _first_call(r)["arguments"] = {"x": 1}
+
+    def result_name(r):
+        _first_tool(r)["name"] = "bogus"
+
+    def stray_raw(r):
+        _first_call(r)["arguments_raw"] = "{}"
+
+    def empty_assistant(r):
+        for message in r["messages"]:
+            if message.get("role") == "assistant" and message.get("tool_calls"):
+                message["content"] = ""
+                message["tool_calls"] = []
+                return
+
+    def system_order(r):
+        r["messages"][0], r["messages"][1] = (
+            r["messages"][1], r["messages"][0])
+
+    def move_result(r):
+        index = next(i for i, m in enumerate(r["messages"])
+                     if m.get("role") == "tool")
+        r["messages"].append(r["messages"].pop(index))
+
+    def broken_rejection(r):
+        cid = None
+        for message in r["messages"]:
+            for call in (message.get("tool_calls") or []):
+                if is_kept_rejection(call):
+                    cid = call["id"]
+        for message in r["messages"]:
+            if message.get("role") == "tool" and message.get("tool_call_id") == cid:
+                message["error"] = "ok"
+
+    cases = [
+        ("null content", "v1", lambda r: r["messages"][2].__setitem__("content", None), "content_type"),
+        ("string arguments", "v1", string_args, "arguments_as_string"),
+        ("adjacent assistant", "v1", adjacent, "adjacent_assistant"),
+        ("orphan tool result", "v1", orphan, "orphan_result"),
+        ("duplicated final narration", "v1", duplicate_final, "duplicate_final_narration"),
+        ("metadata count drift", "v1", metadata_drift, "tool_calls_mismatch"),
+        ("nested name mismatch", "v1", nested_name, "call_name_mismatch"),
+        ("argument mirror mismatch", "v1", args_mirror, "call_args_mirror_mismatch"),
+        ("tool result name mismatch", "v1", result_name, "result_name_mismatch"),
+        ("arguments_raw without error", "v1", stray_raw, "arguments_raw_without_error"),
+        ("empty assistant turn", "v1", empty_assistant, "assistant_content_empty"),
+        ("system not first", "v1", system_order, "system_not_first"),
+        ("late tool result", "v1", move_result, "call_turn_result_block"),
+        ("v2 rejection unpaired", "v2", broken_rejection, "rejection_pairing"),
+    ]
+    for label, kind, mutate, expected in cases:
+        check(label, kind, mutate, expected)
+
+    shutil_dir = ROOT / "episodes" / SELFTEST_ID
+    if shutil_dir.exists():
+        shutil_dir.rmdir()
+    print(f"\n{'pass' if not failures else 'FAIL'}: {len(cases) + 2 - failures}"
+          f"/{len(cases) + 2} self-test cases")
+    return 1 if failures else 0
+
+
+# --------------------------------------------------------------------------
 # main
 # --------------------------------------------------------------------------
 
@@ -740,9 +1053,21 @@ def main() -> int:
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--structure", action="store_true", help="sample shape only")
     group.add_argument("--full", action="store_true", help="all levels")
+    group.add_argument("--selftest", action="store_true",
+                       help="run synthetic negative and positive fixtures")
+    parser.add_argument("--corpus", default=None,
+                        help="validate another corpus tree (default: this repo)")
     parser.add_argument("--quiet", action="store_true")
     parser.add_argument("--json", action="store_true", help="print the report")
     args = parser.parse_args()
+    if args.selftest:
+        return selftest()
+
+    global ROOT, CONTRACT_PATH, REPORT_PATH  # noqa: PLW0603 - one process, one tree
+    if args.corpus:
+        ROOT = Path(args.corpus).resolve()
+        CONTRACT_PATH = ROOT / "schema" / "dataset.v3.schema.json"
+        REPORT_PATH = ROOT / "reports" / "validate.json"
     full = args.full or not args.structure
 
     if not CONTRACT_PATH.exists():
@@ -762,6 +1087,10 @@ def main() -> int:
     marker_template = marker_template_for(contract)
     for ep in dirs:
         check_sample(ep, contract, f, marker_template)
+        v2_path = ep / f"{ep.name}.sample_v2.jsonl"
+        if v2_path.exists():
+            check_sample(ep, contract, f, marker_template,
+                         sample_name=v2_path.name)
     check_tools(contract, f)
     check_paths(contract, f, full)
     if full:

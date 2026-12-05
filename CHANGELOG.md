@@ -3,6 +3,62 @@
 Every entry names the defect it closes and the file that closes it. Versions are
 of this packaging; the underlying episodes keep their own export dates.
 
+## v3.3, 2026-12-05
+
+The trajectory content is unchanged: 72 episodes, 2,482 shipped calls, the same
+splits. One metadata count was wrong and was repaired; everything else below is
+a gate or a repair to a tool. `schema/dataset.v3.schema.json` moves to contract
+version 2026-12-05.
+
+### Defects closed
+
+- **D16, a metadata count contradicted its own messages.** `b37ef87e467d64e6`
+  shipped 44 calls while `metadata.tool_calls` said 45. The 45th was the broken
+  grep call excluded from v1 and kept in `sample_v2`. The field now says 44 in
+  v1; v2 stays at 45. `metadata.attempt_segments` and `finalization.json` keep
+  45 because they describe the raw attempt. L21 recomputes every derived
+  metadata field from `messages[]`, so the class of defect is closed, not just
+  the one row. Digests moved in `finalization.json`, `evidence/manifest.json`,
+  `catalog.json`, `splits/cpt.json`, `redaction_map.json` and the release.
+- **D17, `retag_tools.py` renamed only the flat tool name.** A retagged sample
+  carried `name: view` beside `function.name: read`, and `--check` looked only
+  at the flat name. The tool now renames both, checks both, checks tool result
+  names against their calls, rewrites a shipped `sample_v2` as well, and
+  refreshes recorded sample digests in catalog, splits and the redaction map.
+  It also drops identity entries from the alias table (`todoread` is a canonical
+  name, not an alias) and writes U+2028/U+2029 as JSON escapes, so a renamed
+  tree still passes the text-hygiene and tool-name levels.
+  `--selftest` proves rename/check/inverse-rename is byte identical.
+- **D18, the validator did not enforce the shape strict readers need.**
+  Message content could be null on a call turn, flat and nested arguments could
+  disagree, a tool result could name a different tool than its call, results
+  could arrive after another turn, two assistant turns could sit together, and
+  a duplicated final narration could pass. L2, L3, L4, L5, L18 and L23 now
+  reject all of those. The rules live once in `scripts/message_shape.py`;
+  `check_shape.py`, `verify.py` and `validate.py` all use them.
+- **D19, the kept-rejection sample was only lightly checked.** L22 applies the
+  full structural rules to `sample_v2.jsonl` and requires every kept rejection
+  to keep its raw text and a paired `error: rejected` tool result.
+- **D20, the redaction map had gone stale.** Its byte offsets were recorded
+  before a later sample rebuild moved the metadata, and six `after_sha256`
+  values no longer matched the files. `scripts/sanitize_paths.py --refresh-map`
+  re-anchors offsets from the frozen tag by recorded digest and recomputes the
+  file digests. Three rows whose local clone path was replaced by the canonical
+  GitHub URL and one entry for a withdrawn report were dropped: there is no
+  replacement left in the published bytes to account for. `scripts/rehash.py`
+  now checks and refreshes `after_sha256` and refuses a repair that changes a
+  sample's byte length, because offsets would silently move.
+- **D21, the gate could not prove itself.** `validate.py --selftest` runs sixteen
+  synthetic cases (one per known shape defect plus clean v1 and v2 fixtures)
+  and fails if any expected code does not fire. `retag_tools.py --selftest`
+  covers the rename round trip. Both run in `make check` and in CI.
+
+### Scope
+
+No episode, call, failure, rejection, ticket, tool result or split row was
+removed. No message content was rewritten. Fine-tuning recipes, evaluation
+harnesses and no-tool mixture data stay in `megabit-finetune`.
+
 ## v3.2, 2026-12-04
 
 The trajectory content is unchanged. Everything below is delivery, selection,

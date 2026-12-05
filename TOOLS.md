@@ -37,6 +37,12 @@ Its paired tool turn keeps the exact rejection text and carries
 arguments. `convert_formats.py` maps a kept call to an honest text note in
 OpenAI format so a strict chat loader never crashes on the broken JSON.
 
+`scripts/validate.py` applies the same structural levels to this file as to the
+ordinary sample, plus L22 for the rejection wrapper and its paired result.
+`metadata.tool_calls` counts calls in `messages[]`: 45 here, 44 in the v1 file
+that excludes the broken call. The raw attempt still has 45 in
+`finalization.json` and `metadata.attempt_segments`.
+
 `catalog.json` lists all 72 episodes with the sha256 of each sample and the tier
 it belongs to, and `verify.py` checks those checksums. It is an audit view, not a
 training input: `splits/sft.json` and `splits/cpt.json` are the two files that
@@ -120,7 +126,9 @@ python3 check_shape.py --json                           # machine readable
 ```
 
 Exit code 0 means every sample holds the merged shape, 1 means at least one
-does not, 2 means the corpus could not be read.
+does not, 2 means the corpus could not be read. The same rules are enforced by
+`validate.py`, and `python3 scripts/validate.py --selftest` proves each of them
+fires on a synthetic defect before the corpus is checked.
 
 `blocks` counts assistant turns that declare tool calls. `compound` counts
 how many of those hold more than one call. A sample with zero compound turns
@@ -136,12 +144,15 @@ The corpus uses one canonical vocabulary: `read`, `glob`, `grep`, `edit`,
 something else, this script rewrites the names instead of you editing 72 JSONL
 files by hand.
 
-It rewrites `messages[].tool_calls[].name`, `messages[].name` on tool
-results, the per sample `tools` catalog, `metadata.tool_names_used`,
+It rewrites `messages[].tool_calls[].name` together with
+`messages[].tool_calls[].function.name`, `messages[].name` on tool results, the
+per sample `tools` catalog, `metadata.tool_names_used`,
 `metadata.tool_name_aliases`, `metadata.tool_spec_sha256`,
-`episodes/tools.json`, and the sample digest in `finalization.json`. It never
-rewrites message content, because prose that mentions a tool is evidence, not
-a name field.
+`episodes/tools.json`, a shipped `sample_v2.jsonl`, and the recorded sample
+digests in `finalization.json`, `catalog.json`, `splits/*.json` and
+`redaction_map.json`. It never rewrites message content, because prose that
+mentions a tool is evidence, not a name field. `--check` now fails if a flat
+name, a nested name, a result name or the catalog disagree.
 
 ```bash
 python3 retag_tools.py --dump-profile > lab.json
@@ -149,6 +160,7 @@ python3 retag_tools.py --corpus . --map bash=shell,read=view --out ../renamed
 python3 retag_tools.py --corpus . --profile lab.json --out ../renamed
 python3 retag_tools.py --corpus ../renamed --map bash=shell,read=view --check
 python3 retag_tools.py --corpus . --map bash=shell --in-place --yes --backup-dir ../backup
+python3 retag_tools.py --selftest
 ```
 
 `--check` exits 1 on drift. Renaming there and back is byte identical, so the
