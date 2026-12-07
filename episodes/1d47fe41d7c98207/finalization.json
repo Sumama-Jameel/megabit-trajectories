@@ -1,0 +1,10 @@
+{
+ "export_committed": true,
+ "outcome": "valid",
+ "raw_sha256": "c4f77780074b4793c0dafe67dd0593e265dde85411491791880ca1c3868f39c7",
+ "sample_sha256": "20ae3412cca8b0e9e6b2007043ae5ee269e5943fa6a161ba156fe7b7a433ac1a",
+ "session_id": "444c976a49014aaea62c11c61005a9d8",
+ "task_id": "1d47fe41d7c98207",
+ "tests_passed": true,
+ "tests_ran": true
+}

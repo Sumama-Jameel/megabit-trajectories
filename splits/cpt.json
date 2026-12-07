@@ -1,0 +1,568 @@
+{
+ "count": 62,
+ "episodes": [
+  {
+   "bytes": 95498,
+   "messages": 46,
+   "path": "episodes/012ad533e237baaf/012ad533e237baaf.sample.jsonl",
+   "sha256": "4b34077973856f9191a3b8764b89ca0913ea69e141f5dd14836e930b8633494b",
+   "task_id": "012ad533e237baaf",
+   "tier": "cpt",
+   "tool_calls": 26
+  },
+  {
+   "bytes": 61207,
+   "messages": 39,
+   "path": "episodes/032c699ac1c2d252/032c699ac1c2d252.sample.jsonl",
+   "sha256": "e2f696a0d809c1d02148dd02aa1c2e3dd06dffd0c36f5e172fb79146f1cc5179",
+   "task_id": "032c699ac1c2d252",
+   "tier": "cpt",
+   "tool_calls": 19
+  },
+  {
+   "bytes": 165862,
+   "messages": 87,
+   "path": "episodes/0571b7eb5d6b7555/0571b7eb5d6b7555.sample.jsonl",
+   "sha256": "95c06887208e0870e39287015678c0bc763d788cc1124efb32a97fb5e1231103",
+   "task_id": "0571b7eb5d6b7555",
+   "tier": "cpt",
+   "tool_calls": 42
+  },
+  {
+   "bytes": 98606,
+   "messages": 69,
+   "path": "episodes/1039a0159065c3b0/1039a0159065c3b0.sample.jsonl",
+   "sha256": "9a9bdab10f49edba73496930ae7b5a1f773c93c466114e5ce50c1fe41f1a138c",
+   "task_id": "1039a0159065c3b0",
+   "tier": "cpt",
+   "tool_calls": 35
+  },
+  {
+   "bytes": 126781,
+   "messages": 92,
+   "path": "episodes/114f10e73ae47ce3/114f10e73ae47ce3.sample.jsonl",
+   "sha256": "f9f2dadaca774112e450fda8941e8de0baf39f4823323be68fa72817900ea6d9",
+   "task_id": "114f10e73ae47ce3",
+   "tier": "cpt",
+   "tool_calls": 50
+  },
+  {
+   "bytes": 65036,
+   "messages": 33,
+   "path": "episodes/12817d803e8f9f1c/12817d803e8f9f1c.sample.jsonl",
+   "sha256": "ec921b86efee631aca372c92627c8981c345eb3a6c67abf378efd7761633781e",
+   "task_id": "12817d803e8f9f1c",
+   "tier": "cpt",
+   "tool_calls": 17
+  },
+  {
+   "bytes": 74194,
+   "messages": 56,
+   "path": "episodes/1b1f2e9f7ff0fd2a/1b1f2e9f7ff0fd2a.sample.jsonl",
+   "sha256": "f728b517df4ebc53a3ebbc55c812b4612550873968dd80615c32333564aa3f32",
+   "task_id": "1b1f2e9f7ff0fd2a",
+   "tier": "cpt",
+   "tool_calls": 29
+  },
+  {
+   "bytes": 124030,
+   "messages": 46,
+   "path": "episodes/1bdf5e7c144469b8/1bdf5e7c144469b8.sample.jsonl",
+   "sha256": "ec6e01e0e24ef7b3ea81c4e2155d795da8b407e715eb0a1ba20690302bc07831",
+   "task_id": "1bdf5e7c144469b8",
+   "tier": "cpt",
+   "tool_calls": 25
+  },
+  {
+   "bytes": 142518,
+   "messages": 105,
+   "path": "episodes/1eb9f1613651e8fb/1eb9f1613651e8fb.sample.jsonl",
+   "sha256": "4b3cab525e085a83abf712d94e2371a560a3fd41ac6d7bfdbfdfcabf4bcb8b4f",
+   "task_id": "1eb9f1613651e8fb",
+   "tier": "cpt",
+   "tool_calls": 58
+  },
+  {
+   "bytes": 213124,
+   "messages": 48,
+   "path": "episodes/1f3dfd68ce2f10fd/1f3dfd68ce2f10fd.sample.jsonl",
+   "sha256": "ec08764a410f92b73b3719b1a9bad8f7661d491b85232eb842a65f7fd1888054",
+   "task_id": "1f3dfd68ce2f10fd",
+   "tier": "cpt",
+   "tool_calls": 24
+  },
+  {
+   "bytes": 132495,
+   "messages": 78,
+   "path": "episodes/2288ac90554bcfa6/2288ac90554bcfa6.sample.jsonl",
+   "sha256": "8a0ac38e0a2b1c50ee48b720ecd1b73d1f0a9cb82135ee17229188ece6da5469",
+   "task_id": "2288ac90554bcfa6",
+   "tier": "cpt",
+   "tool_calls": 40
+  },
+  {
+   "bytes": 78183,
+   "messages": 35,
+   "path": "episodes/23fcc876cc35b523/23fcc876cc35b523.sample.jsonl",
+   "sha256": "b1b8147153e6ed182e9e170370fbfa60b2e12ffa66ce438719d7e3c8522b40a0",
+   "task_id": "23fcc876cc35b523",
+   "tier": "cpt",
+   "tool_calls": 18
+  },
+  {
+   "bytes": 148854,
+   "messages": 68,
+   "path": "episodes/25e452d88c01814e/25e452d88c01814e.sample.jsonl",
+   "sha256": "24fade95bc0d87471c30cd7c6c0977b572cc5ca107e5133ce65ca34eac737fb7",
+   "task_id": "25e452d88c01814e",
+   "tier": "cpt",
+   "tool_calls": 35
+  },
+  {
+   "bytes": 207978,
+   "messages": 97,
+   "path": "episodes/2b67051b08a2794f/2b67051b08a2794f.sample.jsonl",
+   "sha256": "249365a8ffeabc513cbc1a5cf582b8c2e377486e8400689ff46ad9ae4e2e9e39",
+   "task_id": "2b67051b08a2794f",
+   "tier": "cpt",
+   "tool_calls": 51
+  },
+  {
+   "bytes": 101953,
+   "messages": 73,
+   "path": "episodes/2d6f3e5f14681273/2d6f3e5f14681273.sample.jsonl",
+   "sha256": "0a127beb54130c3aa251b2e19236194e815f116f003c9509e11123f724ec70a9",
+   "task_id": "2d6f3e5f14681273",
+   "tier": "cpt",
+   "tool_calls": 43
+  },
+  {
+   "bytes": 122798,
+   "messages": 68,
+   "path": "episodes/2f219d6f06d064cc/2f219d6f06d064cc.sample.jsonl",
+   "sha256": "06a79212148b558f66614ee5d1a6bfd9135bd207b96d78bd8c9df3f59b7cdfa2",
+   "task_id": "2f219d6f06d064cc",
+   "tier": "cpt",
+   "tool_calls": 37
+  },
+  {
+   "bytes": 113837,
+   "messages": 72,
+   "path": "episodes/31fc77740af45bd4/31fc77740af45bd4.sample.jsonl",
+   "sha256": "6623f3973f688037944ed9039ee9561e63777d5d8ad293fe2a1cc50f885671bd",
+   "task_id": "31fc77740af45bd4",
+   "tier": "cpt",
+   "tool_calls": 39
+  },
+  {
+   "bytes": 97424,
+   "messages": 46,
+   "path": "episodes/33da938be0a526fb/33da938be0a526fb.sample.jsonl",
+   "sha256": "ff707c5994bd92865314f3f8676cc70703366904867944083a0b310a40e7c131",
+   "task_id": "33da938be0a526fb",
+   "tier": "cpt",
+   "tool_calls": 27
+  },
+  {
+   "bytes": 240118,
+   "messages": 128,
+   "path": "episodes/349db9dae0e05b9e/349db9dae0e05b9e.sample.jsonl",
+   "sha256": "1896fc85a8fbaae9d43859c1ce31434f73352e81f3f0f0fc3a693ddd41668d15",
+   "task_id": "349db9dae0e05b9e",
+   "tier": "cpt",
+   "tool_calls": 69
+  },
+  {
+   "bytes": 101084,
+   "messages": 58,
+   "path": "episodes/3a35d6717919075a/3a35d6717919075a.sample.jsonl",
+   "sha256": "f37d4c49a70f03b735ed6387b940bf29285ef7440e6e6a32b60610ec114c43ed",
+   "task_id": "3a35d6717919075a",
+   "tier": "cpt",
+   "tool_calls": 33
+  },
+  {
+   "bytes": 106693,
+   "messages": 49,
+   "path": "episodes/3fc1a5fb92713be9/3fc1a5fb92713be9.sample.jsonl",
+   "sha256": "0cababc106f4cd9074d4b930fbc6b798d3acd3cfae66c8be26ef7266bc174f15",
+   "task_id": "3fc1a5fb92713be9",
+   "tier": "cpt",
+   "tool_calls": 26
+  },
+  {
+   "bytes": 48853,
+   "messages": 23,
+   "path": "episodes/400b4635d276b767/400b4635d276b767.sample.jsonl",
+   "sha256": "e5f0cdf7ae8ba8257408126e0bd02cddaaaecb2c4d456a2d8d8a5b673d598db4",
+   "task_id": "400b4635d276b767",
+   "tier": "cpt",
+   "tool_calls": 12
+  },
+  {
+   "bytes": 84444,
+   "messages": 52,
+   "path": "episodes/407fa06b826e1657/407fa06b826e1657.sample.jsonl",
+   "sha256": "89f8b60288a624f58c30ef45a1748c14889fcb6ed41fb3cfbe0e40b5c6ffacc9",
+   "task_id": "407fa06b826e1657",
+   "tier": "cpt",
+   "tool_calls": 29
+  },
+  {
+   "bytes": 100508,
+   "messages": 40,
+   "path": "episodes/44a7dbbd48675f67/44a7dbbd48675f67.sample.jsonl",
+   "sha256": "e5e88de32fd64a0d5b40ac92bcbdd3c30178b8beebc9b7fa21d2ad070d76529e",
+   "task_id": "44a7dbbd48675f67",
+   "tier": "cpt",
+   "tool_calls": 23
+  },
+  {
+   "bytes": 46673,
+   "messages": 24,
+   "path": "episodes/467619066bf26662/467619066bf26662.sample.jsonl",
+   "sha256": "ff7cec62967906803d0afe3c5840fe86363b9595d74aa432de81304cd621fa21",
+   "task_id": "467619066bf26662",
+   "tier": "cpt",
+   "tool_calls": 12
+  },
+  {
+   "bytes": 100481,
+   "messages": 47,
+   "path": "episodes/4c434330ee44b096/4c434330ee44b096.sample.jsonl",
+   "sha256": "8d124c7a7d5fe8fdeda53fb337245202b634ee197a17b7244f9a63b47710751c",
+   "task_id": "4c434330ee44b096",
+   "tier": "cpt",
+   "tool_calls": 27
+  },
+  {
+   "bytes": 144282,
+   "messages": 92,
+   "path": "episodes/5760e3b4271e5d3e/5760e3b4271e5d3e.sample.jsonl",
+   "sha256": "b1d6a354cdbb5be911d520b6542241ce3eb3c32d203a81c64bb394a6e711bebd",
+   "task_id": "5760e3b4271e5d3e",
+   "tier": "cpt",
+   "tool_calls": 50
+  },
+  {
+   "bytes": 122732,
+   "messages": 45,
+   "path": "episodes/57b500b3a9ee36b6/57b500b3a9ee36b6.sample.jsonl",
+   "sha256": "efd1deab61d79487140dadb48610f6a9b375cd980077d9671348b549b0fc0de6",
+   "task_id": "57b500b3a9ee36b6",
+   "tier": "cpt",
+   "tool_calls": 25
+  },
+  {
+   "bytes": 39319,
+   "messages": 23,
+   "path": "episodes/611e35323caaf082/611e35323caaf082.sample.jsonl",
+   "sha256": "158d2707f7e58063497d5099e0f701a7ff807da5f646748380b6ae2a26d2a1da",
+   "task_id": "611e35323caaf082",
+   "tier": "cpt",
+   "tool_calls": 11
+  },
+  {
+   "bytes": 69310,
+   "messages": 44,
+   "path": "episodes/73246683fe7ee6c6/73246683fe7ee6c6.sample.jsonl",
+   "sha256": "8e7fc73368dbdf321a1925654e2bc979f98e02ad6315ef8b9bdda5bc0753bda8",
+   "task_id": "73246683fe7ee6c6",
+   "tier": "cpt",
+   "tool_calls": 24
+  },
+  {
+   "bytes": 40958,
+   "messages": 29,
+   "path": "episodes/7bd0a927168a14f3/7bd0a927168a14f3.sample.jsonl",
+   "sha256": "78bc58659bc57b2f3aaf10a5e28690382a005366b551727e16907f98d3dab201",
+   "task_id": "7bd0a927168a14f3",
+   "tier": "cpt",
+   "tool_calls": 16
+  },
+  {
+   "bytes": 139547,
+   "messages": 62,
+   "path": "episodes/7d2d3557467897b4/7d2d3557467897b4.sample.jsonl",
+   "sha256": "bf1b351e0dd3d4072e74484bb155e7999019a82c6beb8d496e73b8d5e1f88059",
+   "task_id": "7d2d3557467897b4",
+   "tier": "cpt",
+   "tool_calls": 33
+  },
+  {
+   "bytes": 343521,
+   "messages": 163,
+   "path": "episodes/81a8b6b065bafe21/81a8b6b065bafe21.sample.jsonl",
+   "sha256": "21280e6f57b025c72edf18382643406e68ddc2f8e28264ee8695d108a9de5e6d",
+   "task_id": "81a8b6b065bafe21",
+   "tier": "cpt",
+   "tool_calls": 95
+  },
+  {
+   "bytes": 99248,
+   "messages": 58,
+   "path": "episodes/864a19a5d07ecac7/864a19a5d07ecac7.sample.jsonl",
+   "sha256": "f6d6705019451abcf1f77985199981610604757237258421547030d431b9298a",
+   "task_id": "864a19a5d07ecac7",
+   "tier": "cpt",
+   "tool_calls": 31
+  },
+  {
+   "bytes": 60611,
+   "messages": 40,
+   "path": "episodes/86fc0604d03248ba/86fc0604d03248ba.sample.jsonl",
+   "sha256": "8cf9e2095bf2e3e7c03831baf9c33e172b4f0ddaa9f8efe2d52610a19555051b",
+   "task_id": "86fc0604d03248ba",
+   "tier": "cpt",
+   "tool_calls": 21
+  },
+  {
+   "bytes": 102098,
+   "messages": 50,
+   "path": "episodes/8a4bf108bb03b794/8a4bf108bb03b794.sample.jsonl",
+   "sha256": "7ea6f1191b2fa216474be7bf786ae42e7b29e86ec69c02aee976b8b5f484d3e1",
+   "task_id": "8a4bf108bb03b794",
+   "tier": "cpt",
+   "tool_calls": 28
+  },
+  {
+   "bytes": 125617,
+   "messages": 74,
+   "path": "episodes/8b48d640ad1f1576/8b48d640ad1f1576.sample.jsonl",
+   "sha256": "79b0e1ff352efcb954ff7e6c2712ef8499852b4fbdde00aae8b4065a12e6fe6a",
+   "task_id": "8b48d640ad1f1576",
+   "tier": "cpt",
+   "tool_calls": 46
+  },
+  {
+   "bytes": 94664,
+   "messages": 53,
+   "path": "episodes/8bb1081352bda3fc/8bb1081352bda3fc.sample.jsonl",
+   "sha256": "fbfc7cc6598fe64603db9fc858618bddf4569b167a78d8bb1e695fd54ad12f89",
+   "task_id": "8bb1081352bda3fc",
+   "tier": "cpt",
+   "tool_calls": 30
+  },
+  {
+   "bytes": 151189,
+   "messages": 73,
+   "path": "episodes/94dab878e2c9a0ec/94dab878e2c9a0ec.sample.jsonl",
+   "sha256": "78515f2b72ec9435f94ad77514a0f818fe3979fca52c1a98e01825ba316bc101",
+   "task_id": "94dab878e2c9a0ec",
+   "tier": "cpt",
+   "tool_calls": 39
+  },
+  {
+   "bytes": 102358,
+   "messages": 49,
+   "path": "episodes/979988594a97aafb/979988594a97aafb.sample.jsonl",
+   "sha256": "095047a946b5aa7900464732f08b7704ebbf539f40fbde46c09879294c12836f",
+   "task_id": "979988594a97aafb",
+   "tier": "cpt",
+   "tool_calls": 27
+  },
+  {
+   "bytes": 52246,
+   "messages": 29,
+   "path": "episodes/99a4bccd5addbb0e/99a4bccd5addbb0e.sample.jsonl",
+   "sha256": "800eb1ac93885ee14dabc724cbf6ae470b74201dd33db590c5f0a57e5d179046",
+   "task_id": "99a4bccd5addbb0e",
+   "tier": "cpt",
+   "tool_calls": 16
+  },
+  {
+   "bytes": 67295,
+   "messages": 37,
+   "path": "episodes/9abc66072ab1bc9b/9abc66072ab1bc9b.sample.jsonl",
+   "sha256": "3892e8e0655db7e5190902da732d4f3dffb48c81ffbbf195f95bfe4dc34f1b1c",
+   "task_id": "9abc66072ab1bc9b",
+   "tier": "cpt",
+   "tool_calls": 19
+  },
+  {
+   "bytes": 63924,
+   "messages": 25,
+   "path": "episodes/a066c3d9cbcb7e18/a066c3d9cbcb7e18.sample.jsonl",
+   "sha256": "be75b69ff4a9475ba89851738894e24c6a9220e4ec737cbe2e433f4fb531bf55",
+   "task_id": "a066c3d9cbcb7e18",
+   "tier": "cpt",
+   "tool_calls": 15
+  },
+  {
+   "bytes": 76470,
+   "messages": 39,
+   "path": "episodes/a0b5794e7403ed3d/a0b5794e7403ed3d.sample.jsonl",
+   "sha256": "6dec9bbd10cc663c9590194f3ba7dba36216f0c4fa932039e15c4c08e7ffa4c4",
+   "task_id": "a0b5794e7403ed3d",
+   "tier": "cpt",
+   "tool_calls": 21
+  },
+  {
+   "bytes": 143757,
+   "messages": 78,
+   "path": "episodes/a535207a360b1f44/a535207a360b1f44.sample.jsonl",
+   "sha256": "7db06f29cf11b379c31cd60627d5f05e6f38b11944639bcece58075f76a05c7b",
+   "task_id": "a535207a360b1f44",
+   "tier": "cpt",
+   "tool_calls": 42
+  },
+  {
+   "bytes": 99959,
+   "messages": 74,
+   "path": "episodes/a5e823c9f6618766/a5e823c9f6618766.sample.jsonl",
+   "sha256": "037707a067ddccee478ea2fa3f1113d8be98e75782eb7e9702fc6480d4e3acac",
+   "task_id": "a5e823c9f6618766",
+   "tier": "cpt",
+   "tool_calls": 44
+  },
+  {
+   "bytes": 68849,
+   "messages": 33,
+   "path": "episodes/aeb75d2533b23d63/aeb75d2533b23d63.sample.jsonl",
+   "sha256": "0f617f89baf6de3c1ccca91a2b812d3493ff19f80df1c9d4d8ca709098f8fd89",
+   "task_id": "aeb75d2533b23d63",
+   "tier": "cpt",
+   "tool_calls": 18
+  },
+  {
+   "bytes": 83266,
+   "messages": 48,
+   "path": "episodes/afd00fe36c2ad88c/afd00fe36c2ad88c.sample.jsonl",
+   "sha256": "fdb0199622c459172eeecad42854e9f2f82e5bcf4b4ead4cc71341fa62534c21",
+   "task_id": "afd00fe36c2ad88c",
+   "tier": "cpt",
+   "tool_calls": 26
+  },
+  {
+   "bytes": 107336,
+   "messages": 71,
+   "path": "episodes/b37ef87e467d64e6/b37ef87e467d64e6.sample.jsonl",
+   "sha256": "d3dc7977e6f18ab510ac4dadcb03b3381ef5135df41c539f35a2f90a3bebafb2",
+   "task_id": "b37ef87e467d64e6",
+   "tier": "cpt",
+   "tool_calls": 44
+  },
+  {
+   "bytes": 110892,
+   "messages": 50,
+   "path": "episodes/b8d783f57b4b84eb/b8d783f57b4b84eb.sample.jsonl",
+   "sha256": "b725953fc23f8260312108f842155984cc94b0bd79fa0228e5b304a078a0568b",
+   "task_id": "b8d783f57b4b84eb",
+   "tier": "cpt",
+   "tool_calls": 27
+  },
+  {
+   "bytes": 78716,
+   "messages": 29,
+   "path": "episodes/b9e9143d07b01282/b9e9143d07b01282.sample.jsonl",
+   "sha256": "33308d2a7b165a39aa70c8ec81f6f4b1c593402acce1bd76498dd03ec91501b3",
+   "task_id": "b9e9143d07b01282",
+   "tier": "cpt",
+   "tool_calls": 17
+  },
+  {
+   "bytes": 277420,
+   "messages": 141,
+   "path": "episodes/c929463c84ceb538/c929463c84ceb538.sample.jsonl",
+   "sha256": "110fb3c0ca67df9b26b653fa48dad58a3a3da43ecab3f54aab1e1ab6ce0cd436",
+   "task_id": "c929463c84ceb538",
+   "tier": "cpt",
+   "tool_calls": 74
+  },
+  {
+   "bytes": 111734,
+   "messages": 60,
+   "path": "episodes/d6f539cc3e8728e8/d6f539cc3e8728e8.sample.jsonl",
+   "sha256": "b68c1e0cc1d5f82228f325fdb4ac5fe1e35cd9fafc1c720f0cb507adbd64bae3",
+   "task_id": "d6f539cc3e8728e8",
+   "tier": "cpt",
+   "tool_calls": 31
+  },
+  {
+   "bytes": 114934,
+   "messages": 62,
+   "path": "episodes/d6f9cc39994bea23/d6f9cc39994bea23.sample.jsonl",
+   "sha256": "5c246e3eb8871cee1248b9a522d72e95d9418a27c4e7e8cf1b8efc2b4858ca29",
+   "task_id": "d6f9cc39994bea23",
+   "tier": "cpt",
+   "tool_calls": 35
+  },
+  {
+   "bytes": 78436,
+   "messages": 38,
+   "path": "episodes/e053a2849dddbebe/e053a2849dddbebe.sample.jsonl",
+   "sha256": "462f2459a53f23d4c5efb3843830d605b0b5ba5f21eab577cd2318b3f41cc2fb",
+   "task_id": "e053a2849dddbebe",
+   "tier": "cpt",
+   "tool_calls": 20
+  },
+  {
+   "bytes": 96123,
+   "messages": 53,
+   "path": "episodes/e0de8e048c30d0d6/e0de8e048c30d0d6.sample.jsonl",
+   "sha256": "527e34901c5256b85ba772908ffac1d991f8aaa784a9b122108c1d7b4752fb68",
+   "task_id": "e0de8e048c30d0d6",
+   "tier": "cpt",
+   "tool_calls": 29
+  },
+  {
+   "bytes": 77281,
+   "messages": 60,
+   "path": "episodes/e3a02407766bdf33/e3a02407766bdf33.sample.jsonl",
+   "sha256": "411a630bef730bf3010a5624af74dbc10ebb777a69c26e289b287b71841e9931",
+   "task_id": "e3a02407766bdf33",
+   "tier": "cpt",
+   "tool_calls": 30
+  },
+  {
+   "bytes": 59406,
+   "messages": 22,
+   "path": "episodes/ebaa0de9c4092fd4/ebaa0de9c4092fd4.sample.jsonl",
+   "sha256": "3bcdfc1f92f5430e2de4bc49a3d26a31daef02b356c60d633c88bcee79dfa69e",
+   "task_id": "ebaa0de9c4092fd4",
+   "tier": "cpt",
+   "tool_calls": 12
+  },
+  {
+   "bytes": 186852,
+   "messages": 111,
+   "path": "episodes/efd63c576c434d63/efd63c576c434d63.sample.jsonl",
+   "sha256": "2094bdaa009e34f3b62625afb9f5b466d459878d32bcf24e229d7ac6002ce160",
+   "task_id": "efd63c576c434d63",
+   "tier": "cpt",
+   "tool_calls": 57
+  },
+  {
+   "bytes": 173042,
+   "messages": 135,
+   "path": "episodes/f20d68038c27594c/f20d68038c27594c.sample.jsonl",
+   "sha256": "f2803ffb1b790880917b5516b11c0bb4b150305b13d15c790bcdcb85109beb7d",
+   "task_id": "f20d68038c27594c",
+   "tier": "cpt",
+   "tool_calls": 70
+  },
+  {
+   "bytes": 232795,
+   "messages": 102,
+   "path": "episodes/fd65634c348f1601/fd65634c348f1601.sample.jsonl",
+   "sha256": "d5d36586ee60bee9b57d958c82df928a913507d3b29c8d20ab2e4336d18c53f6",
+   "task_id": "fd65634c348f1601",
+   "tier": "cpt",
+   "tool_calls": 56
+  },
+  {
+   "bytes": 113740,
+   "messages": 49,
+   "path": "episodes/fe34f71ffe61ad61/fe34f71ffe61ad61.sample.jsonl",
+   "sha256": "fbfcdda54a736accd5c3a2479e080588c41c993c0cbe4e9f755d96a644c63daa",
+   "task_id": "fe34f71ffe61ad61",
+   "tier": "cpt",
+   "tool_calls": 26
+  }
+ ],
+ "kind": "megabit.dataset.split",
+ "messages": 3780,
+ "schema": 1,
+ "tier": "cpt",
+ "tool_calls": 2051
+}

@@ -1,0 +1,28 @@
+{
+ "count": 2,
+ "episodes": [
+  {
+   "bytes": 103938,
+   "messages": 62,
+   "path": "episodes/af381a10e779f1a2/af381a10e779f1a2.sample.jsonl",
+   "sha256": "881f93da45c4c60b411ceb5b7e09c204aa08e5102013667e18ad158bee7eb6bd",
+   "task_id": "af381a10e779f1a2",
+   "tier": "sft",
+   "tool_calls": 32
+  },
+  {
+   "bytes": 128794,
+   "messages": 86,
+   "path": "episodes/e26dcadd33b6e8a6/e26dcadd33b6e8a6.sample.jsonl",
+   "sha256": "375841f739a631b15ff561c728b47c871873c23d233cc0fe4e86728f94b6e3b5",
+   "task_id": "e26dcadd33b6e8a6",
+   "tier": "sft",
+   "tool_calls": 46
+  }
+ ],
+ "kind": "megabit.dataset.split",
+ "messages": 148,
+ "schema": 1,
+ "tier": "sft",
+ "tool_calls": 78
+}
