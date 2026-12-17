@@ -1,6 +1,6 @@
 # MegaBit Trajectories
 
-v1. 72 real coding-agent sessions recorded in a sandbox. An agent reads a ticket, explores a repository, calls tools, runs tests, hits errors and recovers. Every shipped sample is checked offline by `verify.py`.
+v1. 76 real coding-agent sessions recorded in a sandbox. An agent reads a ticket, explores a repository, calls tools, runs tests, hits errors and recovers. Every shipped sample is checked offline by `verify.py`.
 
 ## What this is
 
@@ -33,26 +33,27 @@ Every row in `catalog.json` and `splits/*.json` carries the sha256 of its sample
 
 | Item | Value |
 |---|---|
-| Episodes | 72 |
-| Messages | 4,588 |
-| Tool calls in samples | 2,482 |
-| Tool calls per episode | median 29, mean 34.5, range 11 to 100 |
-| Upstream repositories | attrs, cli, click, packaging, tenacity |
+| Episodes | 76 |
+| Messages | 4,953 |
+| Raw tool calls | 2,994 |
+| Tool calls in samples | 2,669 |
+| Tool calls per episode | median 30, mean 35.1, range 11 to 100 |
+| Upstream repositories | attrs, cli, click, libuv, packaging, tenacity |
 | Distinct tools | 8 |
 | Tool outputs capped | 152, observed maximum 8,124 characters |
-| Composite similarity median | 0.659 |
+| Composite similarity median | 0.662 |
 | Licence | MIT for this packaging; upstream code keeps its own |
 
 ## Splits
 
 | File | Episodes | Tool calls | Use |
 |---|---|---|---|
-| `splits/cpt.json` | 62 | 2,051 | continued pretraining on full transcripts |
+| `splits/cpt.json` | 66 | 2,238 | continued pretraining on full transcripts |
 | `splits/sft.json` | 2 | 78 | supervised tier, the shape of a complete session |
 | `splits/research.json` | 2 | 195 | analysis and study |
 | `splits/quarantine.json` | 6 | 158 | held out from trainers |
 
-Every episode is in exactly one tier. `catalog.json` lists all 72 for reference and is not a training input.
+Every episode is in exactly one tier. `catalog.json` lists all 76 for reference and is not a training input.
 
 ## Record shape
 
@@ -83,7 +84,7 @@ episodes/<task_id>/
   finalization.json          verdict and sha256 of both JSONL files
   evidence/briefing_policy.json  git guidance and supervised-tier eligibility
 splits/                      four tier files
-catalog.json                 72 rows with tier, digest and size
+catalog.json                 76 rows with tier, digest and size
 counts.json                  episode and tool-call totals
 convert_formats.py           export helper for downstream notebooks
 verify.py                    offline integrity check

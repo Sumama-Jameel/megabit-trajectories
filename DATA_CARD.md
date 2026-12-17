@@ -1,6 +1,6 @@
 # MegaBit Trajectories — Data Card
 
-Release v1. 72 coding-agent episodes.
+Release v1. 76 coding-agent episodes.
 
 ## What this is
 
@@ -12,15 +12,15 @@ Each episode preserves the path as it happened: failed commands, rejected calls,
 
 | Item | Value |
 |---|---|
-| Episodes | 72 |
-| Messages | 4,588 (72 system, 72 user, 1,962 assistant, 2,482 tool) |
-| Tool calls in samples | 2,482 |
-| Tool calls in raw logs | 2,787 |
-| Tool calls per episode | median 29, mean 34.5, range 11 to 100 |
+| Episodes | 76 |
+| Messages | 4,953 (76 system, 76 user, 2,132 assistant, 2,669 tool) |
+| Tool calls in samples | 2,669 |
+| Tool calls in raw logs | 2,994 |
+| Tool calls per episode | median 30, mean 35.1, range 11 to 100 |
 | Tool outputs capped | 152, observed maximum 8,124 characters |
-| Upstream repositories | attrs, cli, click, packaging, tenacity |
-| Composite similarity median | 0.659 |
-| Line similarity median | 0.567 |
+| Upstream repositories | attrs, cli, click, libuv, packaging, tenacity |
+| Composite similarity median | 0.662 |
+| Line similarity median | 0.572 |
 
 `messages` counts are computed from the shipped samples. Raw logs keep every recorded event, including calls that do not appear in a sample.
 
@@ -29,7 +29,7 @@ Each episode preserves the path as it happened: failed commands, rejected calls,
 | Licence | Episodes |
 |---|---|
 | Apache-2.0 | 28 |
-| MIT | 18 |
+| MIT | 22 |
 | BSD-3-Clause | 17 |
 | BSD-2-Clause | 9 |
 
@@ -39,7 +39,7 @@ Each episode records the SPDX licence detected at its base commit. Upstream repo
 
 | Model | Episodes |
 |---|---|
-| `deepseek-v4.1-flash:free` | 37 |
+| `deepseek-v4.1-flash:free` | 41 |
 | `stealth/space-bunny-alpha` | 34 |
 | `codestral-latest` | 1 |
 
@@ -49,12 +49,12 @@ The model is recorded per episode in `provenance.model`.
 
 | Tier | Episodes | Tool calls |
 |---|---|---|
-| `cpt` | 62 | 2,051 |
+| `cpt` | 66 | 2,238 |
 | `sft` | 2 | 78 |
 | `research` | 2 | 195 |
 | `quarantine` | 6 | 158 |
 
-`cpt` holds complete transcripts for continued pretraining. `sft` holds two complete supervised sessions. `research` and `quarantine` are not training inputs. Each row names its tier and sha256; `catalog.json` lists all 72.
+`cpt` holds complete transcripts for continued pretraining. `sft` holds two complete supervised sessions. `research` and `quarantine` are not training inputs. Each row names its tier and sha256; `catalog.json` lists all 76.
 
 ## Tool contract
 
@@ -75,12 +75,12 @@ python3 verify.py
 
 ## Limits
 
-- **Python only.** Five mainstream libraries: packaging, click, attrs, tenacity and cli. No systems code, frontend or infrastructure.
-- **Tool-heavy, unevenly so.** `bash` is 1,021 of 2,482 calls; `glob` has 3 and `todoread` has 1. A model trained on this alone will over-use the shell.
-- **No standalone no-tool task.** The 70 text-only assistant turns are final answers inside tool sessions. Add no-tool examples to a training mixture if that matters to you.
+- **Mostly Python, with one C project.** The Python episodes cover packaging, click, attrs, tenacity and cli. Four episodes come from libuv, a C systems library. No frontend or infrastructure.
+- **Tool-heavy, unevenly so.** `bash` is 1,161 of 2,669 calls; `glob` has 4 and `todoread` has 1. A model trained on this alone will over-use the shell.
+- **No standalone no-tool task.** The 74 text-only assistant turns are final answers inside tool sessions. Add no-tool examples to a training mixture if that matters to you.
 - **The tickets are near-spec.** Each names files and ships a hints file with paths. Seeded tests come from the upstream change.
 - **Not contamination-free.** The target commit is public, so the fix is derivable from upstream. Use this for training and research, not as a clean benchmark.
-- **Small.** 72 episodes, about 1.3M tokens. Use it as a component in a larger mixture.
+- **Small.** 76 episodes, about 1.3M tokens. Use it as a component in a larger mixture.
 
 ## Intended use
 

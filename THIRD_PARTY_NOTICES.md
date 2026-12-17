@@ -1,7 +1,7 @@
 # Third-Party Notices
 
 This file records the upstream repositories and recorded SPDX licenses for
-the 72 published trajectories. It covers notice disclosure only; no upstream
+the 76 published trajectories. It covers notice disclosure only; no upstream
 source code is redistributed by this file. The license texts of the upstream
 projects remain available from the repositories linked below.
 
@@ -30,6 +30,12 @@ Counts are derived from each episode's sample provenance (`provenance.license_sp
 - Source: https://github.com/pallets/click
 - Episodes in this corpus: 15
 - Episode ids: 349db9dae0e05b9e, 44a7dbbd48675f67, 4f8401a368bba994, 5760e3b4271e5d3e, 7d2d3557467897b4, 864a19a5d07ecac7, 979988594a97aafb, 9abc66072ab1bc9b, a535207a360b1f44, d6f539cc3e8728e8, e053a2849dddbebe, e0de8e048c30d0d6, f20d68038c27594c, fd65634c348f1601, fe34f71ffe61ad61
+
+## libuv — MIT
+
+- Source: https://github.com/libuv/libuv
+- Episodes in this corpus: 4
+- Episode ids: 4c221252606fe08d, 89150904b2e13f8d, af82dfea5bc30ba5, e1f0e904f102cca4
 
 ## packaging — Apache-2.0
 
