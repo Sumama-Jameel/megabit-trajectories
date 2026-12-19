@@ -2,62 +2,62 @@
  "count": 6,
  "episodes": [
   {
-   "bytes": 179042,
-   "messages": 52,
+   "bytes": 173379,
+   "messages": 51,
    "path": "episodes/1d47fe41d7c98207/1d47fe41d7c98207.sample.jsonl",
-   "sha256": "20ae3412cca8b0e9e6b2007043ae5ee269e5943fa6a161ba156fe7b7a433ac1a",
+   "sha256": "73565ab438c83b0601035453cfa18156737239a657a87df17c8553e6ff6d4b30",
    "task_id": "1d47fe41d7c98207",
    "tier": "quarantine",
    "tool_calls": 25
   },
   {
-   "bytes": 164090,
-   "messages": 42,
+   "bytes": 157681,
+   "messages": 41,
    "path": "episodes/30f1260c8e387714/30f1260c8e387714.sample.jsonl",
-   "sha256": "8aa8314572ebc9a8efe22500c3a463d165d943936f015c4617aaf881d5de087e",
+   "sha256": "22c444a52d3f310d43a7701d1cdd415333c8391e9feb9f3bc29ec6c6c2228c38",
    "task_id": "30f1260c8e387714",
    "tier": "quarantine",
    "tool_calls": 24
   },
   {
-   "bytes": 200692,
-   "messages": 55,
+   "bytes": 194283,
+   "messages": 54,
    "path": "episodes/47f552c39ae342da/47f552c39ae342da.sample.jsonl",
-   "sha256": "95fe2b1afe1aa7fa05874c6463f5ad8782d17b73946a8b51a7a73896cba5469a",
+   "sha256": "59d56f89e8e308cb94d0e89c171b0c27e8fddc8601f48a48ff8ca48ff2ca4d1d",
    "task_id": "47f552c39ae342da",
    "tier": "quarantine",
    "tool_calls": 30
   },
   {
-   "bytes": 48743,
-   "messages": 30,
+   "bytes": 44856,
+   "messages": 29,
    "path": "episodes/490a433138e1fe8e/490a433138e1fe8e.sample.jsonl",
-   "sha256": "9bddbe1657a3f297b059f16a094bbca3d45a3f3652cc7780ff7b1b49f9078920",
+   "sha256": "0b21a8400cac5c3f539f7b597c507eabbba2ebd27f4f09beef2a432574b379a5",
    "task_id": "490a433138e1fe8e",
    "tier": "quarantine",
    "tool_calls": 14
   },
   {
-   "bytes": 92259,
-   "messages": 25,
+   "bytes": 85850,
+   "messages": 24,
    "path": "episodes/92eeee01d17788f6/92eeee01d17788f6.sample.jsonl",
-   "sha256": "05d55f85fdbe463279a52d7a24136d5e499295a2dfac23325e23ec98c65c97ce",
+   "sha256": "f0c9ece960ab69713d46a5c3cb28efb8a1178f8c0c47664b413ccb51065a36ad",
    "task_id": "92eeee01d17788f6",
    "tier": "quarantine",
    "tool_calls": 14
   },
   {
-   "bytes": 198663,
-   "messages": 97,
+   "bytes": 194655,
+   "messages": 96,
    "path": "episodes/966101f98864fafa/966101f98864fafa.sample.jsonl",
-   "sha256": "496a358b927e16cbce7d2fdd1177abd80846e771ce186ddd08fce575555edb67",
+   "sha256": "1db6ef043d4007fe0b40dff2615004ee1ec288ebf8229a25b27ce7d349323703",
    "task_id": "966101f98864fafa",
    "tier": "quarantine",
    "tool_calls": 51
   }
  ],
  "kind": "megabit.dataset.split",
- "messages": 301,
+ "messages": 295,
  "schema": 1,
  "tier": "quarantine",
  "tool_calls": 158

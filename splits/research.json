@@ -2,26 +2,26 @@
  "count": 2,
  "episodes": [
   {
-   "bytes": 331686,
-   "messages": 182,
+   "bytes": 326977,
+   "messages": 181,
    "path": "episodes/21721c8be6eec2d5/21721c8be6eec2d5.sample.jsonl",
-   "sha256": "3400ff7165aea6926f973b5e885374939e3a8a072654449411753e8c6e9834d7",
+   "sha256": "435aeb3b291bd27e68471281ada129e4ad9d1ee932cb62880571bb793840815f",
    "task_id": "21721c8be6eec2d5",
    "tier": "research",
    "tool_calls": 100
   },
   {
-   "bytes": 287980,
-   "messages": 177,
+   "bytes": 283671,
+   "messages": 176,
    "path": "episodes/4f8401a368bba994/4f8401a368bba994.sample.jsonl",
-   "sha256": "24af6946c221c5adec13460506ff625ca86faa097773b91ce4ef3c10c4372312",
+   "sha256": "84aa0830190a34b13008ca001a26aed5ded3f91b529b64804d57f09aa0e88487",
    "task_id": "4f8401a368bba994",
    "tier": "research",
    "tool_calls": 95
   }
  ],
  "kind": "megabit.dataset.split",
- "messages": 359,
+ "messages": 357,
  "schema": 1,
  "tier": "research",
  "tool_calls": 195

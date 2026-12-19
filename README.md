@@ -34,7 +34,7 @@ Every row in `catalog.json` and `splits/*.json` carries the sha256 of its sample
 | Item | Value |
 |---|---|
 | Episodes | 76 |
-| Messages | 4,953 |
+| Messages | 4,877 |
 | Raw tool calls | 2,994 |
 | Tool calls in samples | 2,669 |
 | Tool calls per episode | median 30, mean 35.1, range 11 to 100 |
@@ -57,7 +57,7 @@ Every episode is in exactly one tier. `catalog.json` lists all 76 for reference 
 
 ## Record shape
 
-Each sample is one JSON object in OpenAI chat format. `messages[]` holds system, user, assistant and tool turns in order. Every message has a string `content`; a call-only assistant turn uses `""`. Every call has `id`, `type: "function"`, a flat `name` and `arguments`, and a nested `function` object. `arguments` is always a JSON object. Tool results carry `tool_call_id` and `name`, and follow the turn that opened them. Parallel calls share one assistant turn.
+Each sample is one JSON object in OpenAI chat format. `messages[]` starts with the user ticket and continues with assistant and tool turns in order. Every message has a string `content`; a call-only assistant turn uses `""`. Every call has `id`, `type: "function"`, a flat `name` and `arguments`, and a nested `function` object. `arguments` is always a JSON object. Tool results carry `tool_call_id` and `name`, and follow the turn that opened them. Parallel calls share one assistant turn.
 
 ```python
 import json

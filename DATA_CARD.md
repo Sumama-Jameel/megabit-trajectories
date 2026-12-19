@@ -13,7 +13,7 @@ Each episode preserves the path as it happened: failed commands, rejected calls,
 | Item | Value |
 |---|---|
 | Episodes | 76 |
-| Messages | 4,953 (76 system, 76 user, 2,132 assistant, 2,669 tool) |
+| Messages | 4,877 (76 user, 2,132 assistant, 2,669 tool) |
 | Tool calls in samples | 2,669 |
 | Tool calls in raw logs | 2,994 |
 | Tool calls per episode | median 30, mean 35.1, range 11 to 100 |

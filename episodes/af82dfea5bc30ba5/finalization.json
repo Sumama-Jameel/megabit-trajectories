@@ -2,7 +2,7 @@
  "export_committed": true,
  "outcome": "valid",
  "raw_sha256": "9896fa548886bff7ad99a361e254c9f9f53b738ee06df34486be84190c29943a",
- "sample_sha256": "6adbc7107d07273a1b581e538fc3ad3a49d139bd98490f84928bf37d6f64a153",
+ "sample_sha256": "c3bbbbeb5fdc3723712968dee702f52e7c719ed1aeff617bfb02840ac6ae147c",
  "session_id": "758b559d2895467aa3857bcb471fb312",
  "task_id": "af82dfea5bc30ba5",
  "tests_passed": true,
