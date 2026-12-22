@@ -1,10 +1,137 @@
 {
- "export_committed": true,
- "outcome": "valid",
- "raw_sha256": "5d6114f123e15d4950b14465f86794970cda0622f0a8fb26ecfb21a7fba75598",
- "sample_sha256": "ae38fa47ef6a733f8b01555b8258a29e34ddcd09c4c835cbb69f11e17a6a0b21",
- "session_id": "8eba38038fd448acb1d19053a01ca91a",
- "task_id": "611e35323caaf082",
- "tests_passed": true,
- "tests_ran": true
+  "attempts_exported": 3,
+  "attempts_total": 3,
+  "counts": {
+    "harness_notices_removed": 0,
+    "kept_rejections": 0,
+    "messages": 111,
+    "provider_events_removed": 0,
+    "tool_calls": 61
+  },
+  "ledger": [
+    {
+      "attempt_index": 0,
+      "episode_id": "611e35323caaf082",
+      "event_end": 63,
+      "event_start": 0,
+      "exported": true,
+      "harness_notices_removed": 0,
+      "message_count": 40,
+      "outcome": "success",
+      "provider_events_removed": 0,
+      "raw_tool_calls": 25,
+      "reasons": [
+        "legacy_briefing_policy"
+      ],
+      "record_id": "611e35323caaf082:attempt-0",
+      "tool_calls": 25,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 1,
+      "episode_id": "611e35323caaf082",
+      "event_end": 159,
+      "event_start": 63,
+      "exported": true,
+      "harness_notices_removed": 0,
+      "message_count": 49,
+      "outcome": "policy_breach",
+      "provider_events_removed": 0,
+      "raw_tool_calls": 25,
+      "reasons": [
+        "forbidden_git_operation",
+        "harness_tmp_blocked",
+        "internal_pipeline_access",
+        "legacy_briefing_policy",
+        "not_standalone_attempt",
+        "review_feedback_context"
+      ],
+      "record_id": "611e35323caaf082:attempt-1",
+      "tool_calls": 25,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 2,
+      "episode_id": "611e35323caaf082",
+      "event_end": 206,
+      "event_start": 159,
+      "exported": true,
+      "harness_notices_removed": 0,
+      "message_count": 22,
+      "outcome": "policy_breach",
+      "provider_events_removed": 0,
+      "raw_tool_calls": 11,
+      "reasons": [
+        "internal_pipeline_access",
+        "legacy_briefing_policy",
+        "not_standalone_attempt",
+        "review_feedback_context"
+      ],
+      "record_id": "611e35323caaf082:attempt-2",
+      "tool_calls": 11,
+      "use": "quarantine"
+    }
+  ],
+  "policy_version": "2026-12-22.2",
+  "raw_events": 206,
+  "raw_sha256": "5d6114f123e15d4950b14465f86794970cda0622f0a8fb26ecfb21a7fba75598",
+  "raw_tool_calls": 61,
+  "records": [
+    {
+      "attempt_index": 0,
+      "bytes": 65285,
+      "messages": 40,
+      "outcome": "success",
+      "path": "episodes/611e35323caaf082/611e35323caaf082.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "legacy_briefing_policy"
+      ],
+      "record_id": "611e35323caaf082:attempt-0",
+      "sha256": "97938c1a5a1da8ba5485689181665962edc7d4f2cfb5cb11e864cc021948920b",
+      "tool_calls": 25,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 1,
+      "bytes": 69685,
+      "messages": 49,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/611e35323caaf082/611e35323caaf082.attempt-1.record.jsonl",
+      "reasons": [
+        "forbidden_git_operation",
+        "harness_tmp_blocked",
+        "internal_pipeline_access",
+        "legacy_briefing_policy",
+        "not_standalone_attempt",
+        "review_feedback_context"
+      ],
+      "record_id": "611e35323caaf082:attempt-1",
+      "sha256": "49068eac3f35913cecd631014bc017ee27e0536539987c631766a67fe972634f",
+      "tool_calls": 25,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 2,
+      "bytes": 31881,
+      "messages": 22,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/611e35323caaf082/611e35323caaf082.attempt-2.record.jsonl",
+      "reasons": [
+        "internal_pipeline_access",
+        "legacy_briefing_policy",
+        "not_standalone_attempt",
+        "review_feedback_context"
+      ],
+      "record_id": "611e35323caaf082:attempt-2",
+      "sha256": "047a51e49f73bd64e4df4a0d5d28a2cfe1f263cef48987ac045d1a770da2d31f",
+      "tool_calls": 11,
+      "use": "quarantine"
+    }
+  ],
+  "schema": "megabit.dataset.v2",
+  "schema_version": 2,
+  "task_id": "611e35323caaf082"
 }

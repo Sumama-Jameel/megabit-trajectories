@@ -1,5 +1,21 @@
 {
- "episodes": 76,
- "raw_tool_calls": 2994,
- "sample_tool_calls": 2669
+  "attempts": 108,
+  "by_pool": {
+    "cpt": 43,
+    "quarantine": 20,
+    "research": 9,
+    "sft": 19
+  },
+  "clean_tool_calls": 2030,
+  "episodes": 76,
+  "harness_notices_removed": 9,
+  "kept_rejections": 1,
+  "kind": "megabit.dataset.counts.v2",
+  "messages": 5488,
+  "provider_events_removed": 21,
+  "public_messages": 4077,
+  "raw_tool_calls": 2994,
+  "records": 91,
+  "schema": 2,
+  "tool_calls": 2994
 }

@@ -1,10 +1,61 @@
 {
- "export_committed": true,
- "outcome": "valid",
- "raw_sha256": "4f8db21332fc1b1023e06668bd64d271c07a8a99b139c9051e5edfed61396bed",
- "sample_sha256": "baeac952f2f5172dd9860f0f8e4769bfe7eb58312924a10d92e1ec55c0cd3dc3",
- "session_id": "69e968b0db854beeaf24d45edcf64592",
- "task_id": "2b67051b08a2794f",
- "tests_passed": true,
- "tests_ran": true
+  "attempts_exported": 1,
+  "attempts_total": 1,
+  "counts": {
+    "harness_notices_removed": 0,
+    "kept_rejections": 0,
+    "messages": 96,
+    "provider_events_removed": 0,
+    "tool_calls": 51
+  },
+  "ledger": [
+    {
+      "attempt_index": 0,
+      "episode_id": "2b67051b08a2794f",
+      "event_end": 255,
+      "event_start": 0,
+      "exported": true,
+      "harness_notices_removed": 0,
+      "message_count": 96,
+      "outcome": "policy_breach",
+      "provider_events_removed": 0,
+      "raw_tool_calls": 51,
+      "reasons": [
+        "external_egress",
+        "forbidden_git_operation",
+        "harness_tmp_blocked",
+        "legacy_briefing_policy"
+      ],
+      "record_id": "2b67051b08a2794f:attempt-0",
+      "tool_calls": 51,
+      "use": "quarantine"
+    }
+  ],
+  "policy_version": "2026-12-22.2",
+  "raw_events": 255,
+  "raw_sha256": "4f8db21332fc1b1023e06668bd64d271c07a8a99b139c9051e5edfed61396bed",
+  "raw_tool_calls": 51,
+  "records": [
+    {
+      "attempt_index": 0,
+      "bytes": 182678,
+      "messages": 96,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/2b67051b08a2794f/2b67051b08a2794f.attempt-0.record.jsonl",
+      "reasons": [
+        "external_egress",
+        "forbidden_git_operation",
+        "harness_tmp_blocked",
+        "legacy_briefing_policy"
+      ],
+      "record_id": "2b67051b08a2794f:attempt-0",
+      "sha256": "31b1aa4263c2e343cb54e9c89b907c3d25b50dc7b8f230a7b9a3c5a2f5dfa9b6",
+      "tool_calls": 51,
+      "use": "quarantine"
+    }
+  ],
+  "schema": "megabit.dataset.v2",
+  "schema_version": 2,
+  "task_id": "2b67051b08a2794f"
 }

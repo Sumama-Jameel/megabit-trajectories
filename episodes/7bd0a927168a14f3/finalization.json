@@ -1,10 +1,55 @@
 {
- "export_committed": true,
- "outcome": "valid",
- "raw_sha256": "beb2e194ffe0f533b1bac93325c7231473877ff973eae3c6d55b8a9fcf13d00c",
- "sample_sha256": "6a75b62410ed6ae3ca684f5fd6458299c6d99f076850085beb0d5e56b58dbc2b",
- "session_id": "f3b6622c129844b7a368fab492fc15bd",
- "task_id": "7bd0a927168a14f3",
- "tests_passed": true,
- "tests_ran": true
+  "attempts_exported": 1,
+  "attempts_total": 1,
+  "counts": {
+    "harness_notices_removed": 0,
+    "kept_rejections": 0,
+    "messages": 28,
+    "provider_events_removed": 0,
+    "tool_calls": 16
+  },
+  "ledger": [
+    {
+      "attempt_index": 0,
+      "episode_id": "7bd0a927168a14f3",
+      "event_end": 42,
+      "event_start": 0,
+      "exported": true,
+      "harness_notices_removed": 0,
+      "message_count": 28,
+      "outcome": "success",
+      "provider_events_removed": 0,
+      "raw_tool_calls": 16,
+      "reasons": [
+        "legacy_briefing_policy"
+      ],
+      "record_id": "7bd0a927168a14f3:attempt-0",
+      "tool_calls": 16,
+      "use": "cpt"
+    }
+  ],
+  "policy_version": "2026-12-22.2",
+  "raw_events": 42,
+  "raw_sha256": "beb2e194ffe0f533b1bac93325c7231473877ff973eae3c6d55b8a9fcf13d00c",
+  "raw_tool_calls": 16,
+  "records": [
+    {
+      "attempt_index": 0,
+      "bytes": 35178,
+      "messages": 28,
+      "outcome": "success",
+      "path": "episodes/7bd0a927168a14f3/7bd0a927168a14f3.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "legacy_briefing_policy"
+      ],
+      "record_id": "7bd0a927168a14f3:attempt-0",
+      "sha256": "712b64ae8aac3d1a7321c35fee25146e5ba7ddab93f0d4965e856a199903ee3c",
+      "tool_calls": 16,
+      "use": "cpt"
+    }
+  ],
+  "schema": "megabit.dataset.v2",
+  "schema_version": 2,
+  "task_id": "7bd0a927168a14f3"
 }

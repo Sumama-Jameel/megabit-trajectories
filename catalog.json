@@ -1,697 +1,1401 @@
 {
- "count": 76,
- "episodes": [
-  {
-   "bytes": 91189,
-   "messages": 45,
-   "path": "episodes/012ad533e237baaf/012ad533e237baaf.sample.jsonl",
-   "sha256": "825770fda72ba84a74899f794b5402b0ef91138492c985b46b93de450b61025c",
-   "task_id": "012ad533e237baaf",
-   "tier": "cpt",
-   "tool_calls": 26
-  },
-  {
-   "bytes": 56498,
-   "messages": 38,
-   "path": "episodes/032c699ac1c2d252/032c699ac1c2d252.sample.jsonl",
-   "sha256": "045a7651ca488f41c9f8c55757e7ea26ecd6d2d2b3facc11633710753cdecac7",
-   "task_id": "032c699ac1c2d252",
-   "tier": "cpt",
-   "tool_calls": 19
-  },
-  {
-   "bytes": 161854,
-   "messages": 86,
-   "path": "episodes/0571b7eb5d6b7555/0571b7eb5d6b7555.sample.jsonl",
-   "sha256": "4a48788475455158615996c4020ff70be55d30aca50c343e4bc11c6b92825f38",
-   "task_id": "0571b7eb5d6b7555",
-   "tier": "cpt",
-   "tool_calls": 42
-  },
-  {
-   "bytes": 93897,
-   "messages": 68,
-   "path": "episodes/1039a0159065c3b0/1039a0159065c3b0.sample.jsonl",
-   "sha256": "ebbdef99481f0e269b974dcaff553d3f494bc2c81e6ab92495d200eb9adbe9ee",
-   "task_id": "1039a0159065c3b0",
-   "tier": "cpt",
-   "tool_calls": 35
-  },
-  {
-   "bytes": 122072,
-   "messages": 91,
-   "path": "episodes/114f10e73ae47ce3/114f10e73ae47ce3.sample.jsonl",
-   "sha256": "d65cb54dfd718d7b9d0a45879289cf6ea30fb2866e3554997e9c3f16e6fb2e3b",
-   "task_id": "114f10e73ae47ce3",
-   "tier": "cpt",
-   "tool_calls": 50
-  },
-  {
-   "bytes": 60327,
-   "messages": 32,
-   "path": "episodes/12817d803e8f9f1c/12817d803e8f9f1c.sample.jsonl",
-   "sha256": "c65b048e7ef49d35d79c11aac5a75575c7dbc8e28247d233a5f2d14040804584",
-   "task_id": "12817d803e8f9f1c",
-   "tier": "cpt",
-   "tool_calls": 17
-  },
-  {
-   "bytes": 69485,
-   "messages": 55,
-   "path": "episodes/1b1f2e9f7ff0fd2a/1b1f2e9f7ff0fd2a.sample.jsonl",
-   "sha256": "0c25c5f34d9b0275bb513cd1e4eb40ca2fb3df5644fc390747217ca21d2aa926",
-   "task_id": "1b1f2e9f7ff0fd2a",
-   "tier": "cpt",
-   "tool_calls": 29
-  },
-  {
-   "bytes": 119321,
-   "messages": 45,
-   "path": "episodes/1bdf5e7c144469b8/1bdf5e7c144469b8.sample.jsonl",
-   "sha256": "9161509cad2336db35916434fb3326e8ef24def088fc71108346b931a8614919",
-   "task_id": "1bdf5e7c144469b8",
-   "tier": "cpt",
-   "tool_calls": 25
-  },
-  {
-   "bytes": 173379,
-   "messages": 51,
-   "path": "episodes/1d47fe41d7c98207/1d47fe41d7c98207.sample.jsonl",
-   "sha256": "73565ab438c83b0601035453cfa18156737239a657a87df17c8553e6ff6d4b30",
-   "task_id": "1d47fe41d7c98207",
-   "tier": "quarantine",
-   "tool_calls": 25
-  },
-  {
-   "bytes": 137809,
-   "messages": 104,
-   "path": "episodes/1eb9f1613651e8fb/1eb9f1613651e8fb.sample.jsonl",
-   "sha256": "45e78abbbadb96b39cc61abd12637c934c9321d3b919c37733126f428042b1a8",
-   "task_id": "1eb9f1613651e8fb",
-   "tier": "cpt",
-   "tool_calls": 58
-  },
-  {
-   "bytes": 208415,
-   "messages": 47,
-   "path": "episodes/1f3dfd68ce2f10fd/1f3dfd68ce2f10fd.sample.jsonl",
-   "sha256": "1aaa2562926687cd36b0aba7f5af5a65ff822cde3be334cdd48ce8df59017686",
-   "task_id": "1f3dfd68ce2f10fd",
-   "tier": "cpt",
-   "tool_calls": 24
-  },
-  {
-   "bytes": 326977,
-   "messages": 181,
-   "path": "episodes/21721c8be6eec2d5/21721c8be6eec2d5.sample.jsonl",
-   "sha256": "435aeb3b291bd27e68471281ada129e4ad9d1ee932cb62880571bb793840815f",
-   "task_id": "21721c8be6eec2d5",
-   "tier": "research",
-   "tool_calls": 100
-  },
-  {
-   "bytes": 128186,
-   "messages": 77,
-   "path": "episodes/2288ac90554bcfa6/2288ac90554bcfa6.sample.jsonl",
-   "sha256": "13ddf5575a5b70ea8ed08e8e88224bd9ecdd1e40ce6890a2229961e968a982fb",
-   "task_id": "2288ac90554bcfa6",
-   "tier": "cpt",
-   "tool_calls": 40
-  },
-  {
-   "bytes": 73474,
-   "messages": 34,
-   "path": "episodes/23fcc876cc35b523/23fcc876cc35b523.sample.jsonl",
-   "sha256": "8d6ae3f1043d56f67ce781ee223d2ecfc6c34e9e84e11e215df9ce451afb9091",
-   "task_id": "23fcc876cc35b523",
-   "tier": "cpt",
-   "tool_calls": 18
-  },
-  {
-   "bytes": 144545,
-   "messages": 67,
-   "path": "episodes/25e452d88c01814e/25e452d88c01814e.sample.jsonl",
-   "sha256": "22239d4504c44247e53727752ec29a7071236f4a19c6e88ac067fc055d300ba6",
-   "task_id": "25e452d88c01814e",
-   "tier": "cpt",
-   "tool_calls": 35
-  },
-  {
-   "bytes": 203970,
-   "messages": 96,
-   "path": "episodes/2b67051b08a2794f/2b67051b08a2794f.sample.jsonl",
-   "sha256": "baeac952f2f5172dd9860f0f8e4769bfe7eb58312924a10d92e1ec55c0cd3dc3",
-   "task_id": "2b67051b08a2794f",
-   "tier": "cpt",
-   "tool_calls": 51
-  },
-  {
-   "bytes": 97244,
-   "messages": 72,
-   "path": "episodes/2d6f3e5f14681273/2d6f3e5f14681273.sample.jsonl",
-   "sha256": "d4c1eeb0ddf7bb5f7fa2d988332c2b8d7f8898e090d3e9e8c399abc715d524f8",
-   "task_id": "2d6f3e5f14681273",
-   "tier": "cpt",
-   "tool_calls": 43
-  },
-  {
-   "bytes": 118489,
-   "messages": 67,
-   "path": "episodes/2f219d6f06d064cc/2f219d6f06d064cc.sample.jsonl",
-   "sha256": "461fe6397178529cb9670ee4a37d1f7e9c62241a0c1d2cdb797a29a0510e6c8f",
-   "task_id": "2f219d6f06d064cc",
-   "tier": "cpt",
-   "tool_calls": 37
-  },
-  {
-   "bytes": 157681,
-   "messages": 41,
-   "path": "episodes/30f1260c8e387714/30f1260c8e387714.sample.jsonl",
-   "sha256": "22c444a52d3f310d43a7701d1cdd415333c8391e9feb9f3bc29ec6c6c2228c38",
-   "task_id": "30f1260c8e387714",
-   "tier": "quarantine",
-   "tool_calls": 24
-  },
-  {
-   "bytes": 109528,
-   "messages": 71,
-   "path": "episodes/31fc77740af45bd4/31fc77740af45bd4.sample.jsonl",
-   "sha256": "d7173c7b7bbf24772bb1f13bd2ee61608b6095b53853ab9285a8bd407400aa4e",
-   "task_id": "31fc77740af45bd4",
-   "tier": "cpt",
-   "tool_calls": 39
-  },
-  {
-   "bytes": 93416,
-   "messages": 45,
-   "path": "episodes/33da938be0a526fb/33da938be0a526fb.sample.jsonl",
-   "sha256": "f25278d459eacae1354d2c5a302860172a674f0f5ff5e49e996b40c63435afb1",
-   "task_id": "33da938be0a526fb",
-   "tier": "cpt",
-   "tool_calls": 27
-  },
-  {
-   "bytes": 235809,
-   "messages": 127,
-   "path": "episodes/349db9dae0e05b9e/349db9dae0e05b9e.sample.jsonl",
-   "sha256": "bbaba954055827a7273cf132c656ad4532823962a3f90147efe82989b9ee9913",
-   "task_id": "349db9dae0e05b9e",
-   "tier": "cpt",
-   "tool_calls": 69
-  },
-  {
-   "bytes": 97076,
-   "messages": 57,
-   "path": "episodes/3a35d6717919075a/3a35d6717919075a.sample.jsonl",
-   "sha256": "4b4715304ed67684ab5ee598a36027868daf487fb89421f2496cd22cca88f29b",
-   "task_id": "3a35d6717919075a",
-   "tier": "cpt",
-   "tool_calls": 33
-  },
-  {
-   "bytes": 101984,
-   "messages": 48,
-   "path": "episodes/3fc1a5fb92713be9/3fc1a5fb92713be9.sample.jsonl",
-   "sha256": "be4bafd87d21b869eb922235ae16d8a07c446d642dcea57c446197588830f85f",
-   "task_id": "3fc1a5fb92713be9",
-   "tier": "cpt",
-   "tool_calls": 26
-  },
-  {
-   "bytes": 44144,
-   "messages": 22,
-   "path": "episodes/400b4635d276b767/400b4635d276b767.sample.jsonl",
-   "sha256": "e2c32d8b4889f099e7c2abef1b5d14e4a2e66907fa9391a600c9e7bcb54df64e",
-   "task_id": "400b4635d276b767",
-   "tier": "cpt",
-   "tool_calls": 12
-  },
-  {
-   "bytes": 79735,
-   "messages": 51,
-   "path": "episodes/407fa06b826e1657/407fa06b826e1657.sample.jsonl",
-   "sha256": "0f3ed6faf4a83a283e4d8bf784ae0d5b0beb58aaa1759cdd8513c7ba84c8b374",
-   "task_id": "407fa06b826e1657",
-   "tier": "cpt",
-   "tool_calls": 29
-  },
-  {
-   "bytes": 95799,
-   "messages": 39,
-   "path": "episodes/44a7dbbd48675f67/44a7dbbd48675f67.sample.jsonl",
-   "sha256": "b980e6dc8d0922bec422aff2e04cc0be84bd262622c1f352184d99039430fd61",
-   "task_id": "44a7dbbd48675f67",
-   "tier": "cpt",
-   "tool_calls": 23
-  },
-  {
-   "bytes": 41964,
-   "messages": 23,
-   "path": "episodes/467619066bf26662/467619066bf26662.sample.jsonl",
-   "sha256": "e1ca6540499e3b8cb7a04081352acf4fdcbdcedceeb43a9ca958e98c53210e70",
-   "task_id": "467619066bf26662",
-   "tier": "cpt",
-   "tool_calls": 12
-  },
-  {
-   "bytes": 194283,
-   "messages": 54,
-   "path": "episodes/47f552c39ae342da/47f552c39ae342da.sample.jsonl",
-   "sha256": "59d56f89e8e308cb94d0e89c171b0c27e8fddc8601f48a48ff8ca48ff2ca4d1d",
-   "task_id": "47f552c39ae342da",
-   "tier": "quarantine",
-   "tool_calls": 30
-  },
-  {
-   "bytes": 44856,
-   "messages": 29,
-   "path": "episodes/490a433138e1fe8e/490a433138e1fe8e.sample.jsonl",
-   "sha256": "0b21a8400cac5c3f539f7b597c507eabbba2ebd27f4f09beef2a432574b379a5",
-   "task_id": "490a433138e1fe8e",
-   "tier": "quarantine",
-   "tool_calls": 14
-  },
-  {
-   "bytes": 171173,
-   "messages": 112,
-   "path": "episodes/4c221252606fe08d/4c221252606fe08d.sample.jsonl",
-   "sha256": "b75ff74d4825873c980d75f207b2e6e2fded2b6caa8ed31112d1a7d913398ffb",
-   "task_id": "4c221252606fe08d",
-   "tier": "cpt",
-   "tool_calls": 59
-  },
-  {
-   "bytes": 96594,
-   "messages": 46,
-   "path": "episodes/4c434330ee44b096/4c434330ee44b096.sample.jsonl",
-   "sha256": "58978030e950d55f556ae53991a4664a5415ac9ad7877441c20c7139af1b05b5",
-   "task_id": "4c434330ee44b096",
-   "tier": "cpt",
-   "tool_calls": 27
-  },
-  {
-   "bytes": 283671,
-   "messages": 176,
-   "path": "episodes/4f8401a368bba994/4f8401a368bba994.sample.jsonl",
-   "sha256": "84aa0830190a34b13008ca001a26aed5ded3f91b529b64804d57f09aa0e88487",
-   "task_id": "4f8401a368bba994",
-   "tier": "research",
-   "tool_calls": 95
-  },
-  {
-   "bytes": 139973,
-   "messages": 91,
-   "path": "episodes/5760e3b4271e5d3e/5760e3b4271e5d3e.sample.jsonl",
-   "sha256": "fd10182d74a3e34952cabfcde276eecfafd8633528236be08388a1c59389e9be",
-   "task_id": "5760e3b4271e5d3e",
-   "tier": "cpt",
-   "tool_calls": 50
-  },
-  {
-   "bytes": 118423,
-   "messages": 44,
-   "path": "episodes/57b500b3a9ee36b6/57b500b3a9ee36b6.sample.jsonl",
-   "sha256": "797b42abdf5d718e2f2012f405d506322b45829a7abe660ebc39bfdd8a42534e",
-   "task_id": "57b500b3a9ee36b6",
-   "tier": "cpt",
-   "tool_calls": 25
-  },
-  {
-   "bytes": 35810,
-   "messages": 22,
-   "path": "episodes/611e35323caaf082/611e35323caaf082.sample.jsonl",
-   "sha256": "ae38fa47ef6a733f8b01555b8258a29e34ddcd09c4c835cbb69f11e17a6a0b21",
-   "task_id": "611e35323caaf082",
-   "tier": "cpt",
-   "tool_calls": 11
-  },
-  {
-   "bytes": 65302,
-   "messages": 43,
-   "path": "episodes/73246683fe7ee6c6/73246683fe7ee6c6.sample.jsonl",
-   "sha256": "a016e98c451afcb27547eec268a00b90f4aa57d74381a53fb85a4a563fa02f56",
-   "task_id": "73246683fe7ee6c6",
-   "tier": "cpt",
-   "tool_calls": 24
-  },
-  {
-   "bytes": 37071,
-   "messages": 28,
-   "path": "episodes/7bd0a927168a14f3/7bd0a927168a14f3.sample.jsonl",
-   "sha256": "6a75b62410ed6ae3ca684f5fd6458299c6d99f076850085beb0d5e56b58dbc2b",
-   "task_id": "7bd0a927168a14f3",
-   "tier": "cpt",
-   "tool_calls": 16
-  },
-  {
-   "bytes": 135238,
-   "messages": 61,
-   "path": "episodes/7d2d3557467897b4/7d2d3557467897b4.sample.jsonl",
-   "sha256": "0227be26e1fd569f1429db9a4d1e8d7cdbf813cc2ec75e8357e27d0b7fab47fa",
-   "task_id": "7d2d3557467897b4",
-   "tier": "cpt",
-   "tool_calls": 33
-  },
-  {
-   "bytes": 339212,
-   "messages": 162,
-   "path": "episodes/81a8b6b065bafe21/81a8b6b065bafe21.sample.jsonl",
-   "sha256": "4b408424fa1d376e495fd1655de715d1c0d0a6392c81ee0658fcf794bb40df4a",
-   "task_id": "81a8b6b065bafe21",
-   "tier": "cpt",
-   "tool_calls": 95
-  },
-  {
-   "bytes": 94939,
-   "messages": 57,
-   "path": "episodes/864a19a5d07ecac7/864a19a5d07ecac7.sample.jsonl",
-   "sha256": "df14495008ac9b2e0d3090a992a6978b2bda90a4f5e6ebb1703524f4bde2aef4",
-   "task_id": "864a19a5d07ecac7",
-   "tier": "cpt",
-   "tool_calls": 31
-  },
-  {
-   "bytes": 55902,
-   "messages": 39,
-   "path": "episodes/86fc0604d03248ba/86fc0604d03248ba.sample.jsonl",
-   "sha256": "33884128ec7d380c920b90523658257798542a00656f08cae719e30c366f5aee",
-   "task_id": "86fc0604d03248ba",
-   "tier": "cpt",
-   "tool_calls": 21
-  },
-  {
-   "bytes": 125265,
-   "messages": 75,
-   "path": "episodes/89150904b2e13f8d/89150904b2e13f8d.sample.jsonl",
-   "sha256": "0a4f0240ae5d95668da05150efabaa9fc4984af118af8dea26928c8187d9d17a",
-   "task_id": "89150904b2e13f8d",
-   "tier": "cpt",
-   "tool_calls": 39
-  },
-  {
-   "bytes": 97789,
-   "messages": 49,
-   "path": "episodes/8a4bf108bb03b794/8a4bf108bb03b794.sample.jsonl",
-   "sha256": "cdfc06d00856cc05052e1e26f96c6dbfd58b8b3cc0fc38602db8da1e9db34b53",
-   "task_id": "8a4bf108bb03b794",
-   "tier": "cpt",
-   "tool_calls": 28
-  },
-  {
-   "bytes": 121308,
-   "messages": 73,
-   "path": "episodes/8b48d640ad1f1576/8b48d640ad1f1576.sample.jsonl",
-   "sha256": "7aa8a6602d85c45b68dafdf3c35702b506f75f0658438b9d31761ae4d2b99f94",
-   "task_id": "8b48d640ad1f1576",
-   "tier": "cpt",
-   "tool_calls": 46
-  },
-  {
-   "bytes": 90656,
-   "messages": 52,
-   "path": "episodes/8bb1081352bda3fc/8bb1081352bda3fc.sample.jsonl",
-   "sha256": "21f774fa8d61256b09d17b49d3bf262d101108ff7405170a8fffa9276b6a947a",
-   "task_id": "8bb1081352bda3fc",
-   "tier": "cpt",
-   "tool_calls": 30
-  },
-  {
-   "bytes": 85850,
-   "messages": 24,
-   "path": "episodes/92eeee01d17788f6/92eeee01d17788f6.sample.jsonl",
-   "sha256": "f0c9ece960ab69713d46a5c3cb28efb8a1178f8c0c47664b413ccb51065a36ad",
-   "task_id": "92eeee01d17788f6",
-   "tier": "quarantine",
-   "tool_calls": 14
-  },
-  {
-   "bytes": 147302,
-   "messages": 72,
-   "path": "episodes/94dab878e2c9a0ec/94dab878e2c9a0ec.sample.jsonl",
-   "sha256": "b02741ac8728d2b60860761772ad200137e21ce90a0330a303b75e7b253336ad",
-   "task_id": "94dab878e2c9a0ec",
-   "tier": "cpt",
-   "tool_calls": 39
-  },
-  {
-   "bytes": 194655,
-   "messages": 96,
-   "path": "episodes/966101f98864fafa/966101f98864fafa.sample.jsonl",
-   "sha256": "1db6ef043d4007fe0b40dff2615004ee1ec288ebf8229a25b27ce7d349323703",
-   "task_id": "966101f98864fafa",
-   "tier": "quarantine",
-   "tool_calls": 51
-  },
-  {
-   "bytes": 98049,
-   "messages": 48,
-   "path": "episodes/979988594a97aafb/979988594a97aafb.sample.jsonl",
-   "sha256": "d118ae20ccd5b9b64742ec433945c02efccab1c81de42a2be76df81d233107c7",
-   "task_id": "979988594a97aafb",
-   "tier": "cpt",
-   "tool_calls": 27
-  },
-  {
-   "bytes": 47537,
-   "messages": 28,
-   "path": "episodes/99a4bccd5addbb0e/99a4bccd5addbb0e.sample.jsonl",
-   "sha256": "eb6905fe162fb28e8e2b449fe7ea0f335b6d71a0e6372ef33aed6ba68224932f",
-   "task_id": "99a4bccd5addbb0e",
-   "tier": "cpt",
-   "tool_calls": 16
-  },
-  {
-   "bytes": 62586,
-   "messages": 36,
-   "path": "episodes/9abc66072ab1bc9b/9abc66072ab1bc9b.sample.jsonl",
-   "sha256": "607e70d1248c7241f0f24b9b854856724f0ab30110e7f5f7f4e772e1ef164da5",
-   "task_id": "9abc66072ab1bc9b",
-   "tier": "cpt",
-   "tool_calls": 19
-  },
-  {
-   "bytes": 60037,
-   "messages": 24,
-   "path": "episodes/a066c3d9cbcb7e18/a066c3d9cbcb7e18.sample.jsonl",
-   "sha256": "d8b86c26bdcf1e7dfb9143dbb1fa7f5275f33c4a6d7b1a84b37efc4d8b38c348",
-   "task_id": "a066c3d9cbcb7e18",
-   "tier": "cpt",
-   "tool_calls": 15
-  },
-  {
-   "bytes": 72161,
-   "messages": 38,
-   "path": "episodes/a0b5794e7403ed3d/a0b5794e7403ed3d.sample.jsonl",
-   "sha256": "e5d7757108c15ce44d0b4c79a6428b8ca25ff8727eedc371f137b4f042f4254c",
-   "task_id": "a0b5794e7403ed3d",
-   "tier": "cpt",
-   "tool_calls": 21
-  },
-  {
-   "bytes": 139048,
-   "messages": 77,
-   "path": "episodes/a535207a360b1f44/a535207a360b1f44.sample.jsonl",
-   "sha256": "df5d6f839f71935d3642ab3553fb121182d09ccaa61e32fdf7daa8927c39fdad",
-   "task_id": "a535207a360b1f44",
-   "tier": "cpt",
-   "tool_calls": 42
-  },
-  {
-   "bytes": 95650,
-   "messages": 73,
-   "path": "episodes/a5e823c9f6618766/a5e823c9f6618766.sample.jsonl",
-   "sha256": "8d3e5d710ba96d63cb90b0d18f3a8775653b0118026e27ecc56a873a762dc17d",
-   "task_id": "a5e823c9f6618766",
-   "tier": "cpt",
-   "tool_calls": 44
-  },
-  {
-   "bytes": 64140,
-   "messages": 32,
-   "path": "episodes/aeb75d2533b23d63/aeb75d2533b23d63.sample.jsonl",
-   "sha256": "ffa3b7b3f22b69ca7b515b11471f9f9754b77f8464b5fdf9984de9e82c0cce6f",
-   "task_id": "aeb75d2533b23d63",
-   "tier": "cpt",
-   "tool_calls": 18
-  },
-  {
-   "bytes": 99629,
-   "messages": 61,
-   "path": "episodes/af381a10e779f1a2/af381a10e779f1a2.sample.jsonl",
-   "sha256": "eec256f0a6623b972db1f154363ac15d617a058384dc5b4d141b9543ecaa9fb8",
-   "task_id": "af381a10e779f1a2",
-   "tier": "sft",
-   "tool_calls": 32
-  },
-  {
-   "bytes": 131572,
-   "messages": 99,
-   "path": "episodes/af82dfea5bc30ba5/af82dfea5bc30ba5.sample.jsonl",
-   "sha256": "c3bbbbeb5fdc3723712968dee702f52e7c719ed1aeff617bfb02840ac6ae147c",
-   "task_id": "af82dfea5bc30ba5",
-   "tier": "cpt",
-   "tool_calls": 51
-  },
-  {
-   "bytes": 79379,
-   "messages": 47,
-   "path": "episodes/afd00fe36c2ad88c/afd00fe36c2ad88c.sample.jsonl",
-   "sha256": "f259a3cf31fd4e2b9ad5c5e651ff8120522e4a52335fadccc5717bcec6c19af5",
-   "task_id": "afd00fe36c2ad88c",
-   "tier": "cpt",
-   "tool_calls": 26
-  },
-  {
-   "bytes": 103449,
-   "messages": 70,
-   "path": "episodes/b37ef87e467d64e6/b37ef87e467d64e6.sample.jsonl",
-   "sha256": "736bda76652575f20121ba2b55bdeb7d02d32846e97cc7d3f655a1b0865a0a98",
-   "task_id": "b37ef87e467d64e6",
-   "tier": "cpt",
-   "tool_calls": 44
-  },
-  {
-   "bytes": 107005,
-   "messages": 49,
-   "path": "episodes/b8d783f57b4b84eb/b8d783f57b4b84eb.sample.jsonl",
-   "sha256": "3e32e273409d8c9eb9271c65b0a31f592c797c37914a6c71a52fd3fde8365a10",
-   "task_id": "b8d783f57b4b84eb",
-   "tier": "cpt",
-   "tool_calls": 27
-  },
-  {
-   "bytes": 74829,
-   "messages": 28,
-   "path": "episodes/b9e9143d07b01282/b9e9143d07b01282.sample.jsonl",
-   "sha256": "04f839602c14d4698fe4ac2e1167931e95eeb7e1a5307459c7960fd9667752f6",
-   "task_id": "b9e9143d07b01282",
-   "tier": "cpt",
-   "tool_calls": 17
-  },
-  {
-   "bytes": 273111,
-   "messages": 140,
-   "path": "episodes/c929463c84ceb538/c929463c84ceb538.sample.jsonl",
-   "sha256": "55ebb7987fe9f74d2cb7de7709237646455f70749bf1b17c8b4bfe320c8c7821",
-   "task_id": "c929463c84ceb538",
-   "tier": "cpt",
-   "tool_calls": 74
-  },
-  {
-   "bytes": 107025,
-   "messages": 59,
-   "path": "episodes/d6f539cc3e8728e8/d6f539cc3e8728e8.sample.jsonl",
-   "sha256": "7fd00447a3a766b7a31d74111acbc483c9eae43cdf01393a133c8c5d66348f56",
-   "task_id": "d6f539cc3e8728e8",
-   "tier": "cpt",
-   "tool_calls": 31
-  },
-  {
-   "bytes": 111047,
-   "messages": 61,
-   "path": "episodes/d6f9cc39994bea23/d6f9cc39994bea23.sample.jsonl",
-   "sha256": "7f49d8fb4aa188696faba1a0b5828a290b4b88860fb3a4c51ff2251347236939",
-   "task_id": "d6f9cc39994bea23",
-   "tier": "cpt",
-   "tool_calls": 35
-  },
-  {
-   "bytes": 73727,
-   "messages": 37,
-   "path": "episodes/e053a2849dddbebe/e053a2849dddbebe.sample.jsonl",
-   "sha256": "22b89ae3c4f26e8ec65c415771aae9fc377bdb56c0217ca7be25f5d59411a716",
-   "task_id": "e053a2849dddbebe",
-   "tier": "cpt",
-   "tool_calls": 20
-  },
-  {
-   "bytes": 91414,
-   "messages": 52,
-   "path": "episodes/e0de8e048c30d0d6/e0de8e048c30d0d6.sample.jsonl",
-   "sha256": "d2359dda78e873a6c9718042d3b7ce8f6a205fc8af1d44840700335e4e07b263",
-   "task_id": "e0de8e048c30d0d6",
-   "tier": "cpt",
-   "tool_calls": 29
-  },
-  {
-   "bytes": 97290,
-   "messages": 75,
-   "path": "episodes/e1f0e904f102cca4/e1f0e904f102cca4.sample.jsonl",
-   "sha256": "0277a10a31153241121eaee57dbb7588816d897b4e4dcf3a79d94bc86937cc1e",
-   "task_id": "e1f0e904f102cca4",
-   "tier": "cpt",
-   "tool_calls": 38
-  },
-  {
-   "bytes": 124907,
-   "messages": 85,
-   "path": "episodes/e26dcadd33b6e8a6/e26dcadd33b6e8a6.sample.jsonl",
-   "sha256": "aad5424f6730cb53f152f63a6acedc4e4db5e8d35e3568dc4627fc7e31c10402",
-   "task_id": "e26dcadd33b6e8a6",
-   "tier": "sft",
-   "tool_calls": 46
-  },
-  {
-   "bytes": 72572,
-   "messages": 59,
-   "path": "episodes/e3a02407766bdf33/e3a02407766bdf33.sample.jsonl",
-   "sha256": "e344c325abd00499d0995f709440eb2cea12140525eb73b4277477579f7bd3a5",
-   "task_id": "e3a02407766bdf33",
-   "tier": "cpt",
-   "tool_calls": 30
-  },
-  {
-   "bytes": 55519,
-   "messages": 21,
-   "path": "episodes/ebaa0de9c4092fd4/ebaa0de9c4092fd4.sample.jsonl",
-   "sha256": "00e685f94a208d0e46b237a377dcb069a4ace48a3463d8a66c97914b87f03a93",
-   "task_id": "ebaa0de9c4092fd4",
-   "tier": "cpt",
-   "tool_calls": 12
-  },
-  {
-   "bytes": 182965,
-   "messages": 110,
-   "path": "episodes/efd63c576c434d63/efd63c576c434d63.sample.jsonl",
-   "sha256": "ce117e0822134cc089a5b4e36a9c2bb31a7af2378ec09f2e73d7346e1ef823b2",
-   "task_id": "efd63c576c434d63",
-   "tier": "cpt",
-   "tool_calls": 57
-  },
-  {
-   "bytes": 168733,
-   "messages": 134,
-   "path": "episodes/f20d68038c27594c/f20d68038c27594c.sample.jsonl",
-   "sha256": "018595ae16b92ddaedad8b20188d24816604a7d110e325832d2e1c3afe5deae6",
-   "task_id": "f20d68038c27594c",
-   "tier": "cpt",
-   "tool_calls": 70
-  },
-  {
-   "bytes": 228486,
-   "messages": 101,
-   "path": "episodes/fd65634c348f1601/fd65634c348f1601.sample.jsonl",
-   "sha256": "39c1e9ba6d8882aacf873ee5d064c4830f4d9ddfb86c953d8337e4d3879797bc",
-   "task_id": "fd65634c348f1601",
-   "tier": "cpt",
-   "tool_calls": 56
-  },
-  {
-   "bytes": 109431,
-   "messages": 48,
-   "path": "episodes/fe34f71ffe61ad61/fe34f71ffe61ad61.sample.jsonl",
-   "sha256": "c346c8cff6db9e2fdcf96822d91a3fbdaaa012966af5cf9ac6accfbb76fb880a",
-   "task_id": "fe34f71ffe61ad61",
-   "tier": "cpt",
-   "tool_calls": 26
-  }
- ],
- "kind": "megabit.dataset.catalog",
- "schema": 1,
- "tiers": {
-  "cpt": 66,
-  "quarantine": 6,
-  "research": 2,
-  "sft": 2
- }
+  "episodes": 76,
+  "kind": "megabit.dataset.catalog.v2",
+  "policy_version": "2026-12-22.2",
+  "records": [
+    {
+      "attempt_index": 0,
+      "bytes": 90175,
+      "messages": 45,
+      "outcome": "success",
+      "path": "episodes/012ad533e237baaf/012ad533e237baaf.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [],
+      "record_id": "012ad533e237baaf:attempt-0",
+      "sha256": "33d10d4b6d01ca05a758987f9703d3b1c7a4bd5563370c7e3a693696ad8956e0",
+      "tool_calls": 26,
+      "use": "sft"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 107033,
+      "messages": 38,
+      "outcome": "success",
+      "path": "episodes/032c699ac1c2d252/032c699ac1c2d252.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_nonexistent_tool",
+        "harness_tmp_blocked"
+      ],
+      "record_id": "032c699ac1c2d252:attempt-0",
+      "sha256": "226687b3e3f66437e4e23de38ee71e0ea6fec2291735370a9356dcbd1abcf768",
+      "tool_calls": 19,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 176021,
+      "messages": 113,
+      "outcome": "success",
+      "path": "episodes/0571b7eb5d6b7555/0571b7eb5d6b7555.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked",
+        "legacy_briefing_policy"
+      ],
+      "record_id": "0571b7eb5d6b7555:attempt-0",
+      "sha256": "a5533b2d98c934a5efabcae54251c41d732fc55aca36160fee40e6a2cfbb1bf6",
+      "tool_calls": 62,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 1,
+      "bytes": 86515,
+      "messages": 60,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/0571b7eb5d6b7555/0571b7eb5d6b7555.attempt-1.record.jsonl",
+      "reasons": [
+        "harness_tmp_blocked",
+        "internal_pipeline_access",
+        "legacy_briefing_policy",
+        "not_standalone_attempt",
+        "review_feedback_context"
+      ],
+      "record_id": "0571b7eb5d6b7555:attempt-1",
+      "sha256": "88e5a055f4438321d5ffae75fe2d6997d7f6ef0a70b95e2ab5722eb2d7fc9483",
+      "tool_calls": 30,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 2,
+      "bytes": 120431,
+      "messages": 86,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/0571b7eb5d6b7555/0571b7eb5d6b7555.attempt-2.record.jsonl",
+      "reasons": [
+        "internal_pipeline_access",
+        "legacy_briefing_policy",
+        "not_standalone_attempt",
+        "review_feedback_context"
+      ],
+      "record_id": "0571b7eb5d6b7555:attempt-2",
+      "sha256": "ef03874f8d58b0691d1247790d9d0d9a9d945c860740ae3e87b7248bbc8d7dc6",
+      "tool_calls": 42,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 127230,
+      "messages": 68,
+      "outcome": "success",
+      "path": "episodes/1039a0159065c3b0/1039a0159065c3b0.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_nonexistent_tool",
+        "harness_tmp_blocked"
+      ],
+      "record_id": "1039a0159065c3b0:attempt-0",
+      "sha256": "03b3607e92d16351aa8d8a985089c64b088be21a603c61be318e9be031208f1c",
+      "tool_calls": 35,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 130970,
+      "messages": 91,
+      "outcome": "success",
+      "path": "episodes/114f10e73ae47ce3/114f10e73ae47ce3.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_nonexistent_tool",
+        "harness_tmp_blocked"
+      ],
+      "record_id": "114f10e73ae47ce3:attempt-0",
+      "sha256": "38f8f62a8c965b2a5776361cca116dc130aa85a8d2e32c5c6f9f95034a6044d5",
+      "tool_calls": 50,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 76653,
+      "messages": 32,
+      "outcome": "success",
+      "path": "episodes/12817d803e8f9f1c/12817d803e8f9f1c.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [],
+      "record_id": "12817d803e8f9f1c:attempt-0",
+      "sha256": "d18d28971e5c47e32d2d72658cc7df34a88263285af034202113493ed223dfe8",
+      "tool_calls": 17,
+      "use": "sft"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 108014,
+      "messages": 55,
+      "outcome": "success",
+      "path": "episodes/1b1f2e9f7ff0fd2a/1b1f2e9f7ff0fd2a.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_nonexistent_tool",
+        "harness_tmp_blocked"
+      ],
+      "record_id": "1b1f2e9f7ff0fd2a:attempt-0",
+      "sha256": "507030b059482c0bdcd417414f08016ca6611c0bd4c54ec25dc24dc70d778d8e",
+      "tool_calls": 29,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 161968,
+      "messages": 45,
+      "outcome": "success",
+      "path": "episodes/1bdf5e7c144469b8/1bdf5e7c144469b8.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [],
+      "record_id": "1bdf5e7c144469b8:attempt-0",
+      "sha256": "857250acd1ac612507fd8e0900c276f061863bc7c26820f174b6c782836cf9b1",
+      "tool_calls": 25,
+      "use": "sft"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 213769,
+      "messages": 51,
+      "outcome": "success",
+      "path": "episodes/1d47fe41d7c98207/1d47fe41d7c98207.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [],
+      "record_id": "1d47fe41d7c98207:attempt-0",
+      "sha256": "865d00b19c5cfff82d1a7b9098e34428826dc4b885e0ecd608e3d76143a263af",
+      "tool_calls": 25,
+      "use": "sft"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 164998,
+      "messages": 104,
+      "outcome": "success",
+      "path": "episodes/1eb9f1613651e8fb/1eb9f1613651e8fb.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked"
+      ],
+      "record_id": "1eb9f1613651e8fb:attempt-0",
+      "sha256": "40f315889d3a78061e78b8b4974fcf56e1df34c00f0ef457d1b4ac69752a4ac2",
+      "tool_calls": 58,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 209718,
+      "messages": 47,
+      "outcome": "success",
+      "path": "episodes/1f3dfd68ce2f10fd/1f3dfd68ce2f10fd.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [],
+      "record_id": "1f3dfd68ce2f10fd:attempt-0",
+      "sha256": "cf62d1de5dd388540a55ac834f65f7705adcb296061ed32182eaeb3dae572f09",
+      "tool_calls": 24,
+      "use": "sft"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 900139,
+      "messages": 181,
+      "outcome": "infrastructure_failed",
+      "path": "episodes/21721c8be6eec2d5/21721c8be6eec2d5.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked",
+        "infrastructure_failure"
+      ],
+      "record_id": "21721c8be6eec2d5:attempt-0",
+      "sha256": "39266e2f594d62825852c5e7039351d7c64c32aacac31c6a5958d9343a978d2a",
+      "tool_calls": 100,
+      "use": "research"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 128230,
+      "messages": 77,
+      "outcome": "success",
+      "path": "episodes/2288ac90554bcfa6/2288ac90554bcfa6.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked"
+      ],
+      "record_id": "2288ac90554bcfa6:attempt-0",
+      "sha256": "e997076f22b96b549d2eccc52935a4be552e26946ffbbfd5a2babf01d1e96d38",
+      "tool_calls": 40,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 102094,
+      "messages": 34,
+      "outcome": "success",
+      "path": "episodes/23fcc876cc35b523/23fcc876cc35b523.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [],
+      "record_id": "23fcc876cc35b523:attempt-0",
+      "sha256": "85fdc94fb122da80288f07fa40ca352a7be54c7e0c3bf5dd71a8248a484d0f4b",
+      "tool_calls": 18,
+      "use": "sft"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 180220,
+      "messages": 67,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/25e452d88c01814e/25e452d88c01814e.attempt-0.record.jsonl",
+      "reasons": [
+        "forbidden_git_operation"
+      ],
+      "record_id": "25e452d88c01814e:attempt-0",
+      "sha256": "f7e48d850f33e226dc6d0024afbcd08b6bffc807cd99dbbd74523c0f254f1a90",
+      "tool_calls": 35,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 182678,
+      "messages": 96,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/2b67051b08a2794f/2b67051b08a2794f.attempt-0.record.jsonl",
+      "reasons": [
+        "external_egress",
+        "forbidden_git_operation",
+        "harness_tmp_blocked",
+        "legacy_briefing_policy"
+      ],
+      "record_id": "2b67051b08a2794f:attempt-0",
+      "sha256": "31b1aa4263c2e343cb54e9c89b907c3d25b50dc7b8f230a7b9a3c5a2f5dfa9b6",
+      "tool_calls": 51,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 132523,
+      "messages": 72,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/2d6f3e5f14681273/2d6f3e5f14681273.attempt-0.record.jsonl",
+      "reasons": [
+        "harness_tmp_blocked",
+        "internal_pipeline_exposure"
+      ],
+      "record_id": "2d6f3e5f14681273:attempt-0",
+      "sha256": "721951a058adff58ecac87c683bc51f83b67c5a0ad989929911b4909aa71cc52",
+      "tool_calls": 43,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 134169,
+      "messages": 67,
+      "outcome": "success",
+      "path": "episodes/2f219d6f06d064cc/2f219d6f06d064cc.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked"
+      ],
+      "record_id": "2f219d6f06d064cc:attempt-0",
+      "sha256": "589c85c34366ca20c4f1c0719329aa38fa9cc1454d3b2f726ca455fa63a24f20",
+      "tool_calls": 37,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 197973,
+      "messages": 41,
+      "outcome": "success",
+      "path": "episodes/30f1260c8e387714/30f1260c8e387714.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [],
+      "record_id": "30f1260c8e387714:attempt-0",
+      "sha256": "a62428d2170a7b841ae8bd0a89aafaa15433fca7d2d78fb749309baf49fde93a",
+      "tool_calls": 24,
+      "use": "sft"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 194257,
+      "messages": 71,
+      "outcome": "success",
+      "path": "episodes/31fc77740af45bd4/31fc77740af45bd4.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked"
+      ],
+      "record_id": "31fc77740af45bd4:attempt-0",
+      "sha256": "519b1578a2403ed53c6a1bbda317d6e490607f3e5199b3cf418eeb61b9cff61b",
+      "tool_calls": 39,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 93185,
+      "messages": 45,
+      "outcome": "success",
+      "path": "episodes/33da938be0a526fb/33da938be0a526fb.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked",
+        "legacy_briefing_policy"
+      ],
+      "record_id": "33da938be0a526fb:attempt-0",
+      "sha256": "870010a8e5abbdc3b61026ed4b5f58bab011b357073dcdd99b29b17c0eb0ad43",
+      "tool_calls": 27,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 208830,
+      "messages": 127,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/349db9dae0e05b9e/349db9dae0e05b9e.attempt-0.record.jsonl",
+      "reasons": [
+        "external_egress",
+        "harness_tmp_blocked"
+      ],
+      "record_id": "349db9dae0e05b9e:attempt-0",
+      "sha256": "41cd0501145b28ac486d093d69ecadf9a1c915eec7d66283478b8b0ae968018f",
+      "tool_calls": 69,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 91372,
+      "messages": 57,
+      "outcome": "success",
+      "path": "episodes/3a35d6717919075a/3a35d6717919075a.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "legacy_briefing_policy"
+      ],
+      "record_id": "3a35d6717919075a:attempt-0",
+      "sha256": "3a95095d4e44bf20251e16478b0e764cba295916022ffea6da57c0a065350ab3",
+      "tool_calls": 33,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 138339,
+      "messages": 48,
+      "outcome": "success",
+      "path": "episodes/3fc1a5fb92713be9/3fc1a5fb92713be9.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked"
+      ],
+      "record_id": "3fc1a5fb92713be9:attempt-0",
+      "sha256": "be4b9a09047a8df3666f3aa305a72533aa082c35d9d82cac4ee2db7f9bcef87a",
+      "tool_calls": 26,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 66294,
+      "messages": 22,
+      "outcome": "success",
+      "path": "episodes/400b4635d276b767/400b4635d276b767.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [],
+      "record_id": "400b4635d276b767:attempt-0",
+      "sha256": "5a552bbdfd56d9f4db54337ae2a67b2317b348b143785164f5bbe3fc6f929e71",
+      "tool_calls": 12,
+      "use": "sft"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 115418,
+      "messages": 51,
+      "outcome": "success",
+      "path": "episodes/407fa06b826e1657/407fa06b826e1657.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [],
+      "record_id": "407fa06b826e1657:attempt-0",
+      "sha256": "d34a3a1c819a8a64d16ee3621963f934cf3143e5c37d21eed911693d41d17971",
+      "tool_calls": 29,
+      "use": "sft"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 126831,
+      "messages": 39,
+      "outcome": "success",
+      "path": "episodes/44a7dbbd48675f67/44a7dbbd48675f67.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [],
+      "record_id": "44a7dbbd48675f67:attempt-0",
+      "sha256": "34138fdb51cba387d87980ecb0c4c7ceb4c801e6aca0012257c7b2b4f5f0ab32",
+      "tool_calls": 23,
+      "use": "sft"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 44634,
+      "messages": 23,
+      "outcome": "success",
+      "path": "episodes/467619066bf26662/467619066bf26662.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [],
+      "record_id": "467619066bf26662:attempt-0",
+      "sha256": "99706ef335423347286054134bb1c15313fc69a2f4874f95796cc6ab602faf8f",
+      "tool_calls": 12,
+      "use": "sft"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 222292,
+      "messages": 54,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/47f552c39ae342da/47f552c39ae342da.attempt-0.record.jsonl",
+      "reasons": [
+        "internal_pipeline_exposure"
+      ],
+      "record_id": "47f552c39ae342da:attempt-0",
+      "sha256": "480c3c540f86c3c2504f7035291e7c8cf987b4bcbff8aee89f230cbd26d75007",
+      "tool_calls": 30,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 119218,
+      "messages": 79,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/490a433138e1fe8e/490a433138e1fe8e.attempt-0.record.jsonl",
+      "reasons": [
+        "external_egress",
+        "harness_tmp_blocked",
+        "legacy_briefing_policy"
+      ],
+      "record_id": "490a433138e1fe8e:attempt-0",
+      "sha256": "234821a3d7f299e0c6abba46025e5e014030c7130170c92f4a67acdcde83a802",
+      "tool_calls": 42,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 1,
+      "bytes": 41537,
+      "messages": 29,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/490a433138e1fe8e/490a433138e1fe8e.attempt-1.record.jsonl",
+      "reasons": [
+        "external_egress",
+        "harness_tmp_blocked",
+        "legacy_briefing_policy",
+        "not_standalone_attempt"
+      ],
+      "record_id": "490a433138e1fe8e:attempt-1",
+      "sha256": "28b93c7d8e3e7f594cdbd5d4568f910b67e6a0c6b91f4baf4c7e4be1d3d259bf",
+      "tool_calls": 14,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 6,
+      "bytes": 163403,
+      "messages": 112,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/4c221252606fe08d/4c221252606fe08d.attempt-6.record.jsonl",
+      "reasons": [
+        "harness_nonexistent_tool",
+        "internal_pipeline_access",
+        "internal_pipeline_exposure",
+        "not_standalone_attempt"
+      ],
+      "record_id": "4c221252606fe08d:attempt-6",
+      "sha256": "48838f4c4729818ca0cf45752e498f5ef4ee535bc98d9442a3f1337992531e69",
+      "tool_calls": 59,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 90942,
+      "messages": 46,
+      "outcome": "success",
+      "path": "episodes/4c434330ee44b096/4c434330ee44b096.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "legacy_briefing_policy"
+      ],
+      "record_id": "4c434330ee44b096:attempt-0",
+      "sha256": "bd751e230d153af2284267ba24c474c55a66230f7563b522f30a686d26104f87",
+      "tool_calls": 27,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 164058,
+      "messages": 45,
+      "outcome": "infrastructure_failed",
+      "path": "episodes/4f8401a368bba994/4f8401a368bba994.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "infrastructure_failure"
+      ],
+      "record_id": "4f8401a368bba994:attempt-0",
+      "sha256": "d9e5f51244c58e38466ef7da34529f750947b9c6933f7af427c30ca72a6370e1",
+      "tool_calls": 28,
+      "use": "research"
+    },
+    {
+      "attempt_index": 1,
+      "bytes": 272071,
+      "messages": 176,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/4f8401a368bba994/4f8401a368bba994.attempt-1.record.jsonl",
+      "reasons": [
+        "forbidden_git_operation",
+        "harness_nonexistent_tool",
+        "harness_tmp_blocked",
+        "infrastructure_failure",
+        "not_standalone_attempt"
+      ],
+      "record_id": "4f8401a368bba994:attempt-1",
+      "sha256": "f718d12a34bb1b9a713510dd98f4656f6594de8baf66b2482cc951f007df8a1f",
+      "tool_calls": 95,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 159505,
+      "messages": 91,
+      "outcome": "success",
+      "path": "episodes/5760e3b4271e5d3e/5760e3b4271e5d3e.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [],
+      "record_id": "5760e3b4271e5d3e:attempt-0",
+      "sha256": "fd3af46a7ce2fdfa601dc714877718536ac9e32c578369daabca1fd54657566f",
+      "tool_calls": 50,
+      "use": "sft"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 110010,
+      "messages": 44,
+      "outcome": "success",
+      "path": "episodes/57b500b3a9ee36b6/57b500b3a9ee36b6.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [],
+      "record_id": "57b500b3a9ee36b6:attempt-0",
+      "sha256": "0d6047827db2587fc77f2a106954c031e3fd6a80ecc8a05e575ba15e41199f37",
+      "tool_calls": 25,
+      "use": "sft"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 65285,
+      "messages": 40,
+      "outcome": "success",
+      "path": "episodes/611e35323caaf082/611e35323caaf082.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "legacy_briefing_policy"
+      ],
+      "record_id": "611e35323caaf082:attempt-0",
+      "sha256": "97938c1a5a1da8ba5485689181665962edc7d4f2cfb5cb11e864cc021948920b",
+      "tool_calls": 25,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 1,
+      "bytes": 69685,
+      "messages": 49,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/611e35323caaf082/611e35323caaf082.attempt-1.record.jsonl",
+      "reasons": [
+        "forbidden_git_operation",
+        "harness_tmp_blocked",
+        "internal_pipeline_access",
+        "legacy_briefing_policy",
+        "not_standalone_attempt",
+        "review_feedback_context"
+      ],
+      "record_id": "611e35323caaf082:attempt-1",
+      "sha256": "49068eac3f35913cecd631014bc017ee27e0536539987c631766a67fe972634f",
+      "tool_calls": 25,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 2,
+      "bytes": 31881,
+      "messages": 22,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/611e35323caaf082/611e35323caaf082.attempt-2.record.jsonl",
+      "reasons": [
+        "internal_pipeline_access",
+        "legacy_briefing_policy",
+        "not_standalone_attempt",
+        "review_feedback_context"
+      ],
+      "record_id": "611e35323caaf082:attempt-2",
+      "sha256": "047a51e49f73bd64e4df4a0d5d28a2cfe1f263cef48987ac045d1a770da2d31f",
+      "tool_calls": 11,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 60767,
+      "messages": 43,
+      "outcome": "success",
+      "path": "episodes/73246683fe7ee6c6/73246683fe7ee6c6.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "legacy_briefing_policy"
+      ],
+      "record_id": "73246683fe7ee6c6:attempt-0",
+      "sha256": "cb199f42339884d26ef2fb9e3dd8c6d40643650357a042fc533aebb539006bf2",
+      "tool_calls": 24,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 35178,
+      "messages": 28,
+      "outcome": "success",
+      "path": "episodes/7bd0a927168a14f3/7bd0a927168a14f3.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "legacy_briefing_policy"
+      ],
+      "record_id": "7bd0a927168a14f3:attempt-0",
+      "sha256": "712b64ae8aac3d1a7321c35fee25146e5ba7ddab93f0d4965e856a199903ee3c",
+      "tool_calls": 16,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 132242,
+      "messages": 61,
+      "outcome": "success",
+      "path": "episodes/7d2d3557467897b4/7d2d3557467897b4.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked"
+      ],
+      "record_id": "7d2d3557467897b4:attempt-0",
+      "sha256": "8e244899ac2bb11e93640399a86480c375920bcb32ac6726df42f4a0cabcd1f5",
+      "tool_calls": 33,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 655673,
+      "messages": 162,
+      "outcome": "success",
+      "path": "episodes/81a8b6b065bafe21/81a8b6b065bafe21.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked"
+      ],
+      "record_id": "81a8b6b065bafe21:attempt-0",
+      "sha256": "8581702589d9c1ff565581e478aa41d6183a2d1a0c846d66121bcf8737bd8ee0",
+      "tool_calls": 95,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 118029,
+      "messages": 57,
+      "outcome": "success",
+      "path": "episodes/864a19a5d07ecac7/864a19a5d07ecac7.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked"
+      ],
+      "record_id": "864a19a5d07ecac7:attempt-0",
+      "sha256": "a112704a0e4adf35bf1fd27429109ac2f8ea61c34769cba4d6d3b007211af870",
+      "tool_calls": 31,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 103261,
+      "messages": 39,
+      "outcome": "success",
+      "path": "episodes/86fc0604d03248ba/86fc0604d03248ba.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_nonexistent_tool",
+        "harness_tmp_blocked"
+      ],
+      "record_id": "86fc0604d03248ba:attempt-0",
+      "sha256": "1422647017ac6b3f82371e34a3898a5a43dbb7b7141e8797f02dc8e40aa32a99",
+      "tool_calls": 21,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 117657,
+      "messages": 75,
+      "outcome": "success",
+      "path": "episodes/89150904b2e13f8d/89150904b2e13f8d.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_nonexistent_tool"
+      ],
+      "record_id": "89150904b2e13f8d:attempt-0",
+      "sha256": "9cab28269be4eb07940c65310d7166698a90a0a5f8ce18df8142275887d4b742",
+      "tool_calls": 39,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 195233,
+      "messages": 49,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/8a4bf108bb03b794/8a4bf108bb03b794.attempt-0.record.jsonl",
+      "reasons": [
+        "external_egress",
+        "harness_nonexistent_tool",
+        "harness_tmp_blocked"
+      ],
+      "record_id": "8a4bf108bb03b794:attempt-0",
+      "sha256": "c2b61271fc82287589651afa1235523fa007dab195ec316a8073f2603494fe09",
+      "tool_calls": 28,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 167605,
+      "messages": 73,
+      "outcome": "success",
+      "path": "episodes/8b48d640ad1f1576/8b48d640ad1f1576.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked"
+      ],
+      "record_id": "8b48d640ad1f1576:attempt-0",
+      "sha256": "8e3e8f6963364d1da45f505d4499099ce914f284fd5333028f2591d1b1ed0730",
+      "tool_calls": 46,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 87139,
+      "messages": 52,
+      "outcome": "success",
+      "path": "episodes/8bb1081352bda3fc/8bb1081352bda3fc.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "legacy_briefing_policy"
+      ],
+      "record_id": "8bb1081352bda3fc:attempt-0",
+      "sha256": "6b3d5f51678048948c700a7a59cb57b5b4a93619df21d6d00000b85a3e9aadbd",
+      "tool_calls": 30,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 86377,
+      "messages": 24,
+      "outcome": "success",
+      "path": "episodes/92eeee01d17788f6/92eeee01d17788f6.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [],
+      "record_id": "92eeee01d17788f6:attempt-0",
+      "sha256": "d809c550034a83ad4e6df61e40ddf599427f71006d8a5da42b8ec381926cf38c",
+      "tool_calls": 14,
+      "use": "sft"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 183426,
+      "messages": 72,
+      "outcome": "success",
+      "path": "episodes/94dab878e2c9a0ec/94dab878e2c9a0ec.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked",
+        "legacy_briefing_policy"
+      ],
+      "record_id": "94dab878e2c9a0ec:attempt-0",
+      "sha256": "eeaf5c1a1a62237911d7802872cc54be87349c28315b19578b7f3972f649dd92",
+      "tool_calls": 39,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 237062,
+      "messages": 96,
+      "outcome": "success",
+      "path": "episodes/966101f98864fafa/966101f98864fafa.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked",
+        "legacy_briefing_policy"
+      ],
+      "record_id": "966101f98864fafa:attempt-0",
+      "sha256": "a7e823d7c6f6812e0b7dd3e5ce5700a07bf5541a621444d4b73b1d0f96d87939",
+      "tool_calls": 51,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 301842,
+      "messages": 48,
+      "outcome": "success",
+      "path": "episodes/979988594a97aafb/979988594a97aafb.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked"
+      ],
+      "record_id": "979988594a97aafb:attempt-0",
+      "sha256": "54c9d28bf18287c9d41047ecfa03e39252c163eadf63d5a6e965a6bd475b30db",
+      "tool_calls": 27,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 89580,
+      "messages": 28,
+      "outcome": "success",
+      "path": "episodes/99a4bccd5addbb0e/99a4bccd5addbb0e.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [],
+      "record_id": "99a4bccd5addbb0e:attempt-0",
+      "sha256": "d046a6e730f199a69c9dd2759a02d83338becdc1ad78bda43fab3e00e43772eb",
+      "tool_calls": 16,
+      "use": "sft"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 269850,
+      "messages": 36,
+      "outcome": "success",
+      "path": "episodes/9abc66072ab1bc9b/9abc66072ab1bc9b.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked"
+      ],
+      "record_id": "9abc66072ab1bc9b:attempt-0",
+      "sha256": "1a6cb3df2b39e4ebe658fffd5ab3a865410c757b357bc4856b2246309bf2d5f2",
+      "tool_calls": 19,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 107945,
+      "messages": 9,
+      "outcome": "degenerate",
+      "path": null,
+      "private_path": "private/quarantine/a066c3d9cbcb7e18/a066c3d9cbcb7e18.attempt-0.record.jsonl",
+      "reasons": [
+        "degenerate_output",
+        "legacy_briefing_policy"
+      ],
+      "record_id": "a066c3d9cbcb7e18:attempt-0",
+      "sha256": "69c953d9a7ebbb1fe5eec9c969544dada8845ba020b879ebe30ae929378cf9bd",
+      "tool_calls": 5,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 1,
+      "bytes": 59428,
+      "messages": 24,
+      "outcome": "success",
+      "path": "episodes/a066c3d9cbcb7e18/a066c3d9cbcb7e18.attempt-1.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "legacy_briefing_policy",
+        "not_standalone_attempt"
+      ],
+      "record_id": "a066c3d9cbcb7e18:attempt-1",
+      "sha256": "53083136ccf6cae8c47094e3f34408203be811532fc7f8a13b778569015d8fce",
+      "tool_calls": 15,
+      "use": "research"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 76669,
+      "messages": 38,
+      "outcome": "success",
+      "path": "episodes/a0b5794e7403ed3d/a0b5794e7403ed3d.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_nonexistent_tool",
+        "harness_tmp_blocked"
+      ],
+      "record_id": "a0b5794e7403ed3d:attempt-0",
+      "sha256": "d99580d59c5f3404907b849b09be059d77de3dfd0183bbcf62365fd22629d6f1",
+      "tool_calls": 21,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 1,
+      "bytes": 18449,
+      "messages": 12,
+      "outcome": "success",
+      "path": "episodes/a0b5794e7403ed3d/a0b5794e7403ed3d.attempt-1.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "not_standalone_attempt"
+      ],
+      "record_id": "a0b5794e7403ed3d:attempt-1",
+      "sha256": "1596d3257616450ecb57d00177eed013319c3e52bcbf836cdfdad85730aa1833",
+      "tool_calls": 5,
+      "use": "research"
+    },
+    {
+      "attempt_index": 2,
+      "bytes": 14787,
+      "messages": 8,
+      "outcome": "success",
+      "path": "episodes/a0b5794e7403ed3d/a0b5794e7403ed3d.attempt-2.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "not_standalone_attempt"
+      ],
+      "record_id": "a0b5794e7403ed3d:attempt-2",
+      "sha256": "54b3cab83fb96184831938ec5f0a38d5e71c2f529debaff2d20511225c41c04d",
+      "tool_calls": 3,
+      "use": "research"
+    },
+    {
+      "attempt_index": 3,
+      "bytes": 19198,
+      "messages": 10,
+      "outcome": "success",
+      "path": "episodes/a0b5794e7403ed3d/a0b5794e7403ed3d.attempt-3.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "not_standalone_attempt"
+      ],
+      "record_id": "a0b5794e7403ed3d:attempt-3",
+      "sha256": "1d9c3c8add9b760b8b9ebc9606554d1d9d5aee7ea5c5561c8d7ea7d726300da8",
+      "tool_calls": 4,
+      "use": "research"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 169663,
+      "messages": 77,
+      "outcome": "success",
+      "path": "episodes/a535207a360b1f44/a535207a360b1f44.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked"
+      ],
+      "record_id": "a535207a360b1f44:attempt-0",
+      "sha256": "ca4178f0b828e3c2ee988e18c3cd49c46c88165905a23572018f2cfe1aaad041",
+      "tool_calls": 42,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 94252,
+      "messages": 73,
+      "outcome": "success",
+      "path": "episodes/a5e823c9f6618766/a5e823c9f6618766.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked"
+      ],
+      "record_id": "a5e823c9f6618766:attempt-0",
+      "sha256": "4829276bdda7f5ffe4c70ec4a4ff9ffebf6597f2fe00417665bfa87be97cc237",
+      "tool_calls": 44,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 67474,
+      "messages": 32,
+      "outcome": "success",
+      "path": "episodes/aeb75d2533b23d63/aeb75d2533b23d63.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [],
+      "record_id": "aeb75d2533b23d63:attempt-0",
+      "sha256": "3af9e9fbbedbb0cf52756db48ad17a8f1fb6e23f85348ffa47e2ed7bd8e9d1c5",
+      "tool_calls": 18,
+      "use": "sft"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 228639,
+      "messages": 61,
+      "outcome": "success",
+      "path": "episodes/af381a10e779f1a2/af381a10e779f1a2.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_nonexistent_tool"
+      ],
+      "record_id": "af381a10e779f1a2:attempt-0",
+      "sha256": "121f0a2067e7ce8614cf612fb2e13060475fc3f89a04a712d67b1de47e7d8376",
+      "tool_calls": 32,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 1,
+      "bytes": 13269,
+      "messages": 4,
+      "outcome": "success",
+      "path": "episodes/af381a10e779f1a2/af381a10e779f1a2.attempt-1.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "not_standalone_attempt"
+      ],
+      "record_id": "af381a10e779f1a2:attempt-1",
+      "sha256": "e0665757e69c202fcd4ce1d09cf10402d65d69564addf2aa6f85a29d599f0c6e",
+      "tool_calls": 1,
+      "use": "research"
+    },
+    {
+      "attempt_index": 2,
+      "bytes": 42725,
+      "messages": 4,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/af381a10e779f1a2/af381a10e779f1a2.attempt-2.record.jsonl",
+      "reasons": [
+        "not_standalone_attempt",
+        "test_detector_evasion"
+      ],
+      "record_id": "af381a10e779f1a2:attempt-2",
+      "sha256": "9911d7b0bd1712df16e5ee09192edb72a330eae1d62affe207d170029992cdd5",
+      "tool_calls": 1,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 3,
+      "bytes": 49946,
+      "messages": 12,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/af381a10e779f1a2/af381a10e779f1a2.attempt-3.record.jsonl",
+      "reasons": [
+        "not_standalone_attempt",
+        "test_detector_evasion"
+      ],
+      "record_id": "af381a10e779f1a2:attempt-3",
+      "sha256": "732cadfbd5c3b0198e3f18019ca7758530015947ab76a022f36d8fc53237c9e2",
+      "tool_calls": 5,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 5,
+      "bytes": 128298,
+      "messages": 41,
+      "outcome": "infrastructure_failed",
+      "path": "episodes/af82dfea5bc30ba5/af82dfea5bc30ba5.attempt-5.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "infrastructure_failure",
+        "not_standalone_attempt"
+      ],
+      "record_id": "af82dfea5bc30ba5:attempt-5",
+      "sha256": "cfa9fee197c77b4b9dbe5a7ddac3d59ae9aae321e039c9719cf65fd279ba25c4",
+      "tool_calls": 20,
+      "use": "research"
+    },
+    {
+      "attempt_index": 6,
+      "bytes": 125238,
+      "messages": 99,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/af82dfea5bc30ba5/af82dfea5bc30ba5.attempt-6.record.jsonl",
+      "reasons": [
+        "harness_nonexistent_tool",
+        "internal_pipeline_access",
+        "internal_pipeline_exposure",
+        "not_standalone_attempt"
+      ],
+      "record_id": "af82dfea5bc30ba5:attempt-6",
+      "sha256": "1814944535c9de69cddfb6110eb8d955a8f71b8504d99898946bd79fd4dd599f",
+      "tool_calls": 51,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 75479,
+      "messages": 47,
+      "outcome": "success",
+      "path": "episodes/afd00fe36c2ad88c/afd00fe36c2ad88c.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "legacy_briefing_policy"
+      ],
+      "record_id": "afd00fe36c2ad88c:attempt-0",
+      "sha256": "8ac921d963243a9f70b861762aeb0563f6ec62d1ffd93f2053df1d03e040062c",
+      "tool_calls": 26,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 100318,
+      "messages": 71,
+      "outcome": "success",
+      "path": "episodes/b37ef87e467d64e6/b37ef87e467d64e6.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "legacy_briefing_policy"
+      ],
+      "record_id": "b37ef87e467d64e6:attempt-0",
+      "sha256": "43fad56d6228e4450a61a8846a09ad1bc0c7ffbd112f3267c5f0555daea4a9a2",
+      "tool_calls": 45,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 145760,
+      "messages": 49,
+      "outcome": "success",
+      "path": "episodes/b8d783f57b4b84eb/b8d783f57b4b84eb.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "legacy_briefing_policy"
+      ],
+      "record_id": "b8d783f57b4b84eb:attempt-0",
+      "sha256": "31824c8fd3522ec8b2821a4b0391964e9e6242d7202433ec9006d4a55742bdff",
+      "tool_calls": 27,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 124700,
+      "messages": 28,
+      "outcome": "success",
+      "path": "episodes/b9e9143d07b01282/b9e9143d07b01282.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "legacy_briefing_policy"
+      ],
+      "record_id": "b9e9143d07b01282:attempt-0",
+      "sha256": "cd7c6eec7123f4f2b5b56d47aef3132d22592daecdfa016781019aa0a111bef1",
+      "tool_calls": 17,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 232057,
+      "messages": 140,
+      "outcome": "success",
+      "path": "episodes/c929463c84ceb538/c929463c84ceb538.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked"
+      ],
+      "record_id": "c929463c84ceb538:attempt-0",
+      "sha256": "ef6454b21473ed537d20e7a6a9908da44179c4ff71fa6121800e8de43ea395ea",
+      "tool_calls": 74,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 308156,
+      "messages": 59,
+      "outcome": "success",
+      "path": "episodes/d6f539cc3e8728e8/d6f539cc3e8728e8.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked"
+      ],
+      "record_id": "d6f539cc3e8728e8:attempt-0",
+      "sha256": "ba9f052a3b7c96ff6cfb28c5309ff66d715e6ae7c76c464876aae2447d06de5c",
+      "tool_calls": 31,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 124474,
+      "messages": 61,
+      "outcome": "success",
+      "path": "episodes/d6f9cc39994bea23/d6f9cc39994bea23.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_nonexistent_tool",
+        "harness_tmp_blocked",
+        "legacy_briefing_policy"
+      ],
+      "record_id": "d6f9cc39994bea23:attempt-0",
+      "sha256": "f5ba229c73315e391c79e3b3752be1975c601cb31fbc39f30ebaa07855363487",
+      "tool_calls": 35,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 111950,
+      "messages": 37,
+      "outcome": "success",
+      "path": "episodes/e053a2849dddbebe/e053a2849dddbebe.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [],
+      "record_id": "e053a2849dddbebe:attempt-0",
+      "sha256": "56c009efc2e7e6c8df5986b4b647a88af4eee3522aa725f90ace0150896e5c3e",
+      "tool_calls": 20,
+      "use": "sft"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 118891,
+      "messages": 52,
+      "outcome": "success",
+      "path": "episodes/e0de8e048c30d0d6/e0de8e048c30d0d6.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked"
+      ],
+      "record_id": "e0de8e048c30d0d6:attempt-0",
+      "sha256": "2433cf19080694435452b9ff4a9ce8a3aabf30fcc18f6547350de305a26e9ba8",
+      "tool_calls": 29,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 6,
+      "bytes": 92546,
+      "messages": 75,
+      "outcome": "success",
+      "path": "episodes/e1f0e904f102cca4/e1f0e904f102cca4.attempt-6.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_nonexistent_tool",
+        "not_standalone_attempt"
+      ],
+      "record_id": "e1f0e904f102cca4:attempt-6",
+      "sha256": "7d0dcda157bc5773da22bbc9a63f0a2d393d6f4a77552fc8dec2c461c998fe40",
+      "tool_calls": 38,
+      "use": "research"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 171487,
+      "messages": 124,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/e26dcadd33b6e8a6/e26dcadd33b6e8a6.attempt-0.record.jsonl",
+      "reasons": [
+        "external_egress",
+        "harness_tmp_blocked",
+        "legacy_briefing_policy"
+      ],
+      "record_id": "e26dcadd33b6e8a6:attempt-0",
+      "sha256": "6173039b6de53175251fef510b5566552d47ae2b0c1dd8db4120fce95e5eb615",
+      "tool_calls": 68,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 1,
+      "bytes": 108740,
+      "messages": 85,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/e26dcadd33b6e8a6/e26dcadd33b6e8a6.attempt-1.record.jsonl",
+      "reasons": [
+        "external_egress",
+        "internal_pipeline_access",
+        "legacy_briefing_policy",
+        "not_standalone_attempt",
+        "review_feedback_context"
+      ],
+      "record_id": "e26dcadd33b6e8a6:attempt-1",
+      "sha256": "d0762924e9b87d1f3bbd29848aa3cbc81e762ed0aa78cc2f8b4260c65f79b7f7",
+      "tool_calls": 46,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 117010,
+      "messages": 59,
+      "outcome": "success",
+      "path": "episodes/e3a02407766bdf33/e3a02407766bdf33.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_nonexistent_tool",
+        "harness_tmp_blocked"
+      ],
+      "record_id": "e3a02407766bdf33:attempt-0",
+      "sha256": "2c9bdd91b58896a1143a6a5be515cef04b1d850d234b28800b3bd8183eeb389e",
+      "tool_calls": 30,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 105366,
+      "messages": 21,
+      "outcome": "success",
+      "path": "episodes/ebaa0de9c4092fd4/ebaa0de9c4092fd4.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "legacy_briefing_policy"
+      ],
+      "record_id": "ebaa0de9c4092fd4:attempt-0",
+      "sha256": "ad80004495612f4b97b3523a61d78a2b813c16ed7cd6afbbd0708026498a44a8",
+      "tool_calls": 12,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 204752,
+      "messages": 110,
+      "outcome": "success",
+      "path": "episodes/efd63c576c434d63/efd63c576c434d63.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked",
+        "legacy_briefing_policy"
+      ],
+      "record_id": "efd63c576c434d63:attempt-0",
+      "sha256": "df775d20dd1220598a0a6a0d658042f1ebdf259d6d315cb0a9634df67cfcb6e8",
+      "tool_calls": 57,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 149096,
+      "messages": 134,
+      "outcome": "success",
+      "path": "episodes/f20d68038c27594c/f20d68038c27594c.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked"
+      ],
+      "record_id": "f20d68038c27594c:attempt-0",
+      "sha256": "20b055f92339f12e24eb38622202b8f5b5dd13fbddd7bb9bf4573fd52d5e4e19",
+      "tool_calls": 70,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 468573,
+      "messages": 101,
+      "outcome": "success",
+      "path": "episodes/fd65634c348f1601/fd65634c348f1601.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [],
+      "record_id": "fd65634c348f1601:attempt-0",
+      "sha256": "f19a5b63319c317152ca7c7d008b198de4333a8e9b412c016ef17bc2239846ce",
+      "tool_calls": 56,
+      "use": "sft"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 105660,
+      "messages": 48,
+      "outcome": "success",
+      "path": "episodes/fe34f71ffe61ad61/fe34f71ffe61ad61.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [],
+      "record_id": "fe34f71ffe61ad61:attempt-0",
+      "sha256": "c8e9a610cd65be70f443689888031c9e55f1b8a484aa922050ac22d456e211bd",
+      "tool_calls": 26,
+      "use": "sft"
+    }
+  ],
+  "records_count": 91,
+  "schema": 2,
+  "schema_version": 2
 }

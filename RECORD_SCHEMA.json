@@ -1,0 +1,35 @@
+{
+  "audit_fields": [
+    "integrity",
+    "outcome",
+    "use",
+    "reasons",
+    "standalone",
+    "tests_passed",
+    "ends_with_final_answer",
+    "tool_calls",
+    "provider_events_removed",
+    "harness_notices_removed",
+    "kept_rejections",
+    "tool_results"
+  ],
+  "message_rules": [
+    "first message is the user ticket",
+    "no system message is inserted",
+    "assistant calls use id, type=function, function.name and function.arguments only",
+    "tool calls and tool results pair 1:1 by id",
+    "exact tool names and exact tool-result text; no exporter truncation",
+    "malformed model calls keep arguments_raw and parse_status=error",
+    "hidden harness notices and provider errors are not messages"
+  ],
+  "policy_version": "2026-12-22.2",
+  "pools": [
+    "sft",
+    "cpt",
+    "research",
+    "quarantine"
+  ],
+  "record_id_format": "<episode_id>:attempt-<index>",
+  "schema": "megabit.dataset.v2",
+  "schema_version": 2
+}

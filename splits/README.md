@@ -1,12 +1,16 @@
 # Splits
 
-Four files. Every episode appears in exactly one.
+Four files. Every attempt record appears in exactly one pool.
 
-| File | Episodes | Tool calls | Use |
-|---|---|---|---|
-| `cpt.json` | 62 | 2,051 | complete transcripts for continued pretraining |
-| `sft.json` | 2 | 78 | complete supervised sessions |
-| `research.json` | 2 | 195 | study and analysis |
-| `quarantine.json` | 6 | 158 | held out from trainers |
+| File | Records | Tool calls | Messages | Use |
+|---|---:|---:|---:|---|
+| `cpt.json` | 43 | 1,570 | 2,842 | complete records with a visible historical environment label |
+| `sft.json` | 19 | 460 | 835 | complete, standalone, successful, no blocking reason |
+| `research.json` | 9 | 214 | 400 | study and analysis; not for training |
+| `quarantine.json` | 20 | 750 | 1,411 | private held-out records; metadata only |
 
-Each row carries `task_id`, `path`, `sha256`, `bytes`, `messages`, `tool_calls` and `tier`. Check the digest in `catalog.json` before loading a sample.
+Each row carries `record_id`, `attempt_index`, `use`, `path` (empty for
+quarantine), `private_path`, `sha256`, `bytes`, `messages`, `tool_calls`,
+`outcome`, and `reasons`. The `private_path` is inside the ignored `private/`
+tree and is not part of a public clone. Check the digest in `catalog.json`
+before loading a record.

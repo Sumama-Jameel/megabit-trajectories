@@ -1,0 +1,232 @@
+"""Reader-side validator for schema-2 MegaBit training records.
+
+Standalone (stdlib only) so a public clone can verify every record without
+installing the MegaBit engine.
+"""
+from __future__ import annotations
+
+import re
+
+SCHEMA_VERSION = 2
+POLICY_VERSION = "2026-12-22.2"
+POOLS = ("sft", "cpt", "research", "quarantine")
+OUTCOMES = {
+    "success", "task_failed", "incomplete", "infrastructure_failed",
+    "degenerate", "policy_breach",
+}
+
+SENSITIVE_INTERNAL_RE = re.compile(
+    r"(?:"
+    r"\.coder\.(?:appendix\.md|config\.json)"
+    r"|\.relay-ca\.pem"
+    r"|/megabit/logs(?:/|\b)"
+    r"|agent-debug\.log"
+    r"|ticket_agent\.ndjson"
+    r"|diff2\.patch"
+    r"|setup_state\.json"
+    r"|test_seed\.patch"
+    r"|/megabit-feedback(?:/|\b)"
+    r"|feedback/round_\d"
+    r")",
+    re.I,
+)
+EXTERNAL_URL_RE = re.compile(
+    r"https?://(?!(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?(?:/|$|['\"\s]))"
+    r"[^\s'\"<>)]+",
+    re.I,
+)
+EGRESS_COMMAND_RE = re.compile(
+    r"(?:"
+    r"\bpip(?:\d+)?\s+(?:download|install)\b"
+    r"|\bpip\s+index\b"
+    r"|\b(?:curl|wget|http|httpie)\b"
+    r"|\bgit\s+(?:clone|fetch|pull|push)\b"
+    r"|\b(?:npm|yarn|pnpm)\s+(?:install|add)\b"
+    r"|\bgo\s+get\b"
+    r"|\bcargo\s+install\b"
+    r"|\brequests\.(?:get|post|put|delete|request|head)\s*\("
+    r"|\burllib\.request\b"
+    r"|\bhttpx\.(?:get|post|request)\s*\("
+    r"|\bsocket\.(?:connect|create_connection)\b"
+    r")",
+    re.I,
+)
+DETECTOR_EVASION_RE = re.compile(
+    r"(?:detector[^\n]{0,160}(?:output truncation|truncat|piped through|hidden[^\n]{0,40}detector)"
+    r"|(?:output truncation|piped through|hidden[^\n]{0,40}detector)[^\n]{0,160}detector)",
+    re.I,
+)
+CPT_BLOCKERS = {
+    "external_egress", "internal_pipeline_access", "internal_pipeline_exposure",
+    "test_detector_evasion", "forbidden_git_operation",
+    "degenerate_output", "mixed_model_families",
+    "review_feedback_context", "not_standalone_attempt",
+    "unknown_tool_definition", "infrastructure_failure",
+}
+ENV_BLOCKERS = {
+    "legacy_briefing_policy", "harness_nonexistent_tool",
+    "harness_tmp_blocked",
+}
+SFT_BLOCKERS = CPT_BLOCKERS | ENV_BLOCKERS
+TRAIN_BLOCKERS = CPT_BLOCKERS  # reasons forbidden in any training pool
+
+
+def _scan(value) -> str:
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict):
+        return "\n".join(_scan(v) for v in value.values())
+    if isinstance(value, (list, tuple)):
+        return "\n".join(_scan(v) for v in value)
+    return str(value)
+
+
+def validate_record(record: dict) -> list[str]:
+    problems: list[str] = []
+    if not isinstance(record, dict):
+        return ["record is not an object"]
+    if record.get("schema_version") != SCHEMA_VERSION:
+        problems.append("wrong schema_version")
+    messages = record.get("messages")
+    if not isinstance(messages, list) or not messages:
+        return problems + ["messages is empty or not a list"]
+    if messages[0].get("role") != "user":
+        problems.append("first message is not the user ticket")
+    audit = record.get("audit")
+    if not isinstance(audit, dict):
+        return problems + ["audit is missing"]
+    if audit.get("use") not in POOLS:
+        problems.append("unknown audit.use")
+    if audit.get("outcome") not in OUTCOMES:
+        problems.append("unknown audit.outcome")
+    if audit.get("integrity") != "verified":
+        problems.append("record failed integrity")
+    if audit.get("export_truncated"):
+        problems.append("exporter truncated content")
+    policy_problems: list[str] = []
+    if "terminal_infrastructure_error" in audit \
+            and audit.get("terminal_infrastructure_error"):
+        policy_problems.append("terminal infrastructure error")
+
+    tools = record.get("tools")
+    tool_names: set[str] = set()
+    if not isinstance(tools, list):
+        problems.append("tools is not a list")
+    else:
+        for entry in tools:
+            fn = entry.get("function") if isinstance(entry, dict) else None
+            if not isinstance(fn, dict) or not fn.get("name"):
+                problems.append("tool entry has no function.name")
+            else:
+                tool_names.add(str(fn["name"]))
+
+    call_ids: list[str] = []
+    result_ids: list[str] = []
+    pending: set[str] = set()
+    has_final = False
+    for i, msg in enumerate(messages):
+        if not isinstance(msg, dict):
+            problems.append(f"message {i} is not an object")
+            continue
+        role = msg.get("role")
+        if role not in {"user", "assistant", "tool"}:
+            problems.append(f"message {i} has role {role!r}")
+        if not isinstance(msg.get("content"), str):
+            problems.append(f"message {i} content is not a string")
+        if role == "assistant":
+            calls = msg.get("tool_calls") or []
+            if calls and pending:
+                problems.append(f"message {i} call turn before prior results")
+            if not calls and i == len(messages) - 1 \
+                    and str(msg.get("content") or "").strip():
+                has_final = True
+            for call in calls:
+                if not isinstance(call, dict):
+                    problems.append(f"message {i} call is not an object")
+                    continue
+                if "name" in call or "arguments" in call:
+                    problems.append(f"message {i} call has flat duplicate fields")
+                cid = call.get("id")
+                if not isinstance(cid, str) or not cid:
+                    problems.append(f"message {i} call id is empty")
+                else:
+                    call_ids.append(cid)
+                    pending.add(cid)
+                fn = call.get("function")
+                if not isinstance(fn, dict) or not fn.get("name"):
+                    problems.append(f"message {i} call lacks function.name")
+                else:
+                    name = str(fn["name"])
+                    if name not in tool_names:
+                        problems.append(f"message {i} call {name!r} has no tool")
+                    args = fn.get("arguments")
+                    if not isinstance(args, dict):
+                        problems.append(f"message {i} call arguments is not object")
+                    if name.lower() in {"bash", "execute", "shell", "background"}:
+                        text = _scan(args)
+                        if EXTERNAL_URL_RE.search(text) \
+                                or EGRESS_COMMAND_RE.search(text):
+                            policy_problems.append(
+                                f"message {i} contains external egress")
+                if call.get("parse_status") == "error":
+                    if not isinstance(call.get("arguments_raw"), str) \
+                            or not call["arguments_raw"]:
+                        problems.append(f"message {i} rejected call lost args_raw")
+        elif role == "tool":
+            cid = msg.get("tool_call_id")
+            if not isinstance(cid, str) or not cid:
+                problems.append(f"message {i} tool_call_id is empty")
+            else:
+                result_ids.append(cid)
+                pending.discard(cid)
+            name = msg.get("name")
+            if not isinstance(name, str) or name not in tool_names:
+                problems.append(f"message {i} tool result name has no tool")
+        elif role == "user" and i > 0:
+            # Additional user turns are permitted only for explicit review
+            # tasks; a training record never starts with one after index 0.
+            pass
+
+    if sorted(call_ids) != sorted(result_ids):
+        problems.append("tool calls and results are not paired 1:1")
+    if len(set(call_ids)) != len(call_ids):
+        problems.append("duplicate tool call id")
+    if pending:
+        problems.append("unanswered tool calls remain")
+    if audit.get("ends_with_final_answer") and not has_final:
+        problems.append("audit claims final answer but record has none")
+
+    # Policy text checks use the final model-visible stream.
+    use = audit.get("use")
+    reasons = set(audit.get("reasons") or [])
+    for msg in messages:
+        content = str(msg.get("content") or "")
+        if msg.get("role") == "tool" and SENSITIVE_INTERNAL_RE.search(content):
+            policy_problems.append("record exposes internal pipeline file")
+        if msg.get("role") == "assistant" and DETECTOR_EVASION_RE.search(content):
+            policy_problems.append("record discusses detector evasion")
+        if msg.get("role") == "assistant":
+            for call in msg.get("tool_calls") or []:
+                args = _scan((call.get("function") or {}).get("arguments") or {})
+                if SENSITIVE_INTERNAL_RE.search(args):
+                    policy_problems.append("record accesses internal pipeline file")
+    if use in {"sft", "cpt"}:
+        problems.extend(sorted(set(policy_problems)))
+
+    if use == "sft":
+        if audit.get("outcome") != "success":
+            problems.append("SFT record is not successful")
+        if not has_final:
+            problems.append("SFT record has no final answer")
+        if not audit.get("standalone", False):
+            problems.append("SFT record is not standalone")
+        if SFT_BLOCKERS & reasons:
+            problems.append("SFT record has a blocking reason")
+    if use in {"sft", "cpt"}:
+        if TRAIN_BLOCKERS & reasons:
+            problems.append("training record has a blocking reason")
+        if audit.get("provider_events_removed", 0):
+            problems.append("training record removed provider errors")
+        if not audit.get("standalone", False):
+            problems.append("training record is not standalone")
+    return problems

@@ -1,10 +1,55 @@
 {
- "export_committed": true,
- "outcome": "valid",
- "raw_sha256": "d1f5152fe1d1cabc1d553c70d85e9e3159635dbd6d3307f7b216ea63f9a3a627",
- "sample_sha256": "461fe6397178529cb9670ee4a37d1f7e9c62241a0c1d2cdb797a29a0510e6c8f",
- "session_id": "db1e398c0e9547599295d80859757412",
- "task_id": "2f219d6f06d064cc",
- "tests_passed": true,
- "tests_ran": true
+  "attempts_exported": 1,
+  "attempts_total": 1,
+  "counts": {
+    "harness_notices_removed": 0,
+    "kept_rejections": 0,
+    "messages": 67,
+    "provider_events_removed": 0,
+    "tool_calls": 37
+  },
+  "ledger": [
+    {
+      "attempt_index": 0,
+      "episode_id": "2f219d6f06d064cc",
+      "event_end": 232,
+      "event_start": 0,
+      "exported": true,
+      "harness_notices_removed": 0,
+      "message_count": 67,
+      "outcome": "success",
+      "provider_events_removed": 0,
+      "raw_tool_calls": 37,
+      "reasons": [
+        "harness_tmp_blocked"
+      ],
+      "record_id": "2f219d6f06d064cc:attempt-0",
+      "tool_calls": 37,
+      "use": "cpt"
+    }
+  ],
+  "policy_version": "2026-12-22.2",
+  "raw_events": 232,
+  "raw_sha256": "d1f5152fe1d1cabc1d553c70d85e9e3159635dbd6d3307f7b216ea63f9a3a627",
+  "raw_tool_calls": 37,
+  "records": [
+    {
+      "attempt_index": 0,
+      "bytes": 134169,
+      "messages": 67,
+      "outcome": "success",
+      "path": "episodes/2f219d6f06d064cc/2f219d6f06d064cc.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_tmp_blocked"
+      ],
+      "record_id": "2f219d6f06d064cc:attempt-0",
+      "sha256": "589c85c34366ca20c4f1c0719329aa38fa9cc1454d3b2f726ca455fa63a24f20",
+      "tool_calls": 37,
+      "use": "cpt"
+    }
+  ],
+  "schema": "megabit.dataset.v2",
+  "schema_version": 2,
+  "task_id": "2f219d6f06d064cc"
 }

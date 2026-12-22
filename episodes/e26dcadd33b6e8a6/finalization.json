@@ -1,10 +1,100 @@
 {
- "export_committed": true,
- "outcome": "valid",
- "raw_sha256": "889fde4db8d1512fb10366522c474f226af74e13ac45f3c0c04c9a6481b37754",
- "sample_sha256": "aad5424f6730cb53f152f63a6acedc4e4db5e8d35e3568dc4627fc7e31c10402",
- "session_id": "a746fcaba6a041ca838a96d260a9ab68",
- "task_id": "e26dcadd33b6e8a6",
- "tests_passed": true,
- "tests_ran": true
+  "attempts_exported": 2,
+  "attempts_total": 2,
+  "counts": {
+    "harness_notices_removed": 2,
+    "kept_rejections": 0,
+    "messages": 209,
+    "provider_events_removed": 0,
+    "tool_calls": 114
+  },
+  "ledger": [
+    {
+      "attempt_index": 0,
+      "episode_id": "e26dcadd33b6e8a6",
+      "event_end": 177,
+      "event_start": 0,
+      "exported": true,
+      "harness_notices_removed": 1,
+      "message_count": 124,
+      "outcome": "policy_breach",
+      "provider_events_removed": 0,
+      "raw_tool_calls": 68,
+      "reasons": [
+        "external_egress",
+        "harness_tmp_blocked",
+        "legacy_briefing_policy"
+      ],
+      "record_id": "e26dcadd33b6e8a6:attempt-0",
+      "tool_calls": 68,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 1,
+      "episode_id": "e26dcadd33b6e8a6",
+      "event_end": 353,
+      "event_start": 177,
+      "exported": true,
+      "harness_notices_removed": 1,
+      "message_count": 85,
+      "outcome": "policy_breach",
+      "provider_events_removed": 0,
+      "raw_tool_calls": 46,
+      "reasons": [
+        "external_egress",
+        "internal_pipeline_access",
+        "legacy_briefing_policy",
+        "not_standalone_attempt",
+        "review_feedback_context"
+      ],
+      "record_id": "e26dcadd33b6e8a6:attempt-1",
+      "tool_calls": 46,
+      "use": "quarantine"
+    }
+  ],
+  "policy_version": "2026-12-22.2",
+  "raw_events": 353,
+  "raw_sha256": "889fde4db8d1512fb10366522c474f226af74e13ac45f3c0c04c9a6481b37754",
+  "raw_tool_calls": 114,
+  "records": [
+    {
+      "attempt_index": 0,
+      "bytes": 171487,
+      "messages": 124,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/e26dcadd33b6e8a6/e26dcadd33b6e8a6.attempt-0.record.jsonl",
+      "reasons": [
+        "external_egress",
+        "harness_tmp_blocked",
+        "legacy_briefing_policy"
+      ],
+      "record_id": "e26dcadd33b6e8a6:attempt-0",
+      "sha256": "6173039b6de53175251fef510b5566552d47ae2b0c1dd8db4120fce95e5eb615",
+      "tool_calls": 68,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 1,
+      "bytes": 108740,
+      "messages": 85,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/e26dcadd33b6e8a6/e26dcadd33b6e8a6.attempt-1.record.jsonl",
+      "reasons": [
+        "external_egress",
+        "internal_pipeline_access",
+        "legacy_briefing_policy",
+        "not_standalone_attempt",
+        "review_feedback_context"
+      ],
+      "record_id": "e26dcadd33b6e8a6:attempt-1",
+      "sha256": "d0762924e9b87d1f3bbd29848aa3cbc81e762ed0aa78cc2f8b4260c65f79b7f7",
+      "tool_calls": 46,
+      "use": "quarantine"
+    }
+  ],
+  "schema": "megabit.dataset.v2",
+  "schema_version": 2,
+  "task_id": "e26dcadd33b6e8a6"
 }

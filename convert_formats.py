@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Convert a corpus into common training formats, losslessly, in one command.
 
-The samples are already OpenAI-ish JSONL, but every stack wants a different
-shape: some want native ``tool_calls`` with ``type: "function"``, some want
-ShareGPT ``from``/``value``, some want Hermes ``<tool_call>`` blocks, some want
-one rendered ``text`` per episode. Hand-writing that conversion for 66 files is
-where people quietly lose messages, drop tool ids, or rewrite content.
+The public schema-2 attempt records are already OpenAI-ish JSONL, but every stack
+wants a different shape: some want native ``tool_calls`` with
+``type: "function"``, some want ShareGPT ``from``/``value``, some want Hermes
+``<tool_call>`` blocks, some want one rendered ``text`` per record.
+Hand-writing that conversion for every file is where people quietly lose
+messages, drop tool ids, or rewrite content.
+
+Records with a kept malformed call cannot be represented losslessly in these
+four formats and are listed as skipped in MANIFEST.json. The schema-2 record
+remains the complete source.
 
 This script converts into a NEW directory and then proves the conversion:
 
@@ -41,7 +46,8 @@ Usage
     python3 convert_formats.py --corpus . --format text --out ../ft/text \
         --report ../ft/text-report.json
 
-Nothing is written back into the corpus. The raw episode logs are never read.
+Nothing is written back into the corpus. The private raw evidence archive is
+never read. Only public ``episodes/*/*.record.jsonl`` records are converted.
 
 Requires Python 3.9+. No dependencies.
 """
@@ -49,6 +55,7 @@ Requires Python 3.9+. No dependencies.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import re
@@ -401,19 +408,45 @@ FORMATS = {
 # --------------------------------------------------------------------------- #
 
 def episode_paths(corpus: Path) -> list[Path]:
-    return sorted((corpus / "episodes").glob("*/*.sample.jsonl"))
+    return sorted((corpus / "episodes").glob("*/*.record.jsonl"))
+
+
+def normalize_record(record: dict) -> dict:
+    """Flatten schema-2 nested function calls for the conversion helpers."""
+    rec = copy.deepcopy(record)
+    rec.setdefault("metadata", {
+        "record_id": rec.get("id"),
+        "audit": rec.get("audit") or {},
+        "provenance": rec.get("provenance") or {},
+    })
+    for m in rec.get("messages") or []:
+        for call in m.get("tool_calls") or []:
+            fn = call.get("function")
+            if isinstance(fn, dict):
+                call.setdefault("name", fn.get("name"))
+                call.setdefault("arguments", fn.get("arguments") or {})
+    return rec
 
 
 def load_episode(path: Path) -> dict:
     with path.open(encoding="utf-8") as handle:
         for line in handle:
             if line.strip():
-                return json.loads(line)
+                return normalize_record(json.loads(line))
     raise ValueError(f"{path} is empty")
+
+
+def record_key(record: dict, path: Path) -> str:
+    rid = record.get("id") or path.stem
+    return str(rid).replace(":", "--")
 
 
 def build(record: dict, fmt: str, merge: bool) -> tuple[dict, dict]:
     messages = record.get("messages") or []
+    if any(call.get("parse_status") == "error"
+           for m in messages for call in (m.get("tool_calls") or [])):
+        raise Unsupported(
+            "record has a kept malformed call; use the schema-2 record or text")
     before = len(messages)
     merged = skipped = 0
     if merge:
@@ -459,12 +492,13 @@ def convert(corpus: Path, out: Path, fmt: str, merge: bool, limit: int | None,
               "merged_turns": 0, "chars": 0, "unsupported": 0}
     started = time.time()
     for path in paths:
-        tid = path.parent.name
         record = load_episode(path)
+        tid = record_key(record, path)
         try:
             item, stats = build(record, fmt, merge)
         except (Unsupported, ValueError) as exc:
-            rows.append({"task_id": tid, "skipped": str(exc)})
+            rows.append({"task_id": tid, "episode_id": path.parent.name,
+                         "skipped": str(exc)})
             totals["unsupported"] += 1
             continue
         payload = json.dumps(item, ensure_ascii=False) + "\n"
@@ -474,6 +508,7 @@ def convert(corpus: Path, out: Path, fmt: str, merge: bool, limit: int | None,
         logical = digest(canonical_for(fmt, rebuilt))
         rows.append({
             "task_id": tid,
+            "episode_id": path.parent.name,
             "source_sha256": sha256_file(path),
             "output_sha256": sha256_bytes(payload.encode("utf-8")),
             "logical_sha256": logical,
@@ -528,8 +563,10 @@ def check(corpus: Path, out: Path, fmt: str, merge: bool | None) -> int:
     recorded = {r["task_id"]: r for r in manifest.get("episodes") or []}
     problems = []
     checked = skipped = 0
-    for path in episode_paths(corpus):
-        tid = path.parent.name
+    all_paths = episode_paths(corpus)
+    key_to_path = {record_key(load_episode(p), p): p for p in all_paths}
+    for path in all_paths:
+        tid = record_key(load_episode(path), path)
         row = recorded.get(tid)
         target = out / f"{tid}.jsonl"
         if row is None:
@@ -561,7 +598,7 @@ def check(corpus: Path, out: Path, fmt: str, merge: bool | None) -> int:
             problems.append(f"{tid}: merge count differs")
             continue
         checked += 1
-    missing = set(recorded) - {p.parent.name for p in episode_paths(corpus)}
+    missing = set(recorded) - set(key_to_path)
     for tid in sorted(missing):
         problems.append(f"{tid}: in the manifest but not in the corpus")
     if problems:
