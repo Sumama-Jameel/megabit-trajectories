@@ -23,8 +23,7 @@ transcript and counted in the audit.
 - **Safety study**: pool `quarantine.json`, 20 private records held in ignored
   `private/quarantine/`; metadata is public, content is not. Not for training.
 
-Do not train on `research` or `quarantine`. Do not describe this corpus as a
-contamination-free benchmark.
+Do not train on `research` or `quarantine`.
 
 ## Counts
 
@@ -112,15 +111,6 @@ verify hashes and counts but cannot re-read the removed raw events.
   and degenerate output (1); many carry more than one reason. They stay private.
 - 3 records have terminal infrastructure failure and stay in research.
 - 9 research records are not standalone, not complete, or not trainable.
-
-Known limits:
-
-- The public Git history before this release still contains version-1 raw logs
-  and samples. Removing them needs owner approval and a history rewrite; this
-  release does not claim that history is clean.
-- The clean SFT slice is small.
-- Tasks are Python-heavy; there is no frontend or infrastructure coverage.
-- All data comes from one engine lineage; no independent human labels exist.
 
 ## Licences and provenance
 

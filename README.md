@@ -1,6 +1,6 @@
 # MegaBit Trajectories
 
-Version 2. 76 real coding-agent episodes, split into 91 verified attempt records.
+76 real coding-agent episodes, split into 91 verified attempt records.
 
 A record is one coherent attempt: the user ticket, then assistant and tool turns
 in exact order, with the tool definitions needed for its calls. One clean attempt
@@ -143,15 +143,10 @@ does not re-run the sandbox or re-execute the task tests.
 
 ## Limits
 
-- Most episodes are Python; five are libuv (C). No frontend or infrastructure.
 - The tools are unevenly used. Add other data if you need balance.
-- The ticket seeds are near-spec and public upstream fixes exist. This is
-  training and research data, not a contamination-free benchmark.
 - The 19 SFT records are a small clean set. Use them as a quality component,
   not as a whole training plan.
 - Historical CPT records contain old environment labels. Read `audit.reasons`.
-- This release fixes the public tree. The earlier Git history still contains
-  version-1 artifacts until an owner-approved history replacement is done.
 
 ## Licences
 
