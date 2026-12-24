@@ -3,30 +3,61 @@
 76 real coding-agent episodes, split into 91 verified attempt records.
 
 A record is one coherent attempt: the user ticket, then assistant and tool turns
-in exact order, with the tool definitions needed for its calls. One clean attempt
-is never lost because another attempt in the same episode failed. The evidence
-ledger accounts for every one of the 108 raw attempts and all 2,994 tool calls.
+in exact order, with the canonical tool definitions needed for its calls. One
+clean attempt is never lost because another attempt in the same episode failed.
+The evidence ledger accounts for all 108 raw attempts and all 2,994 tool calls.
 
-## What changed in version 2
+## Policy version 2026-12-24.1
 
 - One record is one attempt. No two attempts are joined into a smooth transcript.
 - The model-visible stream is exact after the ticket. Hidden harness notices and
   provider/transport failures are removed and counted in `audit`.
-- Tool names and arguments are preserved exactly. `execute` stays `execute`;
-  `todowrite` stays `todowrite`. No alias map rewrites them.
-- The exporter never truncates a tool result. The longest recorded tool output
-  is 211,411 characters. The model sees the complete text.
-- Malformed model calls stay in the record with `arguments_raw` and
-  `parse_status: "error"`, beside their exact rejection result.
+- **Tool names:** true aliases are canonicalized using the shared contract at
+  `contract/dataset_policy.json`: `execute` maps to `bash`, `todowrite` maps to
+  `todo_write`, and `todoread` maps to `todo_read`. The contract checks that an
+  alias keeps the same schema. It never renames one action into an unrelated
+  tool. Alias counts are preserved in `audit.tool_aliases_applied`. Users can
+  change the profile for their own export view with
+  `scripts/profile_normalize.py`. The source record stays truthful.
+- **Tool output cap:** the policy caps stored tool output at 8,000 characters.
+  Long output keeps a head and tail plus a marker with original size and hash.
+  Every tool result has `truncated`, `original_chars`, `dropped_chars`, and
+  `original_sha256`. The raw longest output was 211,411 characters; the stored
+  longest is 7,993. The private raw archive keeps the exact full output.
+- **Outcomes:** every tool message has `outcome` set to `worked` or `failed`.
+  A command with a nonzero exit code counts as failed. A tool error counts as
+  failed. Real error text stays in the message. Malformed model calls stay in
+  the record with `arguments_raw`, `parse_status: "error"`, a paired failed
+  result, and the exact failure text.
+- **Plan and selection metadata:** every record has `audit.plan_record` and
+  `audit.has_plan_annotation`. A structured plan is detected only from a real
+  `todo_write` call. If no structured plan exists, the record says
+  `detected: false`; no plan is invented. Every tool call has a factual entry in
+  `audit.selection_records`: available tools, chosen tool, prior outcome,
+  recovery state, and argument keys.
+- **Reasoning:** `reasoning_content` is kept only when the provider recorded it.
+  `audit.reasoning_source` says `provider` or `unavailable`. No reasoning text
+  is invented.
+- **Public safety:** home paths and secret patterns are removed from public
+  records with stable placeholders. The current public tree has zero home paths
+  and zero secrets. Private raw evidence stays in the ignored `private/` tree.
+- **Multi-call content:** every message has a string `content` field. There are
+  559 multi-call turns; 421 have `content: ""` because the source recorded no
+  narration for that turn. Empty string is legal. No text is invented.
 - Each record has one outcome and one allowed pool. `success`, `task_failed`,
   `incomplete`, `infrastructure_failed`, `degenerate`, and `policy_breach` are
   different values. A verified record is not automatically called successful.
-- Raw logs, quarantined records, internal provider routes, and pipeline files
-  are not in the public tree. Raw evidence lives in the ignored `private/` tree;
-  a public clone has model-visible records and their hashes. A full raw audit
-  needs the private archive.
-- README and data-card counts come from `catalog.json`, `counts.json`, and
-  `ledger.json`.
+- README and data-card counts come from `catalog.json`, `counts.json`,
+  `ledger.json`, and measured audit data. `scripts/docs_check.py` fails on drift.
+
+## Scope
+
+This corpus is **tool-use data**. **No-tool examples are out of scope.** Adding
+tool-free data is the fine-tuner's job. **Balance is reported, not fixed.** The
+fine-tuner chooses the training mix, extra data, loss masks, and evaluation.
+The corpus does not hide real tool skew with random renames. Optional helpers
+`scripts/coverage_report.py` and `scripts/balance_sampler.py` report coverage and
+produce a consumer sampling hint without changing source records.
 
 ## Get started
 
@@ -35,6 +66,9 @@ git clone https://github.com/Sumama-Jameel/megabit-trajectories.git
 cd megabit-trajectories
 python3 verify.py --quiet
 python3 check_shape.py --quiet
+python3 scripts/audit_all.py --quiet
+python3 scripts/docs_check.py --quiet
+python3 -m unittest discover -s tests -v
 ```
 
 Load a pool, not a directory listing:
@@ -47,6 +81,7 @@ row = plan["records"][0]
 record = json.loads(open(row["path"]).read())
 print(record["id"], record["audit"]["outcome"], record["provenance"]["model_family"])
 print(len(record["messages"]), "messages,", len(record["tools"]), "tools")
+print(record["audit"]["plan_record"]["detected"])
 ```
 
 ## Composition
@@ -62,11 +97,31 @@ print(len(record["messages"]), "messages,", len(record["tools"]), "tools")
 | Tool calls in records | 2,994 |
 | Messages in records | 5,488 |
 | Messages in public records | 4,077 |
-| Longest tool result (not truncated) | 211,411 chars |
-| Tool names observed | `bash`, `read`, `edit`, `grep`, `execute`, `todo_write`, `todowrite`, `write`, `glob`, `todoread` |
+| Multi-call turns | 559 |
+| Multi-call turns with empty content | 421 |
+| Longest stored tool result | 7,993 |
+| Longest raw tool result (before cap) | 211,411 |
+| Truncated tool results | 170 |
+| Alias calls canonicalized | 188 |
+| Plan records | 91 |
+| Structured plans detected | 63 |
+| Selection records | 2,994 |
+| Records with provider reasoning | 9 |
+| Tool-use records without tool calls | 0 |
+| Public host paths | 0 |
 | Provider/infra events removed from transcripts | 21 |
 | Harness notices removed and counted | 9 |
 | Kept malformed calls with rejection | 1 |
+
+Canonical tool names (8): `bash`, `edit`, `glob`, `grep`, `read`, `todo_read`,
+`todo_write`, `write`.
+
+Tool call counts: `bash` 1,294, `read` 891, `edit` 339, `grep` 256,
+`todo_write` 177, `write` 32, `glob` 4, `todo_read` 1. Alias calls folded:
+`execute` 112, `todowrite` 75, `todoread` 1. The share of `bash` is 43.22%.
+
+Repos (7): `packaging` 28, `attrs` 23, `click` 22, `tenacity` 6, `libuv` 5,
+`cli` 4, `click-45ec183d5a` 3.
 
 ## Pools
 
@@ -79,8 +134,7 @@ print(len(record["messages"]), "messages,", len(record["tools"]), "tools")
 
 Each record appears in one pool only. `cpt` records can carry
 `legacy_briefing_policy`, `harness_tmp_blocked`, or `harness_nonexistent_tool`
-because they are historical raw sessions. They are excluded from SFT. New engine
-runs no longer emit those prompt defects.
+because they are historical raw sessions. They are excluded from SFT.
 
 Quarantine records are stored in the ignored `private/quarantine/` tree. The
 public split has their ids, hashes, counts, outcomes, and reason codes, but no
@@ -93,27 +147,51 @@ Each record is one JSON object with:
 
 - `schema_version`, `policy_version`, `id`, `episode_id`, `attempt_index`
 - `messages`: user ticket first; no system message; assistant turns with
-  `content`, optional `reasoning_content`, and optional nested `tool_calls`
-  (`id`, `type: "function"`, `function.name`, `function.arguments`); tool turns
-  with `tool_call_id`, `name`, and exact `content`
-- `tools`: exact function-call schemas covering every call name in the record
+  `content`, optional provider `reasoning_content`, and optional nested
+  `tool_calls` (`id`, `type: "function"`, `function.name`,
+  `function.arguments`); tool turns with `tool_call_id`, canonical `name`,
+  capped `content`, `outcome`, `truncated`, `original_chars`, `dropped_chars`,
+  and `original_sha256`
+- `tools`: canonical function-call schemas covering every call name
 - `provenance`: repository, licence, commits, task fingerprint, public model
   family (never an internal route)
 - `source`: raw hash, event range, raw event total, ticket hash
 - `audit`: integrity, outcome, pool, reasons, test result, call counts, removed
-  hidden-event counts, and per-result diagnostics
+  hidden-event counts, canonical alias counts, `plan_record`,
+  `has_plan_annotation`, `selection_records`, `reasoning_source`, truncation
+  and outcome counts, and per-result diagnostics
 
 `RECORD_SCHEMA.json` is the machine-readable contract. `verify.py` checks it on
-every record.
+every record. `check_shape.py` checks the strict message and audit shape.
+
+## Small tools
+
+- `scripts/audit_all.py` — read-only full gate. Checks records, counts, hashes,
+  aliases, cap, outcomes, corrupt calls, plan, selection, labels, docs, public
+  paths, and secrets. Writes a safe JSON report with `--report`.
+- `scripts/rebuild_records.py` — deterministic policy rebuild with dry-run
+  default, backup, and `--apply` for records and metadata.
+- `scripts/profile_normalize.py` — consumer export view with custom tool names
+  and argument-key renames. It never edits the source by default.
+- `scripts/scrub_public.py` — check or clean public home paths and secrets.
+- `scripts/coverage_report.py` — truthful tool, repo, plan, selection, reasoning,
+  truncation, and outcome coverage report.
+- `scripts/balance_sampler.py` — optional consumer sampling plan with tool-share
+  weights. It never changes source data.
+- `scripts/docs_check.py` — checks every public count and scope statement.
+- `convert_formats.py` — lossless OpenAI, ShareGPT, Hermes, and text adapters.
+- `contract/dataset_policy.json` — one shared, user-editable policy for aliases,
+  cap, outcomes, scrubbing, scope, and reasoning rules.
 
 ## Files
 
-```
+```text
 catalog.json                  one row per record (91)
 ledger.json                   one row per raw attempt (108)
-counts.json                   generated totals
+counts.json                   generated totals and coverage
 splits/                       sft, cpt, research, quarantine
 RECORD_SCHEMA.json            record and audit contract
+contract/dataset_policy.json  shared user-editable policy
 episodes/<task_id>/
   ticket.md                   task input
   briefing.md                 workspace facts
@@ -125,28 +203,45 @@ private/raw/                  ignored raw evidence archive
 private/quarantine/           ignored held-out records
 verify.py                     full offline verifier
 check_shape.py                strict message/audit shape check
-convert_formats.py            format conversion helper
+scripts/                      small policy and audit tools
+tests/                        policy regression tests
+convert_formats.py            lossless format conversion helper
 ```
 
-## Verify
+## Verify and audit
 
 ```bash
-python3 verify.py --quiet
-python3 verify.py --require-raw   # when the private raw archive is present
+python3 verify.py --require-raw
 python3 check_shape.py --quiet
+python3 scripts/audit_all.py --report audit_report.json
+python3 scripts/docs_check.py --quiet
+python3 scripts/scrub_public.py --quiet
+python3 -m unittest discover -s tests -v
 ```
 
 The verifier checks every record, hash, byte count, source range, split row,
 catalogue row, count, and ledger entry. It checks that every raw tool call is
-accounted for once and that no training record carries a blocking reason. It
-does not re-run the sandbox or re-execute the task tests.
+accounted for once and that no training record carries a blocking reason. The
+audit gate adds the complaint checks: canonical aliases, cap and marker, real
+outcomes, kept corrupt call, plan and selection records, provider reasoning
+source, model labels, docs counts, zero public home paths, and zero public
+secrets. It does not re-run the sandbox or re-execute task tests.
 
 ## Limits
 
-- The tools are unevenly used. Add other data if you need balance.
+- **No-tool examples are out of scope.** This is a tool-use corpus. A fine-tuner
+  who needs no-tool behavior must add that data in their own mix.
+- **Balance is reported, not fixed.** `bash` is the largest tool at 43.22% and
+  some tools are rare. A fine-tuner can use `scripts/balance_sampler.py` or
+  select their own mix. The corpus does not fake balance by renaming tools.
 - The 19 SFT records are a small clean set. Use them as a quality component,
   not as a whole training plan.
+- Structured plans are detected for 63/91 records from real `todo_write` calls.
+  Other records are annotated `detected: false`; no plan is invented.
+- Provider reasoning exists for 9/91 records; no reasoning is invented.
 - Historical CPT records contain old environment labels. Read `audit.reasons`.
+- Training loss masks, no-tool tests, evaluation benchmarks, and model training
+  are the fine-tuner's job, not corpus data.
 
 ## Licences
 

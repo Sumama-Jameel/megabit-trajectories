@@ -6,7 +6,8 @@
     "kept_rejections": 0,
     "messages": 52,
     "provider_events_removed": 0,
-    "tool_calls": 30
+    "tool_calls": 30,
+    "truncated_tool_results": 1
   },
   "ledger": [
     {
@@ -28,14 +29,14 @@
       "use": "cpt"
     }
   ],
-  "policy_version": "2026-12-22.2",
+  "policy_version": "2026-12-24.1",
   "raw_events": 157,
   "raw_sha256": "a0fdd58db1e658a7f425c923fd226a379cd429d9abc7a86ec43c8035580eeb49",
   "raw_tool_calls": 30,
   "records": [
     {
       "attempt_index": 0,
-      "bytes": 87139,
+      "bytes": 106601,
       "messages": 52,
       "outcome": "success",
       "path": "episodes/8bb1081352bda3fc/8bb1081352bda3fc.attempt-0.record.jsonl",
@@ -44,7 +45,7 @@
         "legacy_briefing_policy"
       ],
       "record_id": "8bb1081352bda3fc:attempt-0",
-      "sha256": "6b3d5f51678048948c700a7a59cb57b5b4a93619df21d6d00000b85a3e9aadbd",
+      "sha256": "f34e1dfaddf3fa4396ad99337ca2510d12dff593ef254b4a1d4c58edb3555af2",
       "tool_calls": 30,
       "use": "cpt"
     }

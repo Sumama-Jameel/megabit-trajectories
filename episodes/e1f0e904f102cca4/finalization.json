@@ -6,7 +6,8 @@
     "kept_rejections": 0,
     "messages": 75,
     "provider_events_removed": 0,
-    "tool_calls": 38
+    "tool_calls": 38,
+    "truncated_tool_results": 0
   },
   "ledger": [
     {
@@ -142,14 +143,14 @@
       "use": "research"
     }
   ],
-  "policy_version": "2026-12-22.2",
+  "policy_version": "2026-12-24.1",
   "raw_events": 1600,
   "raw_sha256": "9fd264a22d348bfe6a39e80ed56fa78b941380d827ab3810a6deb04d1e82b291",
   "raw_tool_calls": 38,
   "records": [
     {
       "attempt_index": 6,
-      "bytes": 92546,
+      "bytes": 118809,
       "messages": 75,
       "outcome": "success",
       "path": "episodes/e1f0e904f102cca4/e1f0e904f102cca4.attempt-6.record.jsonl",
@@ -159,7 +160,7 @@
         "not_standalone_attempt"
       ],
       "record_id": "e1f0e904f102cca4:attempt-6",
-      "sha256": "7d0dcda157bc5773da22bbc9a63f0a2d393d6f4a77552fc8dec2c461c998fe40",
+      "sha256": "1ea0304552baab32a71b2ef82f2f943910a6784161767b117dc81862d20feaa6",
       "tool_calls": 38,
       "use": "research"
     }

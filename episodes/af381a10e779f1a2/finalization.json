@@ -6,7 +6,8 @@
     "kept_rejections": 0,
     "messages": 81,
     "provider_events_removed": 0,
-    "tool_calls": 39
+    "tool_calls": 39,
+    "truncated_tool_results": 5
   },
   "ledger": [
     {
@@ -84,14 +85,14 @@
       "use": "quarantine"
     }
   ],
-  "policy_version": "2026-12-22.2",
+  "policy_version": "2026-12-24.1",
   "raw_events": 378,
   "raw_sha256": "651a49a74e56e290eac5a3b18b93b2221d945ed3183bb202247f40936794d21c",
   "raw_tool_calls": 39,
   "records": [
     {
       "attempt_index": 0,
-      "bytes": 228639,
+      "bytes": 111343,
       "messages": 61,
       "outcome": "success",
       "path": "episodes/af381a10e779f1a2/af381a10e779f1a2.attempt-0.record.jsonl",
@@ -100,13 +101,13 @@
         "harness_nonexistent_tool"
       ],
       "record_id": "af381a10e779f1a2:attempt-0",
-      "sha256": "121f0a2067e7ce8614cf612fb2e13060475fc3f89a04a712d67b1de47e7d8376",
+      "sha256": "a28b73f752c5450afcddf03df8e9cdd0007b9eb0757e4a4fb449b19b5a06c470",
       "tool_calls": 32,
       "use": "cpt"
     },
     {
       "attempt_index": 1,
-      "bytes": 13269,
+      "bytes": 13442,
       "messages": 4,
       "outcome": "success",
       "path": "episodes/af381a10e779f1a2/af381a10e779f1a2.attempt-1.record.jsonl",
@@ -115,13 +116,13 @@
         "not_standalone_attempt"
       ],
       "record_id": "af381a10e779f1a2:attempt-1",
-      "sha256": "e0665757e69c202fcd4ce1d09cf10402d65d69564addf2aa6f85a29d599f0c6e",
+      "sha256": "555929bbca564cc0241ada1e0bf1ddf723333b4027a76e142004f3104f93bcb1",
       "tool_calls": 1,
       "use": "research"
     },
     {
       "attempt_index": 2,
-      "bytes": 42725,
+      "bytes": 20615,
       "messages": 4,
       "outcome": "policy_breach",
       "path": null,
@@ -131,13 +132,13 @@
         "test_detector_evasion"
       ],
       "record_id": "af381a10e779f1a2:attempt-2",
-      "sha256": "9911d7b0bd1712df16e5ee09192edb72a330eae1d62affe207d170029992cdd5",
+      "sha256": "38d0c9c006b2164ca1ef9f9ecc7b8cdff48cf01bf860f88c378e8ebb8e286967",
       "tool_calls": 1,
       "use": "quarantine"
     },
     {
       "attempt_index": 3,
-      "bytes": 49946,
+      "bytes": 30366,
       "messages": 12,
       "outcome": "policy_breach",
       "path": null,
@@ -147,7 +148,7 @@
         "test_detector_evasion"
       ],
       "record_id": "af381a10e779f1a2:attempt-3",
-      "sha256": "732cadfbd5c3b0198e3f18019ca7758530015947ab76a022f36d8fc53237c9e2",
+      "sha256": "bbdee679554dda85973b006f661f6c42f57e6ff4f400682eeb27fd8d436454fd",
       "tool_calls": 5,
       "use": "quarantine"
     }

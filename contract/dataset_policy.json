@@ -1,0 +1,97 @@
+{
+  "kind": "megabit.dataset.policy.v1",
+  "policy_version": "2026-12-24.1",
+  "schema_version": 2,
+  "scope": {
+    "corpus_kind": "tool-use coding-agent trajectories",
+    "no_tool_examples": "out_of_scope",
+    "balance": "reported_not_fixed",
+    "trainer_note": "Tool mix, extra tool-free data, loss masks, and evaluation are the fine-tuner's job."
+  },
+  "tool_profiles": {
+    "alias_map": {
+      "execute": "bash",
+      "todowrite": "todo_write",
+      "todoread": "todo_read"
+    },
+    "canonical_tools": [
+      "bash",
+      "edit",
+      "glob",
+      "grep",
+      "read",
+      "todo_read",
+      "todo_write",
+      "write"
+    ],
+    "require_identical_schema_for_alias": true,
+    "preserve_alias_counts_in_audit": true
+  },
+  "truncation": {
+    "cap_chars": 8000,
+    "head_chars": 6000,
+    "tail_chars": 1800,
+    "marker_prefix": "[MEGABIT_TOOL_OUTPUT_TRUNCATED]"
+  },
+  "security": {
+    "regex_replacements": [
+      {
+        "pattern": "/(?:home|Users)/[^/\\s\"'\\\\]+/Private/MegaBit/megabit-data",
+        "replace": "<MEGABIT_DATA>"
+      },
+      {
+        "pattern": "/(?:home|Users)/[^/\\s\"'\\\\]+",
+        "replace": "<HOME>"
+      },
+      {
+        "pattern": "/r(?:oot)(?=/|\\b)",
+        "replace": "<HOME>"
+      },
+      {
+        "pattern": "[A-Za-z]:\\\\Users\\\\[^\\\\\\s\"']+",
+        "replace": "<HOME>"
+      }
+    ],
+    "host_path_patterns": [
+      "/(?:home|Users)/[^/\\s\"'\\\\]+",
+      "/r(?:oot)(?=/|\\b)",
+      "[A-Za-z]:\\\\Users\\\\[^\\\\\\s\"']+"
+    ],
+    "secret_patterns": [
+      "sk-[A-Za-z0-9_-]{16,}",
+      "ghp_[A-Za-z0-9]{20,}",
+      "github_pat_[A-Za-z0-9_]{20,}",
+      "Bearer\\s+[A-Za-z0-9._-]{10,}",
+      "AKIA[0-9A-Z]{16}"
+    ],
+    "placeholders": [
+      "<HOME>",
+      "<MEGABIT_DATA>",
+      "<REDACTED>"
+    ]
+  },
+  "outcomes": {
+    "values": [
+      "worked",
+      "failed"
+    ],
+    "failed_if": [
+      "audit_error",
+      "nonzero_exit_code"
+    ]
+  },
+  "plan": {
+    "structured_source": "todo_write",
+    "record_missing_as_detected_false": true
+  },
+  "selection": {
+    "record_per_call": true
+  },
+  "reasoning": {
+    "sources": [
+      "provider",
+      "unavailable"
+    ],
+    "never_invent": true
+  }
+}

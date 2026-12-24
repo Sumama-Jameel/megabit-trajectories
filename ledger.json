@@ -1986,7 +1986,7 @@
     }
   ],
   "kind": "megabit.dataset.ledger.v2",
-  "policy_version": "2026-12-22.2",
+  "policy_version": "2026-12-24.1",
   "schema": 2,
   "totals": {
     "attempts": 108,

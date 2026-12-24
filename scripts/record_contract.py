@@ -8,7 +8,8 @@ from __future__ import annotations
 import re
 
 SCHEMA_VERSION = 2
-POLICY_VERSION = "2026-12-22.2"
+POLICY_VERSION = "2026-12-24.1"
+TRUNCATION_MARKER = "[MEGABIT_TOOL_OUTPUT_TRUNCATED]"
 POOLS = ("sft", "cpt", "research", "quarantine")
 OUTCOMES = {
     "success", "task_failed", "incomplete", "infrastructure_failed",
@@ -101,8 +102,14 @@ def validate_record(record: dict) -> list[str]:
         problems.append("unknown audit.outcome")
     if audit.get("integrity") != "verified":
         problems.append("record failed integrity")
-    if audit.get("export_truncated"):
-        problems.append("exporter truncated content")
+    if not isinstance(audit.get("plan_record"), dict):
+        problems.append("audit.plan_record is missing")
+    if not isinstance(audit.get("has_plan_annotation"), bool):
+        problems.append("audit.has_plan_annotation is not a boolean")
+    if not isinstance(audit.get("selection_records"), list):
+        problems.append("audit.selection_records is missing")
+    if audit.get("reasoning_source") not in {"provider", "unavailable"}:
+        problems.append("audit.reasoning_source is invalid")
     policy_problems: list[str] = []
     if "terminal_infrastructure_error" in audit \
             and audit.get("terminal_infrastructure_error"):
@@ -124,6 +131,7 @@ def validate_record(record: dict) -> list[str]:
     result_ids: list[str] = []
     pending: set[str] = set()
     has_final = False
+    truncated_count = 0
     for i, msg in enumerate(messages):
         if not isinstance(msg, dict):
             problems.append(f"message {i} is not an object")
@@ -182,6 +190,32 @@ def validate_record(record: dict) -> list[str]:
             name = msg.get("name")
             if not isinstance(name, str) or name not in tool_names:
                 problems.append(f"message {i} tool result name has no tool")
+            outcome = msg.get("outcome")
+            if outcome not in {"worked", "failed"}:
+                problems.append(f"message {i} tool result has invalid outcome")
+            truncated = msg.get("truncated")
+            original_chars = msg.get("original_chars")
+            dropped_chars = msg.get("dropped_chars")
+            if not isinstance(truncated, bool):
+                problems.append(f"message {i} tool result has no truncated flag")
+            elif truncated:
+                truncated_count += 1
+                if TRUNCATION_MARKER not in str(msg.get("content") or ""):
+                    problems.append(f"message {i} truncated result has no marker")
+                if not isinstance(original_chars, int) or original_chars <= len(str(msg.get("content") or "")):
+                    problems.append(f"message {i} truncated result has bad original_chars")
+                if not isinstance(dropped_chars, int) or dropped_chars <= 0:
+                    problems.append(f"message {i} truncated result has bad dropped_chars")
+                digest = msg.get("original_sha256")
+                if not isinstance(digest, str) or len(digest) != 64:
+                    problems.append(f"message {i} truncated result has no original_sha256")
+            else:
+                if original_chars != len(str(msg.get("content") or "")):
+                    problems.append(f"message {i} original_chars mismatch")
+                if dropped_chars != 0:
+                    problems.append(f"message {i} dropped_chars is not zero")
+                if TRUNCATION_MARKER in str(msg.get("content") or ""):
+                    problems.append(f"message {i} untruncated result has a marker")
         elif role == "user" and i > 0:
             # Additional user turns are permitted only for explicit review
             # tasks; a training record never starts with one after index 0.
@@ -195,6 +229,25 @@ def validate_record(record: dict) -> list[str]:
         problems.append("unanswered tool calls remain")
     if audit.get("ends_with_final_answer") and not has_final:
         problems.append("audit claims final answer but record has none")
+    if audit.get("truncated_tool_results") != truncated_count:
+        problems.append("audit truncated_tool_results count mismatch")
+    if bool(audit.get("export_truncated")) != bool(truncated_count):
+        problems.append("audit export_truncated flag mismatch")
+    plan = audit.get("plan_record")
+    if isinstance(plan, dict):
+        if not isinstance(plan.get("detected"), bool):
+            problems.append("plan_record.detected is not boolean")
+        elif audit.get("has_plan_annotation") != bool(plan.get("detected")):
+            problems.append("has_plan_annotation disagrees with plan_record")
+    selection = audit.get("selection_records")
+    if isinstance(selection, list):
+        if len(selection) != len(call_ids):
+            problems.append("selection_records count differs from tool calls")
+        else:
+            selected_ids = [x.get("tool_call_id") if isinstance(x, dict) else None
+                            for x in selection]
+            if selected_ids != call_ids:
+                problems.append("selection_records do not match call order")
 
     # Policy text checks use the final model-visible stream.
     use = audit.get("use")

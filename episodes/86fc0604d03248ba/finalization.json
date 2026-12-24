@@ -6,7 +6,8 @@
     "kept_rejections": 0,
     "messages": 39,
     "provider_events_removed": 0,
-    "tool_calls": 21
+    "tool_calls": 21,
+    "truncated_tool_results": 2
   },
   "ledger": [
     {
@@ -29,14 +30,14 @@
       "use": "cpt"
     }
   ],
-  "policy_version": "2026-12-22.2",
+  "policy_version": "2026-12-24.1",
   "raw_events": 123,
   "raw_sha256": "0032b34a9008ee78c55778955c1389f917a2df22dbdbc30c089f75662577eec4",
   "raw_tool_calls": 21,
   "records": [
     {
       "attempt_index": 0,
-      "bytes": 103261,
+      "bytes": 68043,
       "messages": 39,
       "outcome": "success",
       "path": "episodes/86fc0604d03248ba/86fc0604d03248ba.attempt-0.record.jsonl",
@@ -46,7 +47,7 @@
         "harness_tmp_blocked"
       ],
       "record_id": "86fc0604d03248ba:attempt-0",
-      "sha256": "1422647017ac6b3f82371e34a3898a5a43dbb7b7141e8797f02dc8e40aa32a99",
+      "sha256": "3f7febde9b243575b653c845cfd75ab39626c29505e8e0f1f4ea76d10731148d",
       "tool_calls": 21,
       "use": "cpt"
     }

@@ -1,0 +1,80 @@
+{
+  "audit_version": 1,
+  "balance": {
+    "max_tool": "bash",
+    "max_tool_share": 0.4322,
+    "no_tool_records": 0,
+    "repo_counts": {
+      "attrs": 23,
+      "cli": 4,
+      "click": 22,
+      "click-45ec183d5a": 3,
+      "libuv": 5,
+      "packaging": 28,
+      "tenacity": 6
+    },
+    "scope": "reported_not_fixed",
+    "tool_counts": {
+      "bash": 1294,
+      "edit": 339,
+      "glob": 4,
+      "grep": 256,
+      "read": 891,
+      "todo_read": 1,
+      "todo_write": 177,
+      "write": 32
+    }
+  },
+  "counts": {
+    "attempts": 108,
+    "episodes": 76,
+    "failed_tool_results": 151,
+    "longest_tool_result_original_chars": 211411,
+    "longest_tool_result_stored_chars": 7993,
+    "messages": 5488,
+    "no_tool_records": 0,
+    "plan_detected": 63,
+    "plan_records": 91,
+    "public_records": 71,
+    "raw_tool_calls": 2994,
+    "reasoning_messages": 224,
+    "reasoning_records": 9,
+    "records": 91,
+    "selection_records": 2994,
+    "tool_calls": 2994,
+    "truncated_tool_results": 170,
+    "worked_tool_results": 2843
+  },
+  "model_labels": {
+    "anonymous_records": 1,
+    "checked": 91
+  },
+  "policy_version": "2026-12-24.1",
+  "problems": [],
+  "repo_counts": {
+    "attrs": 23,
+    "cli": 4,
+    "click": 22,
+    "click-45ec183d5a": 3,
+    "libuv": 5,
+    "packaging": 28,
+    "tenacity": 6
+  },
+  "schema_version": 2,
+  "security": {
+    "public_host_hits": 0,
+    "public_junk_files": 0,
+    "public_secret_hits": 0
+  },
+  "status": "pass",
+  "tool_counts": {
+    "bash": 1294,
+    "edit": 339,
+    "glob": 4,
+    "grep": 256,
+    "read": 891,
+    "todo_read": 1,
+    "todo_write": 177,
+    "write": 32
+  }
+}

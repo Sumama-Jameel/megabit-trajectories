@@ -6,16 +6,74 @@
     "research": 9,
     "sft": 19
   },
-  "clean_tool_calls": 2030,
   "episodes": 76,
+  "failed_tool_results": 151,
   "harness_notices_removed": 9,
   "kept_rejections": 1,
   "kind": "megabit.dataset.counts.v2",
+  "longest_tool_result_original_chars": 211411,
+  "longest_tool_result_stored_chars": 7993,
   "messages": 5488,
+  "model_families": {
+    "codestral-latest": 1,
+    "deepseek-v4.1-flash": 47,
+    "model-8557fbbe0d6a": 1,
+    "stealth/space-bunny-alpha": 42
+  },
+  "multi_call_empty_content_turns": 421,
+  "multi_call_turns": 559,
+  "no_tool_records": 0,
+  "outcomes": {
+    "degenerate": 1,
+    "infrastructure_failed": 3,
+    "policy_breach": 19,
+    "success": 68
+  },
+  "plan_detected": 63,
+  "plan_records": 91,
+  "policy_version": "2026-12-24.1",
+  "pools_detail": {
+    "cpt": 43,
+    "quarantine": 20,
+    "research": 9,
+    "sft": 19
+  },
   "provider_events_removed": 21,
+  "public_host_path_occurrences": 0,
   "public_messages": 4077,
+  "public_secret_occurrences": 0,
   "raw_tool_calls": 2994,
+  "reasoning_messages": 224,
+  "reasoning_records": 9,
   "records": 91,
+  "repo_counts": {
+    "attrs": 23,
+    "cli": 4,
+    "click": 22,
+    "click-45ec183d5a": 3,
+    "libuv": 5,
+    "packaging": 28,
+    "tenacity": 6
+  },
   "schema": 2,
-  "tool_calls": 2994
+  "selection_records": 2994,
+  "tool_aliases_folded": {
+    "execute": 112,
+    "todoread": 1,
+    "todowrite": 75
+  },
+  "tool_calls": 2994,
+  "tool_counts": {
+    "bash": 1294,
+    "edit": 339,
+    "glob": 4,
+    "grep": 256,
+    "read": 891,
+    "todo_read": 1,
+    "todo_write": 177,
+    "write": 32
+  },
+  "tool_output_cap_chars": 8000,
+  "truncated_tool_results": 170,
+  "worked_tool_results": 2843
 }

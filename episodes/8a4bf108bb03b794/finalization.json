@@ -6,7 +6,8 @@
     "kept_rejections": 0,
     "messages": 49,
     "provider_events_removed": 0,
-    "tool_calls": 28
+    "tool_calls": 28,
+    "truncated_tool_results": 5
   },
   "ledger": [
     {
@@ -30,14 +31,14 @@
       "use": "quarantine"
     }
   ],
-  "policy_version": "2026-12-22.2",
+  "policy_version": "2026-12-24.1",
   "raw_events": 168,
   "raw_sha256": "8537ae45f4019e5113cfeb676dccbe9e7f46377e8434895c4fe1286e94a0ff17",
   "raw_tool_calls": 28,
   "records": [
     {
       "attempt_index": 0,
-      "bytes": 195233,
+      "bytes": 113309,
       "messages": 49,
       "outcome": "policy_breach",
       "path": null,
@@ -48,7 +49,7 @@
         "harness_tmp_blocked"
       ],
       "record_id": "8a4bf108bb03b794:attempt-0",
-      "sha256": "c2b61271fc82287589651afa1235523fa007dab195ec316a8073f2603494fe09",
+      "sha256": "daa8fe5915955876897ba92d62123869f79d8a9e80b3572f530a6eab4e7c4c94",
       "tool_calls": 28,
       "use": "quarantine"
     }
