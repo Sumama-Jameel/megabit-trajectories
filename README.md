@@ -57,7 +57,7 @@ print(len(record["messages"]), "messages,", len(record["tools"]), "tools")
 | Raw attempts in ledger | 108 |
 | Exportable records | 91 |
 | Public records (SFT, CPT, research) | 71 |
-| Private quarantine records | 18 |
+| Private quarantine records | 20 |
 | Raw tool calls | 2,994 |
 | Tool calls in records | 2,994 |
 | Messages in records | 5,488 |
