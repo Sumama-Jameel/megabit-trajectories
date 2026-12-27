@@ -1,7 +1,7 @@
 {
-  "count": 43,
+  "count": 44,
   "kind": "megabit.dataset.split.v2",
-  "messages": 2842,
+  "messages": 2960,
   "records": [
     {
       "attempt_index": 0,
@@ -202,6 +202,21 @@
       "record_id": "4c434330ee44b096:attempt-0",
       "sha256": "8021f5e1e0fd15e14bd66f1017cf307019e5279b0fce7ae32aed6a844638142e",
       "tool_calls": 27,
+      "use": "cpt"
+    },
+    {
+      "attempt_index": 0,
+      "bytes": 300582,
+      "messages": 118,
+      "outcome": "success",
+      "path": "episodes/5de73d80b677bbac/5de73d80b677bbac.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_nonexistent_tool"
+      ],
+      "record_id": "5de73d80b677bbac:attempt-0",
+      "sha256": "e3b86b0ea567643bbc50ee75eabd1d09d3392a4367dfa0e25168b4c5199ba98b",
+      "tool_calls": 60,
       "use": "cpt"
     },
     {
@@ -665,5 +680,5 @@
   ],
   "schema": 2,
   "tier": "cpt",
-  "tool_calls": 1570
+  "tool_calls": 1630
 }

@@ -1,0 +1,93 @@
+{
+  "attempts_exported": 2,
+  "attempts_total": 2,
+  "counts": {
+    "harness_notices_removed": 0,
+    "kept_rejections": 0,
+    "messages": 161,
+    "provider_events_removed": 0,
+    "tool_calls": 88,
+    "truncated_tool_results": 8
+  },
+  "ledger": [
+    {
+      "attempt_index": 0,
+      "episode_id": "6bc656c9f6bbb396",
+      "event_end": 6383,
+      "event_start": 0,
+      "exported": true,
+      "harness_notices_removed": 0,
+      "message_count": 50,
+      "outcome": "incomplete",
+      "provider_events_removed": 0,
+      "raw_tool_calls": 29,
+      "reasons": [
+        "model_label_mismatch"
+      ],
+      "record_id": "6bc656c9f6bbb396:attempt-0",
+      "tool_calls": 29,
+      "use": "research"
+    },
+    {
+      "attempt_index": 1,
+      "episode_id": "6bc656c9f6bbb396",
+      "event_end": 13522,
+      "event_start": 6383,
+      "exported": true,
+      "harness_notices_removed": 0,
+      "message_count": 111,
+      "outcome": "success",
+      "provider_events_removed": 0,
+      "raw_tool_calls": 59,
+      "reasons": [
+        "harness_nonexistent_tool",
+        "model_label_mismatch",
+        "not_standalone_attempt"
+      ],
+      "record_id": "6bc656c9f6bbb396:attempt-1",
+      "tool_calls": 59,
+      "use": "research"
+    }
+  ],
+  "policy_version": "2026-12-24.1",
+  "raw_events": 13522,
+  "raw_sha256": "3872708edf8a06f3a5a5cc95a5c000b4d2ce1ff7fdb90a8bad7f31346a521457",
+  "raw_tool_calls": 88,
+  "records": [
+    {
+      "attempt_index": 0,
+      "bytes": 219305,
+      "messages": 50,
+      "outcome": "incomplete",
+      "path": "episodes/6bc656c9f6bbb396/6bc656c9f6bbb396.attempt-0.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "model_label_mismatch"
+      ],
+      "record_id": "6bc656c9f6bbb396:attempt-0",
+      "sha256": "63cfb4ce8baffba3b68415da4a12770b95d47e56b0044bdf64461c74203b0fab",
+      "tool_calls": 29,
+      "use": "research"
+    },
+    {
+      "attempt_index": 1,
+      "bytes": 294400,
+      "messages": 111,
+      "outcome": "success",
+      "path": "episodes/6bc656c9f6bbb396/6bc656c9f6bbb396.attempt-1.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_nonexistent_tool",
+        "model_label_mismatch",
+        "not_standalone_attempt"
+      ],
+      "record_id": "6bc656c9f6bbb396:attempt-1",
+      "sha256": "de172dac9b0daf173eaffbf98d270861135f54d2da44d358a956e4d89f3dead0",
+      "tool_calls": 59,
+      "use": "research"
+    }
+  ],
+  "schema": "megabit.dataset.v2",
+  "schema_version": 2,
+  "task_id": "6bc656c9f6bbb396"
+}

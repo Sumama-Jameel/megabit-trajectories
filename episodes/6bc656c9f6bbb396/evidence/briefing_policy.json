@@ -1,0 +1,10 @@
+{
+ "briefing_file": "briefing.md",
+ "briefing_sha256": "1db05b92fb24a8605c1a192f291ba70c4543497420880fb84f6b47edf4dd380d",
+ "git_guidance": "correct",
+ "policy_version": "2026-11-19",
+ "schema": 1,
+ "sft_eligible": true,
+ "source": "historical_annotation",
+ "template_version": "v1"
+}

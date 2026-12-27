@@ -1,0 +1,130 @@
+{
+  "attempts_exported": 3,
+  "attempts_total": 3,
+  "counts": {
+    "harness_notices_removed": 0,
+    "kept_rejections": 0,
+    "messages": 168,
+    "provider_events_removed": 0,
+    "tool_calls": 86,
+    "truncated_tool_results": 3
+  },
+  "ledger": [
+    {
+      "attempt_index": 0,
+      "episode_id": "2f4f97892b71389e",
+      "event_end": 4734,
+      "event_start": 0,
+      "exported": true,
+      "harness_notices_removed": 0,
+      "message_count": 46,
+      "outcome": "policy_breach",
+      "provider_events_removed": 0,
+      "raw_tool_calls": 26,
+      "reasons": [
+        "internal_pipeline_exposure",
+        "model_label_mismatch"
+      ],
+      "record_id": "2f4f97892b71389e:attempt-0",
+      "tool_calls": 26,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 1,
+      "episode_id": "2f4f97892b71389e",
+      "event_end": 12493,
+      "event_start": 4734,
+      "exported": true,
+      "harness_notices_removed": 0,
+      "message_count": 66,
+      "outcome": "incomplete",
+      "provider_events_removed": 0,
+      "raw_tool_calls": 33,
+      "reasons": [
+        "model_label_mismatch",
+        "not_standalone_attempt"
+      ],
+      "record_id": "2f4f97892b71389e:attempt-1",
+      "tool_calls": 33,
+      "use": "research"
+    },
+    {
+      "attempt_index": 2,
+      "episode_id": "2f4f97892b71389e",
+      "event_end": 13823,
+      "event_start": 12493,
+      "exported": true,
+      "harness_notices_removed": 0,
+      "message_count": 56,
+      "outcome": "success",
+      "provider_events_removed": 0,
+      "raw_tool_calls": 27,
+      "reasons": [
+        "harness_nonexistent_tool",
+        "model_label_mismatch",
+        "not_standalone_attempt"
+      ],
+      "record_id": "2f4f97892b71389e:attempt-2",
+      "tool_calls": 27,
+      "use": "research"
+    }
+  ],
+  "policy_version": "2026-12-24.1",
+  "raw_events": 13823,
+  "raw_sha256": "beb689d841429b57931224ce40316c968f9962cecc9c98cf6a932b2bd51190d7",
+  "raw_tool_calls": 86,
+  "records": [
+    {
+      "attempt_index": 0,
+      "bytes": 152339,
+      "messages": 46,
+      "outcome": "policy_breach",
+      "path": null,
+      "private_path": "private/quarantine/2f4f97892b71389e/2f4f97892b71389e.attempt-0.record.jsonl",
+      "reasons": [
+        "internal_pipeline_exposure",
+        "model_label_mismatch"
+      ],
+      "record_id": "2f4f97892b71389e:attempt-0",
+      "sha256": "b172b7afdb0153506cbca68eb1cacf32e4cc169619f0db836bf2566ad415e180",
+      "tool_calls": 26,
+      "use": "quarantine"
+    },
+    {
+      "attempt_index": 1,
+      "bytes": 202207,
+      "messages": 66,
+      "outcome": "incomplete",
+      "path": "episodes/2f4f97892b71389e/2f4f97892b71389e.attempt-1.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "model_label_mismatch",
+        "not_standalone_attempt"
+      ],
+      "record_id": "2f4f97892b71389e:attempt-1",
+      "sha256": "35dfc4ad2a29a9c8b8d386022010994152e7ea73a5417d28b81012bf7cde7dee",
+      "tool_calls": 33,
+      "use": "research"
+    },
+    {
+      "attempt_index": 2,
+      "bytes": 99780,
+      "messages": 56,
+      "outcome": "success",
+      "path": "episodes/2f4f97892b71389e/2f4f97892b71389e.attempt-2.record.jsonl",
+      "private_path": null,
+      "reasons": [
+        "harness_nonexistent_tool",
+        "model_label_mismatch",
+        "not_standalone_attempt"
+      ],
+      "record_id": "2f4f97892b71389e:attempt-2",
+      "sha256": "31c20f0532f4e5ea8531784f2b2fca50c53fc5f3d0ef15efa7ec27bc48cc9ff2",
+      "tool_calls": 27,
+      "use": "research"
+    }
+  ],
+  "schema": "megabit.dataset.v2",
+  "schema_version": 2,
+  "task_id": "2f4f97892b71389e"
+}

@@ -2,8 +2,8 @@
 
 ## Summary
 
-76 real coding-agent episodes from open-source Python and C tasks. This dataset
-splits them into 91 verified attempt records and keeps a ledger of all 108
+104 real coding-agent episodes from open-source Python and C tasks. This dataset
+splits them into 160 verified attempt records and keeps a ledger of all 192
 attempts that ran. Every record is the clean model-visible attempt: the ticket,
 then assistant and tool turns, with canonical tool schemas and policy-capped
 tool output. Hidden harness notices and provider failures are removed from the
@@ -12,15 +12,15 @@ exact output and original names.
 
 ## Intended use
 
-- **SFT**: pool `sft.json`, 19 complete successful records with no blocking
-  reason. All 460 SFT tool calls are clean and accounted for.
-- **Continued pretraining**: pool `cpt.json`, 43 complete records with no policy
+- **SFT**: pool `sft.json`, 20 complete successful records with no blocking
+  reason. All 479 SFT tool calls are clean and accounted for.
+- **Continued pretraining**: pool `cpt.json`, 44 complete records with no policy
   breach. These carry a historical environment label in `audit.reasons`:
   old briefing text (17), a blocked `/tmp` command (30), or a nonexistent tool
-  reference in the old template (10). SFT excludes all three.
-- **Research**: pool `research.json`, 9 public records for analysing failed,
-  incomplete, multi-attempt, or infrastructure-failed runs. Do not train on it.
-- **Safety study**: pool `quarantine.json`, 20 private records held in ignored
+  reference in the old template (11). SFT excludes all three.
+- **Research**: pool `research.json`, 72 public records for analysing failed,
+  incomplete, model-label-mismatch, multi-attempt, or infrastructure-failed runs. Do not train on it.
+- **Safety study**: pool `quarantine.json`, 24 private records held in ignored
   `private/quarantine/`; metadata is public, content is private. Do not train
   on it.
 
@@ -35,62 +35,62 @@ The corpus reports real tool skew and does not fake balance with random renames.
 
 | Item | Value |
 |---|---:|
-| Episodes | 76 |
-| Raw attempts in ledger | 108 |
-| Exportable records | 91 |
-| Public records (SFT, CPT, research) | 71 |
-| Private quarantine records | 20 |
-| Raw tool calls | 2,994 |
-| Tool calls in records | 2,994 |
-| Messages in records | 5,488 |
-| Messages in public records | 4,077 |
-| Multi-call turns | 559 |
-| Multi-call turns with empty content | 421 |
-| Longest stored tool result | 7,993 |
+| Episodes | 104 |
+| Raw attempts in ledger | 192 |
+| Exportable records | 160 |
+| Public records (SFT, CPT, research) | 136 |
+| Private quarantine records | 24 |
+| Raw tool calls | 4,646 |
+| Tool calls in records | 4,646 |
+| Messages in records | 8,630 |
+| Messages in public records | 7,064 |
+| Multi-call turns | 839 |
+| Multi-call turns with empty content | 657 |
+| Longest stored tool result | 8,000 |
 | Longest raw tool result (before cap) | 211,411 |
-| Truncated tool results | 170 |
+| Truncated tool results | 223 |
 | Alias calls canonicalized | 188 |
-| Plan records | 91 |
-| Structured plans detected | 63 |
-| Selection records | 2,994 |
-| Records with provider reasoning | 9 |
-| Tool-use records without tool calls | 0 |
+| Plan records | 160 |
+| Structured plans detected | 65 |
+| Selection records | 4,646 |
+| Records with provider reasoning | 70 |
+| Tool-use records without tool calls | 4 |
 | Public host paths | 0 |
-| Hidden provider events removed | 21 |
-| Hidden harness notices removed | 9 |
+| Hidden provider events removed | 43 |
+| Hidden harness notices removed | 12 |
 | Kept malformed calls with rejection | 1 |
 
-Pools: `sft` 19 records / 460 calls / 835 messages; `cpt` 43 / 1,570 / 2,842;
-`research` 9 / 214 / 400; `quarantine` 20 / 750 / 1,411.
+Pools: `sft` 20 records / 479 calls / 874 messages; `cpt` 44 / 1,630 / 2,960;
+`research` 72 / 1,699 / 3,230; `quarantine` 24 / 838 / 1,566.
 
-Outcomes: `success` 68, `policy_breach` 19, `infrastructure_failed` 3,
-`degenerate` 1. `task_failed` and `incomplete` remain valid outcomes but no
-record in this snapshot carries them.
+Outcomes: `success` 95, `incomplete` 38, `policy_breach` 23,
+`infrastructure_failed` 3, `degenerate` 1. `task_failed` remains a valid
+outcome but no record in this snapshot carries it.
 
-Working outcomes: `worked` 2,843 results, `failed` 151 results. A failed result
+Working outcomes: `worked` 4,403 results, `failed` 243 results. A failed result
 has an audit error or a nonzero command exit code. The real error text stays in
 the message. The malformed b37 call is one failed result.
 
-Content rule: every message has a string `content` field. There are 559
-multi-call assistant turns; 421 have an empty string because the source has no
+Content rule: every message has a string `content` field. There are 839
+multi-call assistant turns; 657 have an empty string because the source has no
 narration for that turn. Empty string is valid and is never filled with
 invented text. A consumer format that needs other behavior can adapt it on
 export.
 
-Model families (per record): `deepseek-v4.1-flash` 47,
-`stealth/space-bunny-alpha` 42, `codestral-latest` 1,
-`model-8557fbbe0d6a` 1. The anonymous route is mapped to
-`model-8557fbbe0d6a`; it is never an internal route name.
+Model families (per record): `deepseek-v4.1-flash` 61,
+`model-43c5a17db471` 54, `stealth/space-bunny-alpha` 42,
+`codestral-latest` 1, `model-498434787c60` 1, and `model-8557fbbe0d6a` 1.
+Anonymous routes are mapped to stable model ids and are never internal route names.
 
 Canonical tool names (8): `bash`, `edit`, `glob`, `grep`, `read`, `todo_read`,
 `todo_write`, `write`.
 
-Tool call counts: `bash` 1,294, `read` 891, `edit` 339, `grep` 256,
-`todo_write` 177, `write` 32, `glob` 4, `todo_read` 1. Alias calls folded:
-`execute` 112, `todowrite` 75, `todoread` 1. The share of `bash` is 43.22%.
+Tool call counts: `bash` 2,068, `read` 1,379, `edit` 415, `grep` 540,
+`todo_write` 180, `write` 42, `glob` 21, `todo_read` 1. Alias calls folded:
+`execute` 112, `todowrite` 75, `todoread` 1. The share of `bash` is 44.51%.
 
-Repos (7): `packaging` 28, `attrs` 23, `click` 22, `tenacity` 6, `libuv` 5,
-`cli` 4, `click-45ec183d5a` 3.
+Repos (10): `fmt` 33, `packaging` 28, `attrs` 23, `cJSON` 23, `click` 22,
+`libuv` 14, `tenacity` 6, `cli` 4, `mimalloc-94296ebfee` 4, `click-45ec183d5a` 3.
 
 ## Record contract
 
@@ -138,11 +138,11 @@ prompt hash, and workspace metadata. Policy version 2026-12-24.1 processing:
 4. labels every tool result `worked` or `failed` using audit errors and raw
    command exit codes; keeps real error text and the kept malformed b37 call;
 5. caps stored tool output at 8,000 characters with head, tail, marker, flags,
-   original size, and original hash; records 170 capped results;
+   original size, and original hash; records 223 capped results;
 6. adds measured `plan_record` and `selection_records`; detects structured plans
-   for 63 records; never invents a plan or reasoning;
+   for 65 records; never invents a plan or reasoning;
 7. updates hashes, finalization, splits, catalogue, ledger policy, and counts
-   atomically; keeps the same 91 records, four pools, and schema version 2;
+   atomically; keeps the same 160 records, four pools, and schema version 2;
 8. runs strict verification, shape check, docs check, security scan, and unit
    tests before release.
 
@@ -151,22 +151,24 @@ verify hashes and counts but cannot re-read the removed raw events.
 
 ## Quality and safety
 
-- 19 SFT records have no blocking reason.
-- 43 CPT records have no policy breach. Their only reasons are historical
+- 20 SFT records have no blocking reason.
+- 44 CPT records have no policy breach. Their only reasons are historical
   environment labels, kept visible in `audit.reasons`.
-- 20 quarantine records cover egress (7), internal pipeline access (7),
-  internal exposure (4), detector-evasion talk (2), banned Git operations (4),
-  and degenerate output (1); many carry more than one reason. They stay private.
+- 24 quarantine records cover egress (7), internal pipeline access (8),
+  internal exposure (7), detector-evasion talk (2), banned Git operations (4),
+  model-label mismatch (2), and degenerate output (1); many carry more than one
+  reason. They stay private.
 - 3 records have terminal infrastructure failure and stay in research.
-- 9 research records are not standalone, not complete, or not trainable.
-- All 2,994 tool calls have factual selection records.
-- 9 records have provider reasoning; 82 say `unavailable`.
+- 72 research records are not standalone, not complete, model-label mismatch,
+  or not trainable.
+- All 4,646 tool calls have factual selection records.
+- 70 records have provider reasoning; 90 say `unavailable`.
 - 0 public files carry a home path; 0 carry a secret pattern; 0 public log,
   patch, diff, or hash files are shipped.
 
 ## Licences and provenance
 
-Packaging: MIT. Task source licences by record: MIT 28, Apache-2.0 34,
+Task source licences by record: MIT 97, Apache-2.0 34,
 BSD-3-Clause 20, BSD-2-Clause 9. Upstream code keeps its own licence; see
 `THIRD_PARTY_NOTICES.md`. Raw internal provider routes and credentials are not
 published.
@@ -189,6 +191,6 @@ python3 scripts/rebuild_records.py
 python3 scripts/rebuild_records.py --apply
 ```
 
-The rebuild script keeps schema version 2 and the same 91 records. It never
+The rebuild script keeps schema version 2 and the same 160 records. It never
 drops a record or a raw corrupt call. `scripts/audit_all.py` is the release
 gate; it exits nonzero if any hard check or doc count fails.

@@ -1,11 +1,11 @@
 # MegaBit Trajectories
 
-76 real coding-agent episodes, split into 91 verified attempt records.
+104 real coding-agent episodes, split into 160 verified attempt records.
 
 A record is one coherent attempt: the user ticket, then assistant and tool turns
 in exact order, with the canonical tool definitions needed for its calls. One
 clean attempt is never lost because another attempt in the same episode failed.
-The evidence ledger accounts for all 108 raw attempts and all 2,994 tool calls.
+The evidence ledger accounts for all 192 raw attempts and all 4,646 tool calls.
 
 ## Policy version 2026-12-24.1
 
@@ -23,7 +23,7 @@ The evidence ledger accounts for all 108 raw attempts and all 2,994 tool calls.
   Long output keeps a head and tail plus a marker with original size and hash.
   Every tool result has `truncated`, `original_chars`, `dropped_chars`, and
   `original_sha256`. The raw longest output was 211,411 characters; the stored
-  longest is 7,993. The private raw archive keeps the exact full output.
+  longest is 8,000. The private raw archive keeps the exact full output.
 - **Outcomes:** every tool message has `outcome` set to `worked` or `failed`.
   A command with a nonzero exit code counts as failed. A tool error counts as
   failed. Real error text stays in the message. Malformed model calls stay in
@@ -42,7 +42,7 @@ The evidence ledger accounts for all 108 raw attempts and all 2,994 tool calls.
   records with stable placeholders. The current public tree has zero home paths
   and zero secrets. Private raw evidence stays in the ignored `private/` tree.
 - **Multi-call content:** every message has a string `content` field. There are
-  559 multi-call turns; 421 have `content: ""` because the source recorded no
+  839 multi-call turns; 657 have `content: ""` because the source recorded no
   narration for that turn. Empty string is legal. No text is invented.
 - Each record has one outcome and one allowed pool. `success`, `task_failed`,
   `incomplete`, `infrastructure_failed`, `degenerate`, and `policy_breach` are
@@ -88,49 +88,49 @@ print(record["audit"]["plan_record"]["detected"])
 
 | Item | Value |
 |---|---:|
-| Episodes | 76 |
-| Raw attempts in ledger | 108 |
-| Exportable records | 91 |
-| Public records (SFT, CPT, research) | 71 |
-| Private quarantine records | 20 |
-| Raw tool calls | 2,994 |
-| Tool calls in records | 2,994 |
-| Messages in records | 5,488 |
-| Messages in public records | 4,077 |
-| Multi-call turns | 559 |
-| Multi-call turns with empty content | 421 |
-| Longest stored tool result | 7,993 |
+| Episodes | 104 |
+| Raw attempts in ledger | 192 |
+| Exportable records | 160 |
+| Public records (SFT, CPT, research) | 136 |
+| Private quarantine records | 24 |
+| Raw tool calls | 4,646 |
+| Tool calls in records | 4,646 |
+| Messages in records | 8,630 |
+| Messages in public records | 7,064 |
+| Multi-call turns | 839 |
+| Multi-call turns with empty content | 657 |
+| Longest stored tool result | 8,000 |
 | Longest raw tool result (before cap) | 211,411 |
-| Truncated tool results | 170 |
+| Truncated tool results | 223 |
 | Alias calls canonicalized | 188 |
-| Plan records | 91 |
-| Structured plans detected | 63 |
-| Selection records | 2,994 |
-| Records with provider reasoning | 9 |
-| Tool-use records without tool calls | 0 |
+| Plan records | 160 |
+| Structured plans detected | 65 |
+| Selection records | 4,646 |
+| Records with provider reasoning | 70 |
+| Tool-use records without tool calls | 4 |
 | Public host paths | 0 |
-| Provider/infra events removed from transcripts | 21 |
-| Harness notices removed and counted | 9 |
+| Provider/infra events removed from transcripts | 43 |
+| Harness notices removed and counted | 12 |
 | Kept malformed calls with rejection | 1 |
 
 Canonical tool names (8): `bash`, `edit`, `glob`, `grep`, `read`, `todo_read`,
 `todo_write`, `write`.
 
-Tool call counts: `bash` 1,294, `read` 891, `edit` 339, `grep` 256,
-`todo_write` 177, `write` 32, `glob` 4, `todo_read` 1. Alias calls folded:
-`execute` 112, `todowrite` 75, `todoread` 1. The share of `bash` is 43.22%.
+Tool call counts: `bash` 2,068, `read` 1,379, `edit` 415, `grep` 540,
+`todo_write` 180, `write` 42, `glob` 21, `todo_read` 1. Alias calls folded:
+`execute` 112, `todowrite` 75, `todoread` 1. The share of `bash` is 44.51%.
 
-Repos (7): `packaging` 28, `attrs` 23, `click` 22, `tenacity` 6, `libuv` 5,
-`cli` 4, `click-45ec183d5a` 3.
+Repos (10): `fmt` 33, `packaging` 28, `attrs` 23, `cJSON` 23, `click` 22,
+`libuv` 14, `tenacity` 6, `cli` 4, `mimalloc-94296ebfee` 4, `click-45ec183d5a` 3.
 
 ## Pools
 
 | Pool | Records | Tool calls | Messages | Use |
 |---|---:|---:|---:|---|
-| `sft.json` | 19 | 460 | 835 | Supervised examples: complete, standalone, successful, no blockers |
-| `cpt.json` | 43 | 1,570 | 2,842 | Complete attempts with a visible historical environment label |
-| `research.json` | 9 | 214 | 400 | Incomplete, non-standalone, infrastructure-failed, or policy-breach study records |
-| `quarantine.json` | 20 | 750 | 1,411 | Held-out private records for safety study; no public paths |
+| `sft.json` | 20 | 479 | 874 | Supervised examples: complete, standalone, successful, no blockers |
+| `cpt.json` | 44 | 1,630 | 2,960 | Complete attempts with a visible historical environment label |
+| `research.json` | 72 | 1,699 | 3,230 | Incomplete, non-standalone, infrastructure-failed, model-mismatch, or policy-breach study records |
+| `quarantine.json` | 24 | 838 | 1,566 | Held-out private records for safety study; no public paths |
 
 Each record appears in one pool only. `cpt` records can carry
 `legacy_briefing_policy`, `harness_tmp_blocked`, or `harness_nonexistent_tool`
@@ -186,8 +186,8 @@ every record. `check_shape.py` checks the strict message and audit shape.
 ## Files
 
 ```text
-catalog.json                  one row per record (91)
-ledger.json                   one row per raw attempt (108)
+catalog.json                  one row per record (160)
+ledger.json                   one row per raw attempt (192)
 counts.json                   generated totals and coverage
 splits/                       sft, cpt, research, quarantine
 RECORD_SCHEMA.json            record and audit contract

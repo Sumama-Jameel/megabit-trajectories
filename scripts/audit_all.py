@@ -27,8 +27,12 @@ from dataset_policy import (  # noqa: E402
 )
 from docs_check import check_docs  # noqa: E402
 from record_contract import (  # noqa: E402
+    LEGACY_MODEL_EXCEPTIONS,
     POLICY_VERSION,
     TRUNCATION_MARKER,
+    public_model_family,
+    raw_payload_events,
+    served_model_families,
     validate_record,
 )
 from verify import verify_corpus  # noqa: E402
@@ -142,6 +146,8 @@ def audit_corpus(root: Path, policy_path: str | None = None) -> dict[str, Any]:
     raw_event_cache: dict[str, list[dict]] = {}
     model_labels_checked = 0
     anonymous_model_labels = 0
+    legacy_model_exceptions: list[str] = []
+    model_mismatches: list[dict[str, Any]] = []
     rows = load_splits(root)
     for pool, row in rows:
         rid = str(row.get("record_id") or "")
@@ -270,32 +276,91 @@ def audit_corpus(root: Path, policy_path: str | None = None) -> dict[str, Any]:
                 source = rec.get("source") or {}
                 start = int(source.get("event_start", 0))
                 end = int(source.get("event_end", len(events)))
+                try:
+                    payload_events = raw_payload_events(events)
+                except ValueError as exc:
+                    problems.append(f"{rid}: {exc}")
+                    payload_events = []
+                event_families = served_model_families(
+                    payload_events[start:end])
                 header_model = (events[0].get("model")
                                 if events[0].get("type") == "episode_header"
                                 else None)
-                expected_family = model_family_from_header(header_model)
+                header_family = (public_model_family(header_model)
+                                 if header_model else "")
                 prov_family = str(prov.get("model_family") or "")
+                audit_families = list(audit.get("model_families") or [])
+                reasons = set(audit.get("reasons") or [])
+                mismatch_reason = "model_label_mismatch" in reasons
+                use = str(audit.get("use") or pool)
+                raw_sha = str(source.get("raw_sha256") or "")
+                legacy = LEGACY_MODEL_EXCEPTIONS.get(rid)
+                legacy_ok = bool(
+                    legacy and legacy.get("raw_sha256") == raw_sha
+                    and use in {"research", "quarantine"})
+                if legacy_ok:
+                    legacy_model_exceptions.append(rid)
                 anonymous = prov_family.startswith("model-") and len(prov_family) == 18
                 if anonymous:
                     anonymous_model_labels += 1
-                elif expected_family and prov_family != expected_family:
-                    problems.append(
-                        f"{rid}: provenance model_family differs from raw header")
-                audit_families = audit.get("model_families") or []
-                if audit_families != ([prov_family] if prov_family else []):
-                    problems.append(f"{rid}: audit.model_families differs from provenance")
-                event_families = {
-                    model_family_from_event(event.get("model"), expected_family)
-                    for event in events[start:end]
-                    if event.get("type") in {"text", "reasoning", "tool_call", "tool_result"}
-                    and event.get("model")
-                }
-                if not anonymous and expected_family:
-                    unexpected = event_families - {expected_family}
-                    if unexpected:
+                if event_families:
+                    expected_family = (event_families[0]
+                                       if len(event_families) == 1
+                                       else "mixed")
+                    if prov_family != expected_family and not legacy_ok:
                         problems.append(
-                            f"{rid}: raw event model differs from header: "
-                            f"{sorted(unexpected)}")
+                            f"{rid}: provenance model_family differs from "
+                            f"served event evidence: {event_families}")
+                    if audit_families != event_families and not legacy_ok:
+                        problems.append(
+                            f"{rid}: audit.model_families differs from "
+                            "served event evidence")
+                elif audit_families != ([prov_family] if prov_family else []):
+                    problems.append(
+                        f"{rid}: audit.model_families differs from provenance")
+
+                header_disagrees = bool(
+                    header_family and event_families
+                    and header_family not in event_families)
+                if header_disagrees and not legacy_ok:
+                    if not mismatch_reason:
+                        problems.append(
+                            f"{rid}: model label evidence disagrees but "
+                            "model_label_mismatch is not recorded")
+                    elif use in {"sft", "cpt"}:
+                        problems.append(
+                            f"{rid}: training record carries "
+                            "model_label_mismatch")
+                    elif not event_families:
+                        problems.append(
+                            f"{rid}: model_label_mismatch has no served-event "
+                            "evidence")
+                    if mismatch_reason:
+                        model_mismatches.append({
+                            "record_id": rid,
+                            "use": use,
+                            "event_families": event_families,
+                            "header_family": header_family,
+                            "allowed": use in {"research", "quarantine"}
+                            and bool(event_families),
+                        })
+                elif mismatch_reason:
+                    if use in {"sft", "cpt"}:
+                        problems.append(
+                            f"{rid}: training record carries "
+                            "model_label_mismatch")
+                    elif not event_families:
+                        problems.append(
+                            f"{rid}: model_label_mismatch has no served-event "
+                            "evidence")
+                    model_mismatches.append({
+                        "record_id": rid,
+                        "use": use,
+                        "event_families": event_families,
+                        "header_family": header_family,
+                        "allowed": use in {"research", "quarantine"}
+                        and bool(event_families),
+                    })
         for msg in messages:
             if msg.get("role") == "assistant":
                 for call in msg.get("tool_calls") or []:
@@ -497,8 +562,12 @@ def audit_corpus(root: Path, policy_path: str | None = None) -> dict[str, Any]:
         "security": {"public_host_hits": host_hits,
                      "public_secret_hits": secret_hits,
                      "public_junk_files": len(junk_files)},
-        "model_labels": {"checked": model_labels_checked,
-                         "anonymous_records": anonymous_model_labels},
+        "model_labels": {
+            "checked": model_labels_checked,
+            "anonymous_records": anonymous_model_labels,
+            "legacy_exceptions": sorted(legacy_model_exceptions),
+            "mismatches": model_mismatches,
+        },
         "tool_counts": dict(sorted(tool_counts.items())),
         "repo_counts": dict(sorted(repo_counts.items())),
     }

@@ -1,29 +1,46 @@
 {
   "audit_fields": [
-    "integrity",
-    "outcome",
-    "use",
-    "reasons",
-    "standalone",
-    "tests_passed",
     "ends_with_final_answer",
-    "tool_calls",
-    "provider_events_removed",
-    "harness_notices_removed",
-    "kept_rejections",
-    "tool_results",
-    "tool_aliases_applied",
-    "plan_record",
-    "has_plan_annotation",
-    "selection_records",
-    "reasoning_source",
-    "reasoning_messages",
-    "reasoning_chars",
-    "truncated_tool_results",
     "export_truncated",
-    "worked_tool_results",
-    "failed_tool_results"
+    "failed_tool_results",
+    "flattened_done_suppressed",
+    "harness_notice_chars",
+    "harness_notices_removed",
+    "has_plan_annotation",
+    "integrity",
+    "integrity_problems",
+    "kept_rejections",
+    "message_count",
+    "model_families",
+    "multi_call_empty_content_turns",
+    "multi_call_turns",
+    "outcome",
+    "plan_record",
+    "provider_events_removed",
+    "raw_tool_calls_attempt",
+    "raw_tool_calls_episode",
+    "raw_tool_calls_total",
+    "reasoning_chars",
+    "reasoning_messages",
+    "reasoning_source",
+    "reasons",
+    "selection_records",
+    "standalone",
+    "terminal_infrastructure_error",
+    "tests_passed",
+    "tool_aliases_applied",
+    "tool_calls",
+    "tool_results",
+    "truncated_tool_results",
+    "use",
+    "worked_tool_results"
   ],
+  "legacy_model_exceptions": {
+    "af82dfea5bc30ba5:attempt-5": {
+      "raw_sha256": "9896fa548886bff7ad99a361e254c9f9f53b738ee06df34486be84190c29943a",
+      "reason": "published baseline anonymous model label predates event-derived labels"
+    }
+  },
   "message_rules": [
     "first message is the user ticket",
     "no system message is inserted",
@@ -38,6 +55,43 @@
     "public home paths and secret patterns are scrubbed to stable placeholders",
     "hidden harness notices and provider errors are not messages"
   ],
+  "message_fields": {
+    "assistant": [
+      "content",
+      "reasoning_content",
+      "role",
+      "tool_calls"
+    ],
+    "tool": [
+      "content",
+      "dropped_chars",
+      "name",
+      "original_chars",
+      "original_sha256",
+      "outcome",
+      "role",
+      "tool_call_id",
+      "truncated"
+    ],
+    "user": [
+      "content",
+      "role"
+    ]
+  },
+  "model_families": [
+    [
+      "deepseek",
+      "deepseek-v4.1-flash"
+    ],
+    [
+      "space-bunny-alpha",
+      "stealth/space-bunny-alpha"
+    ],
+    [
+      "codestral",
+      "codestral-latest"
+    ]
+  ],
   "policy_version": "2026-12-24.1",
   "pools": [
     "sft",
@@ -45,7 +99,60 @@
     "research",
     "quarantine"
   ],
+  "provenance_fields": [
+    "base_commit",
+    "license_spdx",
+    "model_family",
+    "repo_name",
+    "repo_url",
+    "target_commit",
+    "task_fingerprint"
+  ],
   "record_id_format": "<episode_id>:attempt-<index>",
   "schema": "megabit.dataset.v2",
-  "schema_version": 2
+  "schema_version": 2,
+  "source_fields": [
+    "event_end",
+    "event_start",
+    "raw_event_total",
+    "raw_sha256",
+    "ticket_sha256"
+  ],
+  "tool_fields": [
+    "function",
+    "type"
+  ],
+  "tool_function_fields": [
+    "description",
+    "name",
+    "parameters"
+  ],
+  "tool_result_fields": [
+    "dropped_chars",
+    "duration_ms",
+    "error",
+    "error_detail",
+    "exit_code",
+    "name",
+    "original_chars",
+    "outcome",
+    "output_chars",
+    "output_sha256",
+    "raw_output_sha256",
+    "stored_chars",
+    "tool_call_id",
+    "truncated"
+  ],
+  "top_level_fields": [
+    "attempt_index",
+    "audit",
+    "episode_id",
+    "id",
+    "messages",
+    "policy_version",
+    "provenance",
+    "schema_version",
+    "source",
+    "tools"
+  ]
 }

@@ -42,7 +42,12 @@ from dataset_policy import (  # noqa: E402
     sha256_text,
     truncate_tool_output,
 )
-from record_contract import POLICY_VERSION, validate_record  # noqa: E402
+from record_contract import (  # noqa: E402
+    POLICY_VERSION,
+    project_public_record,
+    raw_payload_events,
+    validate_record,
+)
 
 
 class PolicyError(RuntimeError):
@@ -90,7 +95,11 @@ def load_raw_results(root: Path, record: dict) -> dict[str, dict]:
     if not raw_path.is_file():
         return {}
     lines = raw_path.read_text(encoding="utf-8").split("\n")
-    events = [json.loads(line) for line in lines if line.strip()]
+    wrapped = [json.loads(line) for line in lines if line.strip()]
+    try:
+        events = raw_payload_events(wrapped)
+    except ValueError as exc:
+        raise PolicyError(f"{record.get('id')}: {exc}") from exc
     source = record.get("source") or {}
     start = int(source.get("event_start", 0))
     end = int(source.get("event_end", len(events)))
@@ -441,6 +450,7 @@ def process_record(record: dict, policy: dict,
     record["policy_version"] = POLICY_VERSION
     if record.get("schema_version") != 2:
         raise PolicyError(f"{record.get('id')}: schema_version is not 2")
+    record = project_public_record(record)
     problems = validate_record(record)
     if problems:
         raise PolicyError(f"{record.get('id')}: " + "; ".join(problems[:8]))
@@ -520,6 +530,9 @@ def build_counts(root: Path, records: list[dict], row_updates: dict[str, dict],
     model_families: Counter[str] = Counter()
     pools: Counter[str] = Counter()
     messages = 0
+    public_messages = 0
+    kept_rejections = 0
+    episodes: set[str] = set()
     calls = 0
     truncated = 0
     failed = 0
@@ -540,7 +553,12 @@ def build_counts(root: Path, records: list[dict], row_updates: dict[str, dict],
         audit = rec.get("audit") or {}
         pools[str(audit.get("use"))] += 1
         outcomes[str(audit.get("outcome"))] += 1
-        messages += len(rec.get("messages") or [])
+        episodes.add(str(rec.get("episode_id") or ""))
+        rec_messages = len(rec.get("messages") or [])
+        messages += rec_messages
+        if audit.get("use") != "quarantine":
+            public_messages += rec_messages
+        kept_rejections += int(audit.get("kept_rejections", 0))
         rec_calls = 0
         for msg in rec.get("messages") or []:
             for c in msg.get("tool_calls") or []:
@@ -577,9 +595,21 @@ def build_counts(root: Path, records: list[dict], row_updates: dict[str, dict],
         multi_call_turns += int(audit.get("multi_call_turns", 0))
         multi_call_empty += int(audit.get("multi_call_empty_content_turns", 0))
 
+    ledger = json.loads((root / "ledger.json").read_text(encoding="utf-8"))
+    ledger_attempts = ledger.get("attempts") or []
+    ledger_totals = ledger.get("totals") or {}
     counts = dict(old)
     counts.pop("clean_tool_calls", None)
     counts.update({
+        "episodes": len(episodes),
+        "attempts": len(ledger_attempts),
+        "raw_tool_calls": int(ledger_totals.get("raw_tool_calls", 0)),
+        "public_messages": public_messages,
+        "provider_events_removed": sum(
+            int(a.get("provider_events_removed", 0)) for a in ledger_attempts),
+        "harness_notices_removed": sum(
+            int(a.get("harness_notices_removed", 0)) for a in ledger_attempts),
+        "kept_rejections": kept_rejections,
         "policy_version": POLICY_VERSION,
         "pools_detail": {p: pools.get(p, 0) for p in
                          ("sft", "cpt", "research", "quarantine")},
@@ -634,6 +664,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     new_records: list[dict] = []
     record_bytes: dict[str, bytes] = {}
+    changed_records = 0
     row_updates: dict[str, dict] = {}
     totals: Counter[str] = Counter()
     per_record: list[dict] = []
@@ -641,6 +672,8 @@ def main(argv: list[str] | None = None) -> int:
         raw_results = load_raw_results(root, rec)
         new_rec, stats = process_record(rec, policy, raw_results)
         raw = dump_record(new_rec)
+        if raw != path.read_bytes():
+            changed_records += 1
         new_records.append(new_rec)
         record_bytes[new_rec["id"]] = raw
         updated = copy.deepcopy(row)
@@ -683,8 +716,7 @@ def main(argv: list[str] | None = None) -> int:
         "policy_version": POLICY_VERSION,
         "records": len(new_records),
         "totals": dict(totals),
-        "changed_records": sum(1 for row in row_updates.values()
-                               if row["sha256"]),
+        "changed_records": changed_records,
         "sample": per_record[:3],
     }
     if not args.apply:

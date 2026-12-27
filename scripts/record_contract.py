@@ -5,11 +5,39 @@ installing the MegaBit engine.
 """
 from __future__ import annotations
 
+import copy
+import hashlib
+import json
 import re
+from pathlib import Path
+from typing import Any
 
-SCHEMA_VERSION = 2
-POLICY_VERSION = "2026-12-24.1"
+SCHEMA_ROOT = Path(__file__).resolve().parent.parent
+_SCHEMA_DOC = json.loads(
+    (SCHEMA_ROOT / "RECORD_SCHEMA.json").read_text(encoding="utf-8"))
+SCHEMA_VERSION = int(_SCHEMA_DOC.get("schema_version", 2))
+POLICY_VERSION = str(_SCHEMA_DOC.get("policy_version", "2026-12-24.1"))
 TRUNCATION_MARKER = "[MEGABIT_TOOL_OUTPUT_TRUNCATED]"
+TOP_LEVEL_FIELDS = frozenset(_SCHEMA_DOC.get("top_level_fields") or [])
+AUDIT_FIELDS = frozenset(_SCHEMA_DOC.get("audit_fields") or [])
+PROVENANCE_FIELDS = frozenset(_SCHEMA_DOC.get("provenance_fields") or [])
+SOURCE_FIELDS = frozenset(_SCHEMA_DOC.get("source_fields") or [])
+TOOL_RESULT_FIELDS = frozenset(_SCHEMA_DOC.get("tool_result_fields") or [])
+TOOL_FIELDS = frozenset(_SCHEMA_DOC.get("tool_fields") or [])
+TOOL_FUNCTION_FIELDS = frozenset(
+    _SCHEMA_DOC.get("tool_function_fields") or [])
+MESSAGE_FIELDS = {
+    str(role): frozenset(fields)
+    for role, fields in (_SCHEMA_DOC.get("message_fields") or {}).items()
+}
+MODEL_FAMILIES = tuple(
+    (str(pair[0]), str(pair[1]))
+    for pair in (_SCHEMA_DOC.get("model_families") or [])
+)
+LEGACY_MODEL_EXCEPTIONS = {
+    str(rid): dict(value)
+    for rid, value in (_SCHEMA_DOC.get("legacy_model_exceptions") or {}).items()
+}
 POOLS = ("sft", "cpt", "research", "quarantine")
 OUTCOMES = {
     "success", "task_failed", "incomplete", "infrastructure_failed",
@@ -80,6 +108,146 @@ def _scan(value) -> str:
     if isinstance(value, (list, tuple)):
         return "\n".join(_scan(v) for v in value)
     return str(value)
+
+
+def public_model_family(value: object) -> str:
+    raw = str(value or "").strip()
+    low = raw.lower()
+    for needle, family in MODEL_FAMILIES:
+        if needle in low:
+            return family
+    if not raw:
+        return "unknown"
+    return "model-" + hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
+
+
+def raw_payload_events(events: list[dict]) -> list[dict]:
+    if not events:
+        return []
+    first = events[0] if isinstance(events[0], dict) else {}
+    last = events[-1] if isinstance(events[-1], dict) else {}
+    if first.get("type") == "episode_header" \
+            or last.get("type") == "episode_footer":
+        if first.get("type") != "episode_header" \
+                or last.get("type") != "episode_footer":
+            raise ValueError("raw log has incomplete header/footer wrapper")
+        return events[1:-1]
+    return events
+
+
+def served_model_families(events: list[dict]) -> list[str]:
+    families = {
+        public_model_family(event.get("model"))
+        for event in events
+        if isinstance(event, dict)
+        and event.get("type") in {"text", "reasoning", "tool_call", "tool_result"}
+        and event.get("model")
+    }
+    return sorted(families)
+
+
+def record_field_problems(record: dict) -> list[str]:
+    problems: list[str] = []
+    extra = set(record) - TOP_LEVEL_FIELDS
+    if extra:
+        problems.append(f"record has unpublished top-level fields: {sorted(extra)}")
+    audit = record.get("audit")
+    if isinstance(audit, dict):
+        extra = set(audit) - AUDIT_FIELDS
+        if extra:
+            problems.append(f"audit has unpublished fields: {sorted(extra)}")
+        for row in audit.get("tool_results") or []:
+            if isinstance(row, dict):
+                extra = set(row) - TOOL_RESULT_FIELDS
+                if extra:
+                    problems.append(
+                        f"tool result row has unpublished fields: {sorted(extra)}")
+                    break
+    provenance = record.get("provenance")
+    if isinstance(provenance, dict):
+        extra = set(provenance) - PROVENANCE_FIELDS
+        if extra:
+            problems.append(
+                f"provenance has unpublished fields: {sorted(extra)}")
+    source = record.get("source")
+    if isinstance(source, dict):
+        extra = set(source) - SOURCE_FIELDS
+        if extra:
+            problems.append(f"source has unpublished fields: {sorted(extra)}")
+    for i, msg in enumerate(record.get("messages") or []):
+        if not isinstance(msg, dict):
+            continue
+        allowed = MESSAGE_FIELDS.get(str(msg.get("role")))
+        if allowed is not None:
+            extra = set(msg) - allowed
+            if extra:
+                problems.append(
+                    f"message {i} has unpublished fields: {sorted(extra)}")
+    for i, tool in enumerate(record.get("tools") or []):
+        if not isinstance(tool, dict):
+            continue
+        extra = set(tool) - TOOL_FIELDS
+        if extra:
+            problems.append(
+                f"tool {i} has unpublished fields: {sorted(extra)}")
+        fn = tool.get("function")
+        if isinstance(fn, dict):
+            extra = set(fn) - TOOL_FUNCTION_FIELDS
+            if extra:
+                problems.append(
+                    f"tool {i} function has unpublished fields: {sorted(extra)}")
+    return problems
+
+
+def project_public_record(record: dict) -> dict:
+    out = {key: copy.deepcopy(record[key])
+           for key in TOP_LEVEL_FIELDS if key in record}
+    audit = out.get("audit")
+    if isinstance(audit, dict):
+        out["audit"] = {key: audit[key] for key in AUDIT_FIELDS if key in audit}
+        rows = out["audit"].get("tool_results")
+        if isinstance(rows, list):
+            out["audit"]["tool_results"] = [
+                {key: row[key] for key in TOOL_RESULT_FIELDS if key in row}
+                if isinstance(row, dict) else row
+                for row in rows
+            ]
+    provenance = out.get("provenance")
+    if isinstance(provenance, dict):
+        out["provenance"] = {
+            key: provenance[key] for key in PROVENANCE_FIELDS if key in provenance
+        }
+    source = out.get("source")
+    if isinstance(source, dict):
+        out["source"] = {
+            key: source[key] for key in SOURCE_FIELDS if key in source
+        }
+    messages = out.get("messages")
+    if isinstance(messages, list):
+        projected = []
+        for msg in messages:
+            if not isinstance(msg, dict):
+                projected.append(msg)
+                continue
+            allowed = MESSAGE_FIELDS.get(str(msg.get("role")), frozenset())
+            projected.append({key: msg[key] for key in allowed if key in msg})
+        out["messages"] = projected
+    tools = out.get("tools")
+    if isinstance(tools, list):
+        projected_tools = []
+        for tool in tools:
+            if not isinstance(tool, dict):
+                projected_tools.append(tool)
+                continue
+            clean = {key: tool[key] for key in TOOL_FIELDS if key in tool}
+            fn = clean.get("function")
+            if isinstance(fn, dict):
+                clean["function"] = {
+                    key: fn[key] for key in TOOL_FUNCTION_FIELDS if key in fn
+                }
+            projected_tools.append(clean)
+        out["tools"] = projected_tools
+    return out
 
 
 def validate_record(record: dict) -> list[str]:
@@ -282,4 +450,5 @@ def validate_record(record: dict) -> list[str]:
             problems.append("training record removed provider errors")
         if not audit.get("standalone", False):
             problems.append("training record is not standalone")
+    problems.extend(record_field_problems(record))
     return problems
