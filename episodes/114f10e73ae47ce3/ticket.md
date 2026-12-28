@@ -23,4 +23,3 @@ Before: I write my own check first and the ready-made rule second, and my code r
 
 ## Hints
 - /workspace/tenacity/retry.py
-- /workspace/tests/test_tenacity.py

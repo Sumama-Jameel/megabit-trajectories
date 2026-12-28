@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 from dataset_policy import (  # noqa: E402
     alias_map,
+    has_test_access,
     load_policy,
     public_files,
     scan_text,
@@ -108,6 +109,9 @@ def audit_corpus(root: Path, policy_path: str | None = None) -> dict[str, Any]:
     counts = json.loads((root / "counts.json").read_text(encoding="utf-8"))
     if counts.get("policy_version") != POLICY_VERSION:
         problems.append("counts policy_version mismatch")
+    prov_doc = json.loads((root / "provenance.json").read_text(
+        encoding="utf-8"))
+    observed_prov: dict[str, dict] = {}
 
     aliases = alias_map(policy)
     canonical = set((policy.get("tool_profiles") or {}).get(
@@ -141,8 +145,13 @@ def audit_corpus(root: Path, policy_path: str | None = None) -> dict[str, Any]:
         "no_tool_records": 0,
         "longest_tool_result_original_chars": 0,
         "longest_tool_result_stored_chars": 0,
+        "oracle_test_calls_removed": 0,
+        "oracle_test_paths_scrubbed": 0,
+        "oracle_redacted_records": 0,
+        "provider_events_removed": 0,
     }
     seen_ids: set[str] = set()
+    metadata_only = 0
     raw_event_cache: dict[str, list[dict]] = {}
     model_labels_checked = 0
     anonymous_model_labels = 0
@@ -159,6 +168,14 @@ def audit_corpus(root: Path, policy_path: str | None = None) -> dict[str, Any]:
         if path is None or not path.is_file():
             if pool == "quarantine" and not raw_present:
                 # Public clone: quarantine content is intentionally absent.
+                # Metadata still contributes to public totals.
+                metadata_only += 1
+                measured["messages"] += int(row.get("messages", 0))
+                measured["tool_calls"] += int(row.get("tool_calls", 0))
+                measured["selection_records"] += int(row.get("tool_calls", 0))
+                measured["plan_records"] += 1
+                pool_counts["quarantine"] += 1
+                outcome_counts[str(row.get("outcome"))] += 1
                 continue
             problems.append(f"{rid}: record file is missing")
             continue
@@ -172,6 +189,14 @@ def audit_corpus(root: Path, policy_path: str | None = None) -> dict[str, Any]:
         for problem in validate_record(rec):
             problems.append(f"{rid}: {problem}")
         audit = rec.get("audit") or {}
+        measured["oracle_test_calls_removed"] += int(
+            audit.get("oracle_test_calls_removed") or 0)
+        measured["oracle_test_paths_scrubbed"] += int(
+            audit.get("oracle_test_paths_scrubbed") or 0)
+        if audit.get("oracle_redacted"):
+            measured["oracle_redacted_records"] += 1
+        measured["provider_events_removed"] += int(
+            audit.get("provider_events_removed") or 0)
         use = str(audit.get("use") or pool)
         pool_counts[use] += 1
         if use != "quarantine":
@@ -206,6 +231,10 @@ def audit_corpus(root: Path, policy_path: str | None = None) -> dict[str, Any]:
                 problems.append(f"{rid}: unknown tool call: {name}")
             if "name" in call or "arguments" in call:
                 problems.append(f"{rid}: flat call fields remain")
+            arg_text = json.dumps(fn.get("arguments") or {},
+                                  ensure_ascii=False, sort_keys=True)
+            if has_test_access(arg_text, policy, include_runners=True):
+                problems.append(f"{rid}: test-access call remains: {name}")
 
         selection = audit.get("selection_records") or []
         measured["selection_records"] += len(selection)
@@ -258,6 +287,11 @@ def audit_corpus(root: Path, policy_path: str | None = None) -> dict[str, Any]:
             alias_total[str(name)] += int(n)
 
         prov = rec.get("provenance") or {}
+        observed_prov[str(rec.get("episode_id") or "")] = {
+            "repo_name": prov.get("repo_name"),
+            "repo_url": prov.get("repo_url"),
+            "license_spdx": prov.get("license_spdx"),
+        }
         repo_counts[str(prov.get("repo_name") or "unknown")] += 1
         if prov.get("model_family"):
             model_families[str(prov["model_family"])] += 1
@@ -273,6 +307,23 @@ def audit_corpus(root: Path, policy_path: str | None = None) -> dict[str, Any]:
             events = raw_event_cache[ep]
             if events:
                 model_labels_checked += 1
+                raw_names = {
+                    str(ev.get("tool_call_id")): str(ev.get("name") or "")
+                    for ev in events if ev.get("type") == "tool_call"
+                    and ev.get("tool_call_id") is not None
+                }
+                expected_aliases: Counter[str] = Counter()
+                for call in calls:
+                    cid = str(call.get("id") or "")
+                    raw_name = raw_names.get(cid)
+                    canonical_name = str(
+                        (call.get("function") or {}).get("name") or "")
+                    if raw_name and raw_name != canonical_name:
+                        expected_aliases[raw_name] += 1
+                if dict(sorted(expected_aliases.items())) != dict(sorted(
+                        (audit.get("tool_aliases_applied") or {}).items())):
+                    problems.append(
+                        f"{rid}: alias counts differ from raw tool-call ids")
                 source = rec.get("source") or {}
                 start = int(source.get("event_start", 0))
                 end = int(source.get("event_end", len(events)))
@@ -453,6 +504,22 @@ def audit_corpus(root: Path, policy_path: str | None = None) -> dict[str, Any]:
                     elif paired[0].get("outcome") != "failed":
                         problems.append(f"{rid}: malformed call outcome is not failed")
 
+    for ep, info in observed_prov.items():
+        if (prov_doc.get("episodes") or {}).get(ep) != info:
+            problems.append(f"provenance.json differs from record for {ep}")
+    if raw_present:
+        raw_alias_total: Counter[str] = Counter()
+        for events in raw_event_cache.values():
+            for ev in events:
+                if ev.get("type") != "tool_call":
+                    continue
+                raw_name = str(ev.get("name") or "")
+                if raw_name in aliases:
+                    raw_alias_total[raw_name] += 1
+        if counts.get("raw_tool_aliases_folded") != dict(
+                sorted(raw_alias_total.items())):
+            problems.append("counts raw_tool_aliases_folded mismatch")
+
     kept_corrupt = measured["kept_rejections"]
     raw_corrupt = scan_raw_corrupt(root)
     if raw_corrupt is not None and raw_corrupt != kept_corrupt:
@@ -509,20 +576,35 @@ def audit_corpus(root: Path, policy_path: str | None = None) -> dict[str, Any]:
             "longest_tool_result_original_chars"],
         "longest_tool_result_stored_chars": measured[
             "longest_tool_result_stored_chars"],
+        "oracle_test_calls_removed": measured["oracle_test_calls_removed"],
+        "oracle_test_paths_scrubbed": measured["oracle_test_paths_scrubbed"],
+        "oracle_redacted_records": measured["oracle_redacted_records"],
+        "provider_events_removed": measured["provider_events_removed"],
+    }
+    content_only_checks = {
+        "plan_detected", "reasoning_records", "reasoning_messages",
+        "truncated_tool_results", "failed_tool_results", "worked_tool_results",
+        "no_tool_records", "longest_tool_result_original_chars",
+        "longest_tool_result_stored_chars", "oracle_test_calls_removed",
+        "oracle_test_paths_scrubbed", "oracle_redacted_records",
+        "provider_events_removed",
     }
     for key, value in checks.items():
+        if metadata_only and key in content_only_checks:
+            continue
         if key in counts and counts.get(key) != value:
             problems.append(
                 f"counts.json {key}={counts.get(key)!r} != measured {value!r}")
     if counts.get("longest_tool_result_stored_chars", cap + 1) > cap:
         problems.append("counts longest stored result exceeds cap")
     expected_tool_counts = dict(sorted(tool_counts.items()))
-    if counts.get("tool_counts") != expected_tool_counts:
-        problems.append("counts.json tool_counts mismatch")
-    if counts.get("tool_aliases_folded") != dict(sorted(alias_total.items())):
-        problems.append("counts.json tool_aliases_folded mismatch")
-    if counts.get("repo_counts") != dict(sorted(repo_counts.items())):
-        problems.append("counts.json repo_counts mismatch")
+    if metadata_only == 0:
+        if counts.get("tool_counts") != expected_tool_counts:
+            problems.append("counts.json tool_counts mismatch")
+        if counts.get("tool_aliases_folded") != dict(sorted(alias_total.items())):
+            problems.append("counts.json tool_aliases_folded mismatch")
+        if counts.get("repo_counts") != dict(sorted(repo_counts.items())):
+            problems.append("counts.json repo_counts mismatch")
     if counts.get("public_host_path_occurrences") != host_hits:
         problems.append("counts public_host_path_occurrences mismatch")
     if counts.get("public_secret_occurrences") != secret_hits:
@@ -531,7 +613,8 @@ def audit_corpus(root: Path, policy_path: str | None = None) -> dict[str, Any]:
         problems.append("counts by_pool mismatch")
     if counts.get("outcomes") != dict(sorted(outcome_counts.items())):
         problems.append("counts outcomes mismatch")
-    if counts.get("model_families") != dict(sorted(model_families.items())):
+    if metadata_only == 0 and counts.get("model_families") != dict(
+            sorted(model_families.items())):
         problems.append("counts model_families mismatch")
 
     # Optional gate: raw corrupt count recorded in report.

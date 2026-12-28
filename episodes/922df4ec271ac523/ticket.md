@@ -1,7 +1,7 @@
 # Use zmij for hexfloat formatting
 
 ## What happens now
-The behavior described below is not available today. The project keeps doing what it already did, and users cannot rely on any of these outcomes yet.
+The change below adds the following behavior to the project.
 
 ## What should happen
 After the work is finished, all of the following are true:
@@ -12,16 +12,16 @@ After the work is finished, all of the following are true:
 {fmt} is an open-source formatting library providing a fast and safe alternative to C stdio and C++ iostreams
 
 ## Problem this solves
-The current version does not give users the outcomes below, so people have to work around the gap or stop using the project for this job.
+The change below adds the behavior listed below.
 
 ## What changed
-Previously the outcomes above were missing. Now users get them, and nothing outside this ticket changes.
+The outcomes above are added. Nothing outside this ticket changes.
 
 ## Impact
 correctness of how the project behaves
 
 ## User experience
-Today a user gets the current behavior and has to work around what is missing. After the change the user gets this instead: Use zmij for hexfloat formatting.
+After the change the user gets: Use zmij for hexfloat formatting.
 
 ## What I ran
 I did not run any commands. The outcomes above come from the project's own change record.

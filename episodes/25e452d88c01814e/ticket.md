@@ -36,5 +36,4 @@ Before: I give the library a metadata file with one unknown line and a valid nam
 
 - /workspace/src/packaging/metadata.py — the Metadata reading entry point, the invalid-metadata error type and the field name mapping it relies on
 - /workspace/src/packaging/errors.py — the helper that gathers several complaints and raises them together
-- /workspace/tests/test_metadata.py — the existing expectations for reading metadata from email
 - /workspace/docs/metadata.rst — the user documentation for reading metadata

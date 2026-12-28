@@ -58,4 +58,3 @@ form with the dot and, where the number was missing, a zero.
 ## Hints
 
 - /workspace/packaging/version.py
-- /workspace/tests/test_version.py

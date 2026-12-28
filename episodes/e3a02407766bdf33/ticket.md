@@ -23,4 +23,3 @@ Before: I ask for no wheels by passing an empty list of tags, and I still get th
 
 ## Hints
 - /workspace/src/packaging/pylock.py
-- /workspace/tests/test_pylock_select.py

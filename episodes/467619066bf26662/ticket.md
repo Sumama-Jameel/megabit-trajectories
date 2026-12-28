@@ -23,4 +23,3 @@ Before: I build a chain with no steps and use it in a retry, and the retry later
 
 ## Hints
 - /workspace/tenacity/wait.py
-- /workspace/tests/test_tenacity.py

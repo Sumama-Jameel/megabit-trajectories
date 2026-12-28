@@ -34,4 +34,3 @@ Today I write an option, run my program, and whatever the user typed arrives as 
 - /workspace/click/__init__.py
 - /workspace/docs/api.rst
 - /workspace/docs/parameters.rst
-- /workspace/tests/test_basic.py

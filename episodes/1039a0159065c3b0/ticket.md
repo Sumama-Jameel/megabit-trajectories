@@ -23,4 +23,3 @@ Before: I read a package whose details say the description is text/plain followe
 
 ## Hints
 - /workspace/src/packaging/metadata.py
-- /workspace/tests/test_metadata.py

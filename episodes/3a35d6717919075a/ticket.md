@@ -33,5 +33,3 @@ Today I write my class with the decorator and the attribute marker, and my progr
 - /workspace/attr/_make.py
 - /workspace/attr/__init__.py
 - /workspace/attr/validators.py
-- /workspace/tests/test_make.py
-- /workspace/tests/test_funcs.py

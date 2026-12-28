@@ -43,5 +43,4 @@ tool shows one point zero, exactly as written.
 
 ## Hints
 - packaging/version.py
-- tests/test_version.py
 - docs/version.rst

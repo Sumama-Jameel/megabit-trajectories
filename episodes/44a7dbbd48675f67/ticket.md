@@ -24,6 +24,3 @@ Before: a user prints a line that another tool colored with the newer colon styl
 ## Hints
 - /workspace/src/click/_compat.py
 - /workspace/src/click/_textwrap.py
-- /workspace/tests/test_compat.py
-- /workspace/tests/test_utils/test_style.py
-- /workspace/tests/test_formatting.py

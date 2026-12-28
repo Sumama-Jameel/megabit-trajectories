@@ -1,6 +1,6 @@
 {
   "kind": "megabit.dataset.policy.v1",
-  "policy_version": "2026-12-24.1",
+  "policy_version": "2026-12-28.1",
   "schema_version": 2,
   "scope": {
     "corpus_kind": "tool-use coding-agent trajectories",
@@ -93,5 +93,22 @@
       "unavailable"
     ],
     "never_invent": true
+  },
+  "oracle": {
+    "hide_test_paths": true,
+    "redact_test_access": true,
+    "placeholder": "<sealed-test>",
+    "test_path_patterns": [
+      "(?<![A-Za-z0-9_.-])/?(?:[A-Za-z0-9_.-]+/)*(?:tests?|__tests__|spec)/[A-Za-z0-9_./-]+",
+      "(?<![A-Za-z0-9_.-])/(?:[A-Za-z0-9_.-]+/)*(?:tests?|__tests__|spec)(?![A-Za-z0-9_.-])",
+      "(?<![A-Za-z0-9_.-])/?(?:[A-Za-z0-9_.-]+/)*(?:test_[A-Za-z0-9_.-]+|[A-Za-z0-9_]+_test)\\.(?:py|c|cc|cpp|h|hpp|rb|js|ts)(?![A-Za-z0-9_])",
+      "(?<![A-Za-z0-9_.-])/?(?:[A-Za-z0-9_.-]+/)*conftest\\.py(?![A-Za-z0-9_])"
+    ],
+    "test_runner_patterns": [
+      "\\b(?:pytest|py\\.test|tox|nosetests|unittest|ctest)\\b",
+      "\\bpython\\d*\\s+-m\\s+(?:pytest|unittest)\\b",
+      "\\b(?:make|ninja)\\s+(?:test|check)\\b",
+      "\\bnpm\\s+test\\b"
+    ]
   }
 }

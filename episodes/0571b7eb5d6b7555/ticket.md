@@ -36,4 +36,3 @@ After: I pass an object where I meant a class and I get told straight away that 
 - /workspace/attr/__init__.py
 - /workspace/attr/_make.py
 - /workspace/docs/api.rst
-- /workspace/tests/test_funcs.py

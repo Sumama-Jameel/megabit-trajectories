@@ -33,5 +33,4 @@ After: you print each argument with its description the same way for all of them
 ## Hints
 
 - /workspace/src/click/core.py
-- /workspace/tests/test_arguments.py
 - /workspace/CHANGES.md

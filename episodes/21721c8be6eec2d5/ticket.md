@@ -26,4 +26,3 @@ Before: I wrote a parent class with one required positional field and a child cl
 - /workspace/src/attr/_next_gen.py
 - /workspace/src/attr/__init__.pyi
 - /workspace/src/attrs/__init__.pyi
-- /workspace/tests/test_make.py

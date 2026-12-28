@@ -25,5 +25,4 @@ Before: I run my program with --version and get only the package name and the nu
 - /workspace/src/click/decorators.py
 - /workspace/src/click/__init__.py
 - /workspace/docs/api.md
-- /workspace/tests/test_basic.py
 - /workspace/CHANGES.md

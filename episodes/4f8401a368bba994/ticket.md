@@ -33,6 +33,4 @@ Before: I run my program with colours turned off and redirect the output to a fi
 - /workspace/src/click/_termui_impl.py
 - /workspace/src/click/_compat.py
 - /workspace/src/click/utils.py
-- /workspace/tests/test_termui.py
-- /workspace/tests/test_utils/test_echo_via_pager.py
 - /workspace/CHANGES.md

@@ -24,4 +24,3 @@ Before: a user has a group with one empty item and one text entry that is not a 
 ## Hints
 - /workspace/src/packaging/dependency_groups.py
 - /workspace/src/packaging/errors.py
-- /workspace/tests/test_dependency_groups.py

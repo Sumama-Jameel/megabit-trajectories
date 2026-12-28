@@ -24,4 +24,3 @@ Before: a person runs a tool with several commands and sees the command names wi
 ## Hints
 - /workspace/click/core.py
 - /workspace/click/utils.py
-- /workspace/tests/test_commands.py

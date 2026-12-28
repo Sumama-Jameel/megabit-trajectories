@@ -45,5 +45,4 @@ Before: I give only two numbers for an RGB color and get a message about not eno
 ## Hints
 
 - /workspace/src/click/termui.py
-- /workspace/tests/test_utils/test_style.py
 - /workspace/CHANGES.md

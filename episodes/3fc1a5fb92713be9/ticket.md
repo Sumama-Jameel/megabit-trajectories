@@ -23,4 +23,3 @@ Before: I put a value with a curly-bracket marker into the version field by mist
 
 ## Hints
 - /workspace/src/packaging/metadata.py
-- /workspace/tests/test_metadata.py

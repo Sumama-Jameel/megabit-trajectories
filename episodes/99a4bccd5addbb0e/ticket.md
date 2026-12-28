@@ -31,4 +31,3 @@ Before: I read a package whose description says "text/plain; charset=utf-8", and
 ## Hints
 
 - /workspace/src/packaging/metadata.py
-- /workspace/tests/test_metadata.py

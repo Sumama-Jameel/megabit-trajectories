@@ -38,4 +38,3 @@ dictionary back in a fraction of the time.
 
 ## Hints
 - /workspace/src/attr/_funcs.py
-- /workspace/tests/test_funcs.py

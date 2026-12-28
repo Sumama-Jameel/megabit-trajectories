@@ -24,6 +24,8 @@ from rebuild_records import (  # noqa: E402
     build_selection_records,
     canonicalize_record_tools,
     outcome_for_result,
+    redact_oracle_access,
+    sanitize_test_text,
 )
 
 
@@ -160,6 +162,47 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(outcome_for_result({"error": "tool_error"}, {}), "failed")
         self.assertEqual(outcome_for_result({"error": None}, {"exit_code": 2}), "failed")
         self.assertEqual(outcome_for_result({"error": "rejected"}, {}), "failed")
+
+    def test_sealed_test_redaction_removes_calls_and_paths(self) -> None:
+        rec = {
+            "id": "test:attempt-0",
+            "policy_version": "2026-12-28.1",
+            "messages": [
+                {"role": "user", "content": "See tests/test_tags.py"},
+                {"role": "assistant", "tool_calls": [{
+                    "id": "a", "function": {
+                        "name": "read",
+                        "arguments": {"file_path": "/workspace/tests/test_tags.py"}
+                    }}]},
+                {"role": "tool", "tool_call_id": "a", "content": "secret"},
+                {"role": "assistant", "tool_calls": [{
+                    "id": "b", "function": {
+                        "name": "bash",
+                        "arguments": {"command": "pytest -q"}
+                    }}]},
+                {"role": "tool", "tool_call_id": "b", "content": "passed"},
+                {"role": "assistant", "content": "Done. See tests/notes.md"},
+            ],
+            "audit": {"tool_results": [
+                {"tool_call_id": "a"}, {"tool_call_id": "b"}]},
+            "source": {"ticket_sha256": "old"},
+        }
+        out, stats = redact_oracle_access(rec, self.policy)
+        self.assertEqual(stats["oracle_calls"], 2)
+        self.assertNotIn("/workspace/tests/test_tags.py", str(out))
+        self.assertNotIn("tests/notes.md", str(out))
+        self.assertIn("<sealed-test>", str(out))
+        self.assertEqual(out["audit"]["oracle_test_calls_removed"], 2)
+        self.assertEqual(out["audit"]["tool_results"], [])
+        self.assertEqual(out["source"]["ticket_sha256"],
+                         sha256_text(out["messages"][0]["content"]))
+
+    def test_sanitize_test_text_drops_path_bullets(self) -> None:
+        text, hits = sanitize_test_text(
+            "# Hints\n- /workspace/src/a.py\n- tests/test_a.py\n", self.policy)
+        self.assertEqual(hits, 1)
+        self.assertIn("/workspace/src/a.py", text)
+        self.assertNotIn("tests/test_a.py", text)
 
 
 if __name__ == "__main__":

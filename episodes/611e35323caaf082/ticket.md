@@ -33,5 +33,3 @@ Before: I create a class with x and y, make an object with the values 1 and 2, a
 - /workspace/attr/_dunders.py
 - /workspace/README.rst
 - /workspace/docs/why.rst
-- /workspace/tests/test_dunders.py
-- /workspace/tests/test_make.py

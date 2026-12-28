@@ -31,5 +31,4 @@ Before: on Windows I set PAGER="less -R" and my output still arrives without col
 ## Hints
 
 - /workspace/src/click/_termui_impl.py
-- /workspace/tests/test_termui.py
 - /workspace/CHANGES.md

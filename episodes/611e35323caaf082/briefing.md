@@ -36,4 +36,4 @@ Use this command to run the project's tests:
 
   python -m pytest 
 
-Replace `{args}` with the test path or filter you need (e.g., `tests/test_foo.py` or `-k test_name`). When you have finished your change, run the full suite and confirm every test passes — including the seeded QA tests in the workspace.
+Replace `{args}` with the test path or filter you need (e.g., `<sealed-test>` or `-k test_name`). When you have finished your change, run the full suite and confirm every test passes — including the seeded QA tests in the workspace.

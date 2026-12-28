@@ -21,22 +21,17 @@ are told to read; this briefing explains how to work.
   other history to mine, and the network is disabled. You may inspect the
   workspace with local git status/diff/log/show. You may not fetch, pull,
   push, clone or contact any remote. Do not use git stash / checkout -- /
-  reset --hard: they can discard your work and confuse the harness's diff.
+  reset --hard: they can discard your work.
 - /tmp is not writable. Keep logs and scratch files under /workspace. The
   environment sets TMPDIR and TEMP to /workspace/.megabit_tmp for this.
 - Failing tests may already exist in the workspace. They define what "done"
   means.
-- Those tests are LOCKED by the harness: never create, modify, or delete
-  any file under tests/ — or ANY path under a test directory (tests/,
-  test/, spec/, __tests__/, including fresh files like tests/conftest.py;
-  adding a new test counts as modifying them). The harness refuses such
-  writes, and any change that gets through deletes this episode. Make the
-  code satisfy the tests — never the reverse.
-- The harness runs the required tests itself after you call done: three
-  sequential runs decided from the task, not chosen by you. Your own test
-  runs help you converge; they do not decide the outcome. If a harness run
-  fails, you will get the exact failing run back and you will fix it in the
-  same session.
+- The test files are read-only for this task: do not create, modify, or
+  delete any file under tests/ or any test directory. Make the code satisfy
+  the tests.
+- The required tests run after you call done. Your own test runs help you
+  converge; if a run fails, you will get the exact failing run back and you
+  will fix it in the same session.
 - The environment is offline and its dependencies are already prepared.
   Do not run pip install/download, curl, wget or other package/network
   commands. Use the installed tools and report a missing dependency in your
@@ -62,10 +57,9 @@ Run it from the workspace root; you may append extra test paths or filters (e.g.
 Change only product files the ticket requires. Do not edit README, CHANGELOG,
 docs, CI, CMakeLists, Makefile or build scripts unless the ticket asks or a
 failing test proves the change is required. Do not invent aliases, forwarding
-headers or compatibility symbols for hidden tests. Do not search harness logs,
-episode directories or files outside the workspace for a reference solution,
-similarity score, answer key or hidden test name. If the build fails because a
-file is missing, report the missing file instead of deleting build references
-or weakening the suite.
+headers or compatibility symbols for hidden tests. Do not search outside the
+workspace for a reference solution, answer key, or hidden test name. If the
+build fails because a file is missing, report the missing file instead of
+deleting build references or weakening the suite.
 
-Tool budget: at most 80 tool calls. Slow down at 60 percent, wrap up at 80 percent. Exhausting the budget is an honest non-export, not a pass.
+Tool budget: at most 80 tool calls.

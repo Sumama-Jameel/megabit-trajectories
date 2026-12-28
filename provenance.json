@@ -1,0 +1,526 @@
+{
+  "episodes": {
+    "012ad533e237baaf": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "032c699ac1c2d252": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "05586896838b6686": {
+      "license_spdx": "MIT",
+      "repo_name": "cJSON",
+      "repo_url": "https://github.com/DaveGamble/cJSON"
+    },
+    "0571b7eb5d6b7555": {
+      "license_spdx": "MIT",
+      "repo_name": "attrs",
+      "repo_url": "https://github.com/python-attrs/attrs"
+    },
+    "1039a0159065c3b0": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "114f10e73ae47ce3": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "tenacity",
+      "repo_url": "https://github.com/jd/tenacity"
+    },
+    "12817d803e8f9f1c": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "1a9db364915f45f3": {
+      "license_spdx": "MIT",
+      "repo_name": "cJSON",
+      "repo_url": "https://github.com/DaveGamble/cJSON"
+    },
+    "1b1f2e9f7ff0fd2a": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "1bdf5e7c144469b8": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "tenacity",
+      "repo_url": "https://github.com/jd/tenacity"
+    },
+    "1d47fe41d7c98207": {
+      "license_spdx": "BSD-2-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "1eb9f1613651e8fb": {
+      "license_spdx": "MIT",
+      "repo_name": "attrs",
+      "repo_url": "https://github.com/python-attrs/attrs"
+    },
+    "1f3dfd68ce2f10fd": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "tenacity",
+      "repo_url": "https://github.com/jd/tenacity"
+    },
+    "21721c8be6eec2d5": {
+      "license_spdx": "MIT",
+      "repo_name": "attrs",
+      "repo_url": "https://github.com/python-attrs/attrs"
+    },
+    "2288ac90554bcfa6": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "2332fbba54929c6f": {
+      "license_spdx": "MIT",
+      "repo_name": "cJSON",
+      "repo_url": "https://github.com/DaveGamble/cJSON"
+    },
+    "23fcc876cc35b523": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "tenacity",
+      "repo_url": "https://github.com/jd/tenacity"
+    },
+    "25e452d88c01814e": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "28137db8fef19c84": {
+      "license_spdx": "MIT",
+      "repo_name": "fmt",
+      "repo_url": "https://github.com/fmtlib/fmt"
+    },
+    "2b67051b08a2794f": {
+      "license_spdx": "MIT",
+      "repo_name": "attrs",
+      "repo_url": "https://github.com/python-attrs/attrs"
+    },
+    "2d6f3e5f14681273": {
+      "license_spdx": "MIT",
+      "repo_name": "attrs",
+      "repo_url": "https://github.com/python-attrs/attrs"
+    },
+    "2f219d6f06d064cc": {
+      "license_spdx": "MIT",
+      "repo_name": "attrs",
+      "repo_url": "https://github.com/python-attrs/attrs"
+    },
+    "2f4f97892b71389e": {
+      "license_spdx": "MIT",
+      "repo_name": "libuv",
+      "repo_url": "https://github.com/libuv/libuv"
+    },
+    "30f1260c8e387714": {
+      "license_spdx": "BSD-2-Clause",
+      "repo_name": "click-45ec183d5a",
+      "repo_url": "<MEGABIT_DATA>/repos/click-45ec183d5a"
+    },
+    "31fc77740af45bd4": {
+      "license_spdx": "MIT",
+      "repo_name": "attrs",
+      "repo_url": "https://github.com/python-attrs/attrs"
+    },
+    "33da938be0a526fb": {
+      "license_spdx": "MIT",
+      "repo_name": "attrs",
+      "repo_url": "https://github.com/python-attrs/attrs"
+    },
+    "349db9dae0e05b9e": {
+      "license_spdx": "BSD-3-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "3a35d6717919075a": {
+      "license_spdx": "MIT",
+      "repo_name": "attrs",
+      "repo_url": "https://github.com/python-attrs/attrs"
+    },
+    "3fc1a5fb92713be9": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "400b4635d276b767": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "tenacity",
+      "repo_url": "https://github.com/jd/tenacity"
+    },
+    "407fa06b826e1657": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "424cf11d9f4f4960": {
+      "license_spdx": "MIT",
+      "repo_name": "cJSON",
+      "repo_url": "https://github.com/DaveGamble/cJSON"
+    },
+    "44a7dbbd48675f67": {
+      "license_spdx": "BSD-3-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "467619066bf26662": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "tenacity",
+      "repo_url": "https://github.com/jd/tenacity"
+    },
+    "47f552c39ae342da": {
+      "license_spdx": "BSD-2-Clause",
+      "repo_name": "click-45ec183d5a",
+      "repo_url": "<MEGABIT_DATA>/repos/click-45ec183d5a"
+    },
+    "490a433138e1fe8e": {
+      "license_spdx": "BSD-3-Clause",
+      "repo_name": "cli",
+      "repo_url": "https://github.com/httpie/cli"
+    },
+    "4c221252606fe08d": {
+      "license_spdx": "MIT",
+      "repo_name": "libuv",
+      "repo_url": "https://github.com/libuv/libuv"
+    },
+    "4c434330ee44b096": {
+      "license_spdx": "MIT",
+      "repo_name": "attrs",
+      "repo_url": "https://github.com/python-attrs/attrs"
+    },
+    "4f8401a368bba994": {
+      "license_spdx": "BSD-3-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "568d7028e240eeed": {
+      "license_spdx": "MIT",
+      "repo_name": "cJSON",
+      "repo_url": "https://github.com/DaveGamble/cJSON"
+    },
+    "5760e3b4271e5d3e": {
+      "license_spdx": "BSD-3-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "57b500b3a9ee36b6": {
+      "license_spdx": "BSD-2-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "5de73d80b677bbac": {
+      "license_spdx": "MIT",
+      "repo_name": "libuv",
+      "repo_url": "https://github.com/libuv/libuv"
+    },
+    "611e35323caaf082": {
+      "license_spdx": "MIT",
+      "repo_name": "attrs",
+      "repo_url": "https://github.com/python-attrs/attrs"
+    },
+    "6903ad88e443b80c": {
+      "license_spdx": "MIT",
+      "repo_name": "cJSON",
+      "repo_url": "https://github.com/DaveGamble/cJSON"
+    },
+    "6b1cc557c464de66": {
+      "license_spdx": "MIT",
+      "repo_name": "libuv",
+      "repo_url": "https://github.com/libuv/libuv"
+    },
+    "6bc656c9f6bbb396": {
+      "license_spdx": "MIT",
+      "repo_name": "mimalloc-94296ebfee",
+      "repo_url": "<HOME>/.local/share/megabit/data/repos/mimalloc-94296ebfee"
+    },
+    "6d12fa72046a3193": {
+      "license_spdx": "MIT",
+      "repo_name": "mimalloc-94296ebfee",
+      "repo_url": "<HOME>/.local/share/megabit/data/repos/mimalloc-94296ebfee"
+    },
+    "6f4c5a9af8d673bd": {
+      "license_spdx": "MIT",
+      "repo_name": "fmt",
+      "repo_url": "https://github.com/fmtlib/fmt"
+    },
+    "6fc42b4c6607f954": {
+      "license_spdx": "MIT",
+      "repo_name": "cJSON",
+      "repo_url": "https://github.com/DaveGamble/cJSON"
+    },
+    "73246683fe7ee6c6": {
+      "license_spdx": "MIT",
+      "repo_name": "attrs",
+      "repo_url": "https://github.com/python-attrs/attrs"
+    },
+    "78d58ea9be60fef6": {
+      "license_spdx": "MIT",
+      "repo_name": "libuv",
+      "repo_url": "https://github.com/libuv/libuv"
+    },
+    "7bd0a927168a14f3": {
+      "license_spdx": "MIT",
+      "repo_name": "attrs",
+      "repo_url": "https://github.com/python-attrs/attrs"
+    },
+    "7d2d3557467897b4": {
+      "license_spdx": "BSD-3-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "7fa27b680952d45b": {
+      "license_spdx": "MIT",
+      "repo_name": "fmt",
+      "repo_url": "https://github.com/fmtlib/fmt"
+    },
+    "805e9e351de4fae0": {
+      "license_spdx": "MIT",
+      "repo_name": "fmt",
+      "repo_url": "https://github.com/fmtlib/fmt"
+    },
+    "81a8b6b065bafe21": {
+      "license_spdx": "MIT",
+      "repo_name": "attrs",
+      "repo_url": "https://github.com/python-attrs/attrs"
+    },
+    "8233758ffadc3ed2": {
+      "license_spdx": "MIT",
+      "repo_name": "libuv",
+      "repo_url": "https://github.com/libuv/libuv"
+    },
+    "83b759eb7dce9dd6": {
+      "license_spdx": "MIT",
+      "repo_name": "cJSON",
+      "repo_url": "https://github.com/DaveGamble/cJSON"
+    },
+    "86172cf18316d1c3": {
+      "license_spdx": "MIT",
+      "repo_name": "libuv",
+      "repo_url": "https://github.com/libuv/libuv"
+    },
+    "864a19a5d07ecac7": {
+      "license_spdx": "BSD-3-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "86fc0604d03248ba": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "89150904b2e13f8d": {
+      "license_spdx": "MIT",
+      "repo_name": "libuv",
+      "repo_url": "https://github.com/libuv/libuv"
+    },
+    "8a4bf108bb03b794": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "8b48d640ad1f1576": {
+      "license_spdx": "MIT",
+      "repo_name": "attrs",
+      "repo_url": "https://github.com/python-attrs/attrs"
+    },
+    "8bb1081352bda3fc": {
+      "license_spdx": "BSD-2-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "922df4ec271ac523": {
+      "license_spdx": "MIT",
+      "repo_name": "fmt",
+      "repo_url": "https://github.com/fmtlib/fmt"
+    },
+    "92eeee01d17788f6": {
+      "license_spdx": "BSD-2-Clause",
+      "repo_name": "click-45ec183d5a",
+      "repo_url": "<MEGABIT_DATA>/repos/click-45ec183d5a"
+    },
+    "94dab878e2c9a0ec": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "966101f98864fafa": {
+      "license_spdx": "BSD-2-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "979988594a97aafb": {
+      "license_spdx": "BSD-3-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "99a4bccd5addbb0e": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "9abc66072ab1bc9b": {
+      "license_spdx": "BSD-3-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "a066c3d9cbcb7e18": {
+      "license_spdx": "MIT",
+      "repo_name": "attrs",
+      "repo_url": "https://github.com/python-attrs/attrs"
+    },
+    "a0b5794e7403ed3d": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "a535207a360b1f44": {
+      "license_spdx": "BSD-3-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "a5e823c9f6618766": {
+      "license_spdx": "MIT",
+      "repo_name": "attrs",
+      "repo_url": "https://github.com/python-attrs/attrs"
+    },
+    "adb46d5b4df25c05": {
+      "license_spdx": "MIT",
+      "repo_name": "fmt",
+      "repo_url": "https://github.com/fmtlib/fmt"
+    },
+    "aeb75d2533b23d63": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "af381a10e779f1a2": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "af82dfea5bc30ba5": {
+      "license_spdx": "MIT",
+      "repo_name": "libuv",
+      "repo_url": "https://github.com/libuv/libuv"
+    },
+    "afd00fe36c2ad88c": {
+      "license_spdx": "BSD-2-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "b229752bbc38c1f8": {
+      "license_spdx": "MIT",
+      "repo_name": "fmt",
+      "repo_url": "https://github.com/fmtlib/fmt"
+    },
+    "b37ef87e467d64e6": {
+      "license_spdx": "MIT",
+      "repo_name": "attrs",
+      "repo_url": "https://github.com/python-attrs/attrs"
+    },
+    "b8d783f57b4b84eb": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "b9e9143d07b01282": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "c094b830c2471da1": {
+      "license_spdx": "MIT",
+      "repo_name": "fmt",
+      "repo_url": "https://github.com/fmtlib/fmt"
+    },
+    "c69b8be5121d2739": {
+      "license_spdx": "MIT",
+      "repo_name": "fmt",
+      "repo_url": "https://github.com/fmtlib/fmt"
+    },
+    "c929463c84ceb538": {
+      "license_spdx": "BSD-2-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "d6f539cc3e8728e8": {
+      "license_spdx": "BSD-3-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "d6f9cc39994bea23": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "db1f7a48cb48e2ea": {
+      "license_spdx": "MIT",
+      "repo_name": "cJSON",
+      "repo_url": "https://github.com/DaveGamble/cJSON"
+    },
+    "dbf9eee9ee4cc5f7": {
+      "license_spdx": "MIT",
+      "repo_name": "fmt",
+      "repo_url": "https://github.com/fmtlib/fmt"
+    },
+    "e053a2849dddbebe": {
+      "license_spdx": "BSD-3-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "e0de8e048c30d0d6": {
+      "license_spdx": "BSD-3-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "e1f0e904f102cca4": {
+      "license_spdx": "MIT",
+      "repo_name": "libuv",
+      "repo_url": "https://github.com/libuv/libuv"
+    },
+    "e26dcadd33b6e8a6": {
+      "license_spdx": "BSD-3-Clause",
+      "repo_name": "cli",
+      "repo_url": "https://github.com/httpie/cli"
+    },
+    "e3a02407766bdf33": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "e4dfe6cef9914f23": {
+      "license_spdx": "MIT",
+      "repo_name": "cJSON",
+      "repo_url": "https://github.com/DaveGamble/cJSON"
+    },
+    "ebaa0de9c4092fd4": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "efd63c576c434d63": {
+      "license_spdx": "Apache-2.0",
+      "repo_name": "packaging",
+      "repo_url": "https://github.com/pypa/packaging"
+    },
+    "f20d68038c27594c": {
+      "license_spdx": "BSD-3-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "fd65634c348f1601": {
+      "license_spdx": "BSD-3-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    },
+    "fe34f71ffe61ad61": {
+      "license_spdx": "BSD-3-Clause",
+      "repo_name": "click",
+      "repo_url": "https://github.com/pallets/click"
+    }
+  },
+  "policy_version": "2026-12-28.1",
+  "schema": 1
+}

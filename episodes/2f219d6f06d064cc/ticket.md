@@ -34,6 +34,4 @@ After: I list both checks next to each other in the same call, in order. The val
 
 - src/attr/validators.py
 - src/attr/validators.pyi
-- tests/test_validators.py
-- tests/typing_example.py
 - changelog.d

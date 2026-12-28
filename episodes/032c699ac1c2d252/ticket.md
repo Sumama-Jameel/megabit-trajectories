@@ -31,4 +31,3 @@ Before: I build a group of version rules, check a version against it, then ask f
 ## Hints
 
 - /workspace/src/packaging/specifiers.py
-- /workspace/tests/test_specifiers.py

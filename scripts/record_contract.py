@@ -9,12 +9,17 @@ import copy
 import hashlib
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
 SCHEMA_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(SCHEMA_ROOT / "scripts"))
+from dataset_policy import has_test_access, load_policy  # noqa: E402
+
 _SCHEMA_DOC = json.loads(
     (SCHEMA_ROOT / "RECORD_SCHEMA.json").read_text(encoding="utf-8"))
+_ORACLE_POLICY = load_policy()
 SCHEMA_VERSION = int(_SCHEMA_DOC.get("schema_version", 2))
 POLICY_VERSION = str(_SCHEMA_DOC.get("policy_version", "2026-12-24.1"))
 TRUNCATION_MARKER = "[MEGABIT_TOOL_OUTPUT_TRUNCATED]"
@@ -279,6 +284,7 @@ def validate_record(record: dict) -> list[str]:
     if audit.get("reasoning_source") not in {"provider", "unavailable"}:
         problems.append("audit.reasoning_source is invalid")
     policy_problems: list[str] = []
+    oracle_problems: list[str] = []
     if "terminal_infrastructure_error" in audit \
             and audit.get("terminal_infrastructure_error"):
         policy_problems.append("terminal infrastructure error")
@@ -426,11 +432,19 @@ def validate_record(record: dict) -> list[str]:
             policy_problems.append("record exposes internal pipeline file")
         if msg.get("role") == "assistant" and DETECTOR_EVASION_RE.search(content):
             policy_problems.append("record discusses detector evasion")
+        if has_test_access(content, _ORACLE_POLICY, include_runners=False):
+            oracle_problems.append("record exposes a test path")
         if msg.get("role") == "assistant":
+            reasoning = str(msg.get("reasoning_content") or "")
+            if has_test_access(reasoning, _ORACLE_POLICY, include_runners=False):
+                oracle_problems.append("reasoning exposes a test path")
             for call in msg.get("tool_calls") or []:
                 args = _scan((call.get("function") or {}).get("arguments") or {})
                 if SENSITIVE_INTERNAL_RE.search(args):
                     policy_problems.append("record accesses internal pipeline file")
+                if has_test_access(args, _ORACLE_POLICY, include_runners=True):
+                    oracle_problems.append("record accesses or runs seeded tests")
+    problems.extend(sorted(set(oracle_problems)))
     if use in {"sft", "cpt"}:
         problems.extend(sorted(set(policy_problems)))
 

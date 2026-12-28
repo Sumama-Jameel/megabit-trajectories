@@ -93,6 +93,8 @@ def verify_corpus(root: Path, require_raw: bool = False) -> dict:
     seen_records: dict[str, dict] = {}
     all_messages = 0
     all_tool_calls = 0
+    oracle_removed_checked = 0
+    provider_events_checked = 0
     max_tool_chars = 0
     pool_counter: Counter[str] = Counter()
     outcome_counter: Counter[str] = Counter()
@@ -190,6 +192,10 @@ def verify_corpus(root: Path, require_raw: bool = False) -> dict:
             if rec.get("id") != rid or rec.get("episode_id") != tid:
                 bad(f"{tid}: record identity mismatch for {rid}")
             audit = rec.get("audit") or {}
+            oracle_removed_checked += int(
+                audit.get("oracle_test_calls_removed") or 0)
+            provider_events_checked += int(
+                audit.get("provider_events_removed") or 0)
             if audit.get("use") != use or audit.get("outcome") != rr.get("outcome"):
                 bad(f"{rid}: audit disagrees with manifest")
             if audit.get("message_count") != len(rec.get("messages") or []):
@@ -270,9 +276,17 @@ def verify_corpus(root: Path, require_raw: bool = False) -> dict:
         bad("counts.by_pool mismatch")
     if ledger_doc.get("attempts") != ledger_all:
         bad("global ledger differs from per-episode ledgers")
-    if sum(int(x.get("raw_tool_calls", 0)) for x in ledger_all) \
-            != sum(int(x.get("tool_calls", 0)) for x in ledger_all):
-        bad("raw and exported tool-call totals differ")
+    raw_total = sum(int(x.get("raw_tool_calls", 0)) for x in ledger_all)
+    exported_total = sum(int(x.get("tool_calls", 0)) for x in ledger_all)
+    if quarantined_metadata_only == 0:
+        if exported_total + oracle_removed_checked != raw_total:
+            bad("raw tool-call total differs from exported plus oracle-redacted calls")
+        if counts.get("oracle_test_calls_removed") != oracle_removed_checked:
+            bad("counts.oracle_test_calls_removed mismatch")
+        if counts.get("provider_events_removed") != provider_events_checked:
+            bad("counts.provider_events_removed mismatch")
+    elif exported_total + oracle_removed_checked > raw_total:
+        bad("exported plus oracle-redacted calls exceed raw tool calls")
 
     return {
         "problems": problems,
@@ -287,6 +301,7 @@ def verify_corpus(root: Path, require_raw: bool = False) -> dict:
         "tool_calls": all_tool_calls,
         "raw_tool_calls": sum(int(x.get("raw_tool_calls", 0))
                               for x in ledger_all),
+        "oracle_test_calls_removed": oracle_removed_checked,
         "pools": dict(pool_counter),
         "outcomes": dict(outcome_counter),
         "max_tool_chars": max_tool_chars,

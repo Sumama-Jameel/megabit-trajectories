@@ -57,4 +57,3 @@ the attribute cannot be set, and that same text is its first argument.
 - /workspace/src/attr/exceptions.pyi
 - /workspace/src/attr/setters.py
 - /workspace/src/attr/_make.py
-- /workspace/tests/test_functional.py

@@ -54,4 +54,3 @@ A lock file with no list at all still returns my packages.
 ## Hints
 
 - /workspace/src/packaging/pylock.py
-- /workspace/tests/test_pylock_select.py

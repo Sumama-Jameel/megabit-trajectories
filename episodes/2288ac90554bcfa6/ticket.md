@@ -31,5 +31,4 @@ Before: I set an author name that came from a Windows file and it contains a lin
 ## Hints
 
 - `/workspace/src/packaging/metadata.py`
-- `/workspace/tests/test_metadata.py`
 - `/workspace/CHANGELOG.rst`

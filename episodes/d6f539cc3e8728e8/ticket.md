@@ -35,4 +35,3 @@ After: the same command's help page lists all three positional arguments, with t
 - /workspace/src/click/core.py
 - /workspace/docs/arguments.md
 - /workspace/docs/documentation.md
-- /workspace/tests/test_arguments.py

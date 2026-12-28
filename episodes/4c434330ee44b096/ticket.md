@@ -25,5 +25,3 @@ Before: I declare a field whose name starts with an underscore, and the only way
 - /workspace/attr/_dunders.py
 - /workspace/attr/_make.py
 - /workspace/docs/examples.rst
-- /workspace/tests/test_dunders.py
-- /workspace/tests/test_dark_magic.py

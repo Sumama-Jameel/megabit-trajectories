@@ -4,10 +4,11 @@
   "counts": {
     "harness_notices_removed": 0,
     "kept_rejections": 0,
-    "messages": 21,
+    "ledger_provider_events_removed": 0,
+    "messages": 16,
     "provider_events_removed": 0,
-    "tool_calls": 12,
-    "truncated_tool_results": 2
+    "tool_calls": 8,
+    "truncated_tool_results": 1
   },
   "ledger": [
     {
@@ -17,7 +18,7 @@
       "event_start": 0,
       "exported": true,
       "harness_notices_removed": 0,
-      "message_count": 21,
+      "message_count": 16,
       "outcome": "success",
       "provider_events_removed": 0,
       "raw_tool_calls": 12,
@@ -25,19 +26,19 @@
         "legacy_briefing_policy"
       ],
       "record_id": "ebaa0de9c4092fd4:attempt-0",
-      "tool_calls": 12,
+      "tool_calls": 8,
       "use": "cpt"
     }
   ],
-  "policy_version": "2026-12-24.1",
+  "policy_version": "2026-12-28.1",
   "raw_events": 41,
   "raw_sha256": "e0c6a2ef3a72c905d397cc672849ab64b5264dc682d3610b76132b7410c8fb9f",
   "raw_tool_calls": 12,
   "records": [
     {
       "attempt_index": 0,
-      "bytes": 60740,
-      "messages": 21,
+      "bytes": 41089,
+      "messages": 16,
       "outcome": "success",
       "path": "episodes/ebaa0de9c4092fd4/ebaa0de9c4092fd4.attempt-0.record.jsonl",
       "private_path": null,
@@ -45,8 +46,8 @@
         "legacy_briefing_policy"
       ],
       "record_id": "ebaa0de9c4092fd4:attempt-0",
-      "sha256": "c31f8768ef272f06d993357ad7baca682aaca54005a7669180e796825857b27a",
-      "tool_calls": 12,
+      "sha256": "36866dc65b6616c18dc4774b034862dd50953045f51b89fe1bc7a6175e0636fc",
+      "tool_calls": 8,
       "use": "cpt"
     }
   ],

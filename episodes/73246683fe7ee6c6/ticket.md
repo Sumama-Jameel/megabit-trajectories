@@ -26,5 +26,3 @@ After: your code stays exactly as it was and keeps working the same way. The sin
 ## Hints
 - /workspace/attr/_make.py
 - /workspace/attr/__init__.py
-- /workspace/tests/test_make.py
-- /workspace/tests/test_funcs.py

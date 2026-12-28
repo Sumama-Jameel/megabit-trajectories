@@ -20,12 +20,9 @@ are told to read; this briefing explains how to work.
   them.
 - Failing tests may already exist in the workspace. They define what "done"
   means.
-- Those tests are LOCKED by the harness: never create, modify, or delete
-  any file under tests/ — or ANY path under a test directory (tests/,
-  test/, spec/, __tests__/, including fresh files like tests/conftest.py;
-  adding a new test counts as modifying them). The harness refuses such
-  writes, and any change that gets through deletes this episode. Make the
-  code satisfy the tests — never the reverse.
+- The test files are read-only for this task: do not create, modify, or
+  delete any file under tests/ or any test directory. Make the code satisfy
+  the tests.
 - The dependencies currently installed match the manifests in the tree;
   prefer what is already installed, but do not hesitate to install
   dependencies if they are required or needed.

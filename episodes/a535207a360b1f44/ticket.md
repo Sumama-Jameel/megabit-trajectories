@@ -24,7 +24,6 @@ Before: a person writes a small program and reaches for the old get_binary_strea
 ## Hints
 - /workspace/src/click/utils.py
 - /workspace/src/click/__init__.py
-- /workspace/tests/test_testing.py
 - /workspace/docs/api.md
 - /workspace/docs/wincmd.md
 - /workspace/docs/handling-files.md

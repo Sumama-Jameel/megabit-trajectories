@@ -32,4 +32,3 @@ Before: I add `--digest` on its own, get no warning, and my request arrives at t
 
 - /workspace/httpie/cli.py
 - /workspace/httpie/__main__.py
-- /workspace/tests/tests.py

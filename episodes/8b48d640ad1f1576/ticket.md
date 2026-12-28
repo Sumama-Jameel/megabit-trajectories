@@ -24,5 +24,3 @@ Before, if I wanted to check only that the keys of a dictionary are text, I also
 ## Hints
 - /workspace/src/attr/validators.py
 - /workspace/src/attr/validators.pyi
-- /workspace/tests/test_validators.py
-- /workspace/tests/typing_example.py

@@ -38,4 +38,3 @@ every tuple it hands back is the same as before.
 
 ## Hints
 - /workspace/src/attr/_funcs.py
-- /workspace/tests/test_funcs.py

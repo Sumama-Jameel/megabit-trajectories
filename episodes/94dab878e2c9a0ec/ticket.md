@@ -23,7 +23,6 @@ Before: I write a requirement that starts with three equals signs and I am told 
 
 ## Hints
 - /workspace/packaging/version.py
-- /workspace/tests/test_version.py
 - /workspace/packaging/_compat.py
 - /workspace/packaging/_structures.py
 - /workspace/packaging/__about__.py

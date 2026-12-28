@@ -33,4 +33,3 @@ After: I read `1!1.0` and get a version back, it prints as `1!1.0`, it sorts in 
 ## Hints
 
 - packaging/version.py
-- tests/test_version.py

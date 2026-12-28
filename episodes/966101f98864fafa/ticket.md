@@ -30,6 +30,4 @@ Before: running the tests on Python 3 stops during setup with an import error ab
 
 ## Hints
 
-- /workspace/tests/conftest.py
-- /workspace/tests/test_basic.py
 - /workspace/LICENSE

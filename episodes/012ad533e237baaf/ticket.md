@@ -24,4 +24,3 @@ Before: to learn the ABI label of my own interpreter I had to reach for a hidden
 ## Hints
 - /workspace/src/packaging/tags.py
 - /workspace/docs/tags.rst
-- /workspace/tests/test_tags.py

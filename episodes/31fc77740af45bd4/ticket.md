@@ -35,5 +35,3 @@ After: I hand the same object over and get back the full list of its fields, exa
 - /workspace/src/attr/_make.py
 - /workspace/src/attr/__init__.pyi
 - /workspace/docs/api.rst
-- /workspace/tests/test_make.py
-- /workspace/tests/test_mypy.yml

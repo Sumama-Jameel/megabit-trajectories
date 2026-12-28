@@ -34,4 +34,3 @@ After: I ask for the portable tags and get only the short list of py plus none p
 
 - /workspace/src/packaging/tags.py
 - /workspace/docs/tags.rst
-- /workspace/tests/test_tags.py

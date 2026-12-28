@@ -31,4 +31,3 @@ Today I write a version with a dot, the letter a, another dot, and the number on
 ## Hints
 
 - /workspace/packaging/version.py
-- /workspace/tests/test_version.py

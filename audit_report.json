@@ -1,9 +1,9 @@
 {
   "audit_version": 1,
   "balance": {
-    "max_tool": "bash",
-    "max_tool_share": 0.4451,
-    "no_tool_records": 4,
+    "max_tool": "read",
+    "max_tool_share": 0.3569,
+    "no_tool_records": 9,
     "repo_counts": {
       "attrs": 23,
       "cJSON": 23,
@@ -18,35 +18,39 @@
     },
     "scope": "reported_not_fixed",
     "tool_counts": {
-      "bash": 2068,
-      "edit": 415,
-      "glob": 21,
-      "grep": 540,
-      "read": 1379,
+      "bash": 1169,
+      "edit": 404,
+      "glob": 20,
+      "grep": 408,
+      "read": 1175,
       "todo_read": 1,
-      "todo_write": 180,
-      "write": 42
+      "todo_write": 86,
+      "write": 29
     }
   },
   "counts": {
     "attempts": 192,
     "episodes": 104,
-    "failed_tool_results": 243,
+    "failed_tool_results": 158,
     "longest_tool_result_original_chars": 211411,
     "longest_tool_result_stored_chars": 8000,
-    "messages": 8630,
-    "no_tool_records": 4,
-    "plan_detected": 65,
+    "messages": 6638,
+    "no_tool_records": 9,
+    "oracle_redacted_records": 155,
+    "oracle_test_calls_removed": 1354,
+    "oracle_test_paths_scrubbed": 878,
+    "plan_detected": 31,
     "plan_records": 160,
+    "provider_events_removed": 11,
     "public_records": 136,
     "raw_tool_calls": 4646,
     "reasoning_messages": 1091,
     "reasoning_records": 70,
     "records": 160,
-    "selection_records": 4646,
-    "tool_calls": 4646,
-    "truncated_tool_results": 223,
-    "worked_tool_results": 4403
+    "selection_records": 3292,
+    "tool_calls": 3292,
+    "truncated_tool_results": 155,
+    "worked_tool_results": 3134
   },
   "model_labels": {
     "anonymous_records": 56,
@@ -624,7 +628,7 @@
       }
     ]
   },
-  "policy_version": "2026-12-24.1",
+  "policy_version": "2026-12-28.1",
   "problems": [],
   "repo_counts": {
     "attrs": 23,
@@ -646,13 +650,13 @@
   },
   "status": "pass",
   "tool_counts": {
-    "bash": 2068,
-    "edit": 415,
-    "glob": 21,
-    "grep": 540,
-    "read": 1379,
+    "bash": 1169,
+    "edit": 404,
+    "glob": 20,
+    "grep": 408,
+    "read": 1175,
     "todo_read": 1,
-    "todo_write": 180,
-    "write": 42
+    "todo_write": 86,
+    "write": 29
   }
 }

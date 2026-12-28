@@ -23,4 +23,3 @@ Before: I hand in an empty list of platforms and I get back tags for the compute
 
 ## Hints
 - /workspace/src/packaging/tags.py
-- /workspace/tests/test_tags.py

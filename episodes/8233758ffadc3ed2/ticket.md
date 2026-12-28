@@ -1,7 +1,7 @@
 # Handle trailing empty write buffers (#5188)
 
 ## What happens now
-The behavior described below is not available today. The project keeps doing what it already did, and users cannot rely on any of these outcomes yet.
+The change below adds the following behavior to the project.
 
 ## What should happen
 After the work is finished, all of the following are true:
@@ -14,16 +14,16 @@ After the work is finished, all of the following are true:
 libuv is a multi-platform support library with a focus on asynchronous I/O. It was primarily developed for use by [Node.js][], but it's also used by Luvit, Julia, uvloop, and others
 
 ## Problem this solves
-The current version does not give users the outcomes below, so people have to work around the gap or stop using the project for this job.
+The change below adds the behavior listed below.
 
 ## What changed
-Previously the outcomes above were missing. Now users get them, and nothing outside this ticket changes.
+The outcomes above are added. Nothing outside this ticket changes.
 
 ## Impact
 correctness of how the project behaves
 
 ## User experience
-Today a user gets the current behavior and has to work around what is missing. After the change the user gets this instead: Handle trailing empty write buffers (#5188).
+After the change the user gets: Handle trailing empty write buffers (#5188).
 
 ## What I ran
 I did not run any commands. The outcomes above come from the project's own change record.

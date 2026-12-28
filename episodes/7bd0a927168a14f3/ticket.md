@@ -34,4 +34,3 @@ After: I ask the new question and get no back, quietly, with nothing to catch. I
 
 - /workspace/attr/_funcs.py
 - /workspace/attr/__init__.py
-- /workspace/tests/test_funcs.py

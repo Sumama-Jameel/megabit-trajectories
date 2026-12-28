@@ -33,5 +33,4 @@ After: you give your parameter the same help value you give an option, and it is
 ## Hints
 
 - /workspace/src/click/core.py
-- /workspace/tests/test_info_dict.py
 - /workspace/CHANGES.md

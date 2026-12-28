@@ -33,6 +33,5 @@ After: I save the same command and read it back. The command comes back intact, 
 ## Hints
 
 - /workspace/src/click/_utils.py
-- /workspace/tests/test_utils/test_sentinel.py
 - /workspace/CHANGES.md
 - /workspace/src/click/core.py

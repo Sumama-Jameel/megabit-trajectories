@@ -7,13 +7,14 @@
     "sft": 20
   },
   "episodes": 104,
-  "failed_tool_results": 243,
+  "failed_tool_results": 158,
   "harness_notices_removed": 12,
   "kept_rejections": 1,
   "kind": "megabit.dataset.counts.v2",
+  "ledger_provider_events_removed": 43,
   "longest_tool_result_original_chars": 211411,
   "longest_tool_result_stored_chars": 8000,
-  "messages": 8630,
+  "messages": 6638,
   "model_families": {
     "codestral-latest": 1,
     "deepseek-v4.1-flash": 61,
@@ -22,9 +23,12 @@
     "model-8557fbbe0d6a": 1,
     "stealth/space-bunny-alpha": 42
   },
-  "multi_call_empty_content_turns": 657,
-  "multi_call_turns": 839,
-  "no_tool_records": 4,
+  "multi_call_empty_content_turns": 379,
+  "multi_call_turns": 505,
+  "no_tool_records": 9,
+  "oracle_redacted_records": 155,
+  "oracle_test_calls_removed": 1354,
+  "oracle_test_paths_scrubbed": 878,
   "outcomes": {
     "degenerate": 1,
     "incomplete": 38,
@@ -32,19 +36,24 @@
     "policy_breach": 23,
     "success": 95
   },
-  "plan_detected": 65,
+  "plan_detected": 31,
   "plan_records": 160,
-  "policy_version": "2026-12-24.1",
+  "policy_version": "2026-12-28.1",
   "pools_detail": {
     "cpt": 44,
     "quarantine": 24,
     "research": 72,
     "sft": 20
   },
-  "provider_events_removed": 43,
+  "provider_events_removed": 11,
   "public_host_path_occurrences": 0,
-  "public_messages": 7064,
+  "public_messages": 5457,
   "public_secret_occurrences": 0,
+  "raw_tool_aliases_folded": {
+    "execute": 733,
+    "todoread": 1,
+    "todowrite": 78
+  },
   "raw_tool_calls": 4646,
   "reasoning_messages": 1091,
   "reasoning_records": 70,
@@ -62,24 +71,24 @@
     "tenacity": 6
   },
   "schema": 2,
-  "selection_records": 4646,
+  "selection_records": 3292,
   "tool_aliases_folded": {
-    "execute": 112,
+    "execute": 456,
     "todoread": 1,
-    "todowrite": 75
+    "todowrite": 45
   },
-  "tool_calls": 4646,
+  "tool_calls": 3292,
   "tool_counts": {
-    "bash": 2068,
-    "edit": 415,
-    "glob": 21,
-    "grep": 540,
-    "read": 1379,
+    "bash": 1169,
+    "edit": 404,
+    "glob": 20,
+    "grep": 408,
+    "read": 1175,
     "todo_read": 1,
-    "todo_write": 180,
-    "write": 42
+    "todo_write": 86,
+    "write": 29
   },
   "tool_output_cap_chars": 8000,
-  "truncated_tool_results": 223,
-  "worked_tool_results": 4403
+  "truncated_tool_results": 155,
+  "worked_tool_results": 3134
 }

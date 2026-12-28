@@ -213,6 +213,60 @@ def scrub_record(value: Any, policy: dict[str, Any]) -> tuple[Any, dict[str, int
     return value, total
 
 
+def oracle_config(policy: dict[str, Any]) -> tuple[list[re.Pattern[str]],
+                                                   list[re.Pattern[str]], str]:
+    cfg = policy.get("oracle") or {}
+    paths = [re.compile(p) for p in cfg.get("test_path_patterns") or []]
+    runners = [re.compile(p, re.I)
+               for p in cfg.get("test_runner_patterns") or []]
+    return paths, runners, str(cfg.get("placeholder") or "<sealed-test>")
+
+
+def has_test_access(text: str, policy: dict[str, Any],
+                    include_runners: bool = True) -> bool:
+    if not isinstance(text, str) or not text:
+        return False
+    paths, runners, _ = oracle_config(policy)
+    if any(p.search(text) for p in paths):
+        return True
+    return include_runners and any(r.search(text) for r in runners)
+
+
+def scrub_test_paths_text(text: str,
+                          policy: dict[str, Any]) -> tuple[str, int]:
+    if not isinstance(text, str) or not text:
+        return text, 0
+    paths, _, placeholder = oracle_config(policy)
+    total = 0
+    for pattern in paths:
+        text, n = pattern.subn(placeholder, text)
+        total += n
+    return text, total
+
+
+def scrub_test_paths(value: Any,
+                     policy: dict[str, Any]) -> tuple[Any, int]:
+    if isinstance(value, str):
+        return scrub_test_paths_text(value, policy)
+    if isinstance(value, list):
+        out = []
+        total = 0
+        for item in value:
+            cleaned, n = scrub_test_paths(item, policy)
+            out.append(cleaned)
+            total += n
+        return out, total
+    if isinstance(value, dict):
+        out = {}
+        total = 0
+        for key, item in value.items():
+            cleaned, n = scrub_test_paths(item, policy)
+            out[key] = cleaned
+            total += n
+        return out, total
+    return value, 0
+
+
 def is_public_file(path: Path, root: Path) -> bool:
     rel = path.relative_to(root)
     if any(part in {".git", "private", "__pycache__", ".pytest_cache",

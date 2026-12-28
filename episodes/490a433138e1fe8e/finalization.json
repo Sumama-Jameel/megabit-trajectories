@@ -4,9 +4,10 @@
   "counts": {
     "harness_notices_removed": 1,
     "kept_rejections": 0,
-    "messages": 108,
+    "ledger_provider_events_removed": 0,
+    "messages": 57,
     "provider_events_removed": 0,
-    "tool_calls": 56,
+    "tool_calls": 27,
     "truncated_tool_results": 2
   },
   "ledger": [
@@ -17,7 +18,7 @@
       "event_start": 0,
       "exported": true,
       "harness_notices_removed": 1,
-      "message_count": 79,
+      "message_count": 44,
       "outcome": "policy_breach",
       "provider_events_removed": 0,
       "raw_tool_calls": 42,
@@ -27,7 +28,7 @@
         "legacy_briefing_policy"
       ],
       "record_id": "490a433138e1fe8e:attempt-0",
-      "tool_calls": 42,
+      "tool_calls": 24,
       "use": "quarantine"
     },
     {
@@ -37,7 +38,7 @@
       "event_start": 107,
       "exported": true,
       "harness_notices_removed": 0,
-      "message_count": 29,
+      "message_count": 13,
       "outcome": "policy_breach",
       "provider_events_removed": 0,
       "raw_tool_calls": 14,
@@ -48,19 +49,19 @@
         "not_standalone_attempt"
       ],
       "record_id": "490a433138e1fe8e:attempt-1",
-      "tool_calls": 14,
+      "tool_calls": 3,
       "use": "quarantine"
     }
   ],
-  "policy_version": "2026-12-24.1",
+  "policy_version": "2026-12-28.1",
   "raw_events": 170,
   "raw_sha256": "23674f98059c5e6760b9f2876ee3d20b569029cc9979a4ddf56312a15270fd66",
   "raw_tool_calls": 56,
   "records": [
     {
       "attempt_index": 0,
-      "bytes": 145076,
-      "messages": 79,
+      "bytes": 99265,
+      "messages": 44,
       "outcome": "policy_breach",
       "path": null,
       "private_path": "private/quarantine/490a433138e1fe8e/490a433138e1fe8e.attempt-0.record.jsonl",
@@ -70,14 +71,14 @@
         "legacy_briefing_policy"
       ],
       "record_id": "490a433138e1fe8e:attempt-0",
-      "sha256": "dd248e57e7f489e7b4b9c7815e5e9082d01ec07ac16dfd4bc58f4629fedaa112",
-      "tool_calls": 42,
+      "sha256": "2a4bc8adb21837d7b9f69f909bf747d30513a9fd446a1add2776eedac27ccbc7",
+      "tool_calls": 24,
       "use": "quarantine"
     },
     {
       "attempt_index": 1,
-      "bytes": 51807,
-      "messages": 29,
+      "bytes": 25332,
+      "messages": 13,
       "outcome": "policy_breach",
       "path": null,
       "private_path": "private/quarantine/490a433138e1fe8e/490a433138e1fe8e.attempt-1.record.jsonl",
@@ -88,8 +89,8 @@
         "not_standalone_attempt"
       ],
       "record_id": "490a433138e1fe8e:attempt-1",
-      "sha256": "f61041872916d7fca1ae9f0daceae47fa1150936414a15b3d3c5cf1fa6616bf4",
-      "tool_calls": 14,
+      "sha256": "d39e88a4379d102c829c1d8aa6d1ab39b19db7adfc5adb40569dad86003cba64",
+      "tool_calls": 3,
       "use": "quarantine"
     }
   ],

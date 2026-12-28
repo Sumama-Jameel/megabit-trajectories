@@ -37,5 +37,3 @@ Before: I set my retry to not wait, my first attempt fails, and the first retry 
 - /workspace/tenacity/wait.py
 - /workspace/tenacity/__init__.py
 - /workspace/tenacity/asyncio/__init__.py
-- /workspace/tests/test_tenacity.py
-- /workspace/tests/test_asyncio.py

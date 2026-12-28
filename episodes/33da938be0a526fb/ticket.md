@@ -25,6 +25,5 @@ Today, to require an interface on an attribute I write my own checking function 
 - /workspace/attr/validators.py
 - /workspace/docs/api.rst
 - /workspace/docs/examples.rst
-- /workspace/tests/test_validators.py
 - /workspace/setup.py
 - /workspace/tox.ini

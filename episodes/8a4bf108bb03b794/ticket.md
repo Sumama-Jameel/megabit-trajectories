@@ -23,5 +23,3 @@ Before, I pass a requirement that ends with a line break and it is accepted, so 
 
 ## Hints
 - /workspace/src/packaging/_tokenizer.py
-- /workspace/tests/test_markers.py
-- /workspace/tests/test_requirements.py

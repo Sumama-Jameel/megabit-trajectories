@@ -32,7 +32,3 @@ Before: I write a helper that checks whether a field's name is empty to decide i
 
 - /workspace/src/attr/_make.py
 - /workspace/docs/extending.md
-- /workspace/tests/test_functional.py
-- /workspace/tests/test_hooks.py
-- /workspace/tests/test_make.py
-- /workspace/tests/utils.py

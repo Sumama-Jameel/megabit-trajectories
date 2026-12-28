@@ -23,4 +23,3 @@ Before: my check function takes the value, and the error it raises carries just 
 
 ## Hints
 - /workspace/attr/_dunders.py
-- /workspace/tests/test_dunders.py

@@ -23,4 +23,3 @@ Before: I build a version with release 1 and a pre-release part written as the n
 
 ## Hints
 - /workspace/src/packaging/version.py
-- /workspace/tests/test_version.py

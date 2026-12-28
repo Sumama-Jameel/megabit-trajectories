@@ -26,4 +26,3 @@ Before: I open the readme, see the helper written as "a", and cannot tell what i
 - /workspace/attr/_make.py
 - /workspace/README.rst
 - /workspace/docs/why.rst
-- /workspace/tests/test_dark_magic.py

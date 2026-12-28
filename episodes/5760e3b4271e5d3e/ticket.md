@@ -52,6 +52,4 @@ file opens in my editor, just as it does when I pass the same location as text.
 
 - /workspace/src/click/termui.py
 - /workspace/src/click/_termui_impl.py
-- /workspace/tests/test_termui.py
-- /workspace/tests/typing
 - /workspace/CHANGES.md

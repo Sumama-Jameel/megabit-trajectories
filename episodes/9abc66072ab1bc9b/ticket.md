@@ -38,5 +38,4 @@ exactly in that order every time.
 
 ## Hints
 - /workspace/src/click/core.py
-- /workspace/tests/test_commands.py
 - /workspace/CHANGES.md

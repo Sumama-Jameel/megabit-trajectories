@@ -32,5 +32,3 @@ Before: I turn the switch off, call my retry object with a function that fails, 
 
 - /workspace/tenacity/__init__.py
 - /workspace/tenacity/asyncio/__init__.py
-- /workspace/tests/test_tenacity.py
-- /workspace/tests/test_asyncio.py

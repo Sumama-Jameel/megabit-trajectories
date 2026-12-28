@@ -24,5 +24,3 @@ Before: a group command that runs a second command with the number 42 stops with
 ## Hints
 - /workspace/click/core.py
 - /workspace/docs/commands.rst
-- /workspace/tests/test_basic.py
-- /workspace/tests/conftest.py

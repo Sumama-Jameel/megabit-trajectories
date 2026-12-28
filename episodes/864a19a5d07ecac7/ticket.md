@@ -31,5 +31,4 @@ Today: I mark my config option as hidden, ask it for its name text, get nothing 
 ## Hints
 
 - /workspace/src/click/core.py
-- /workspace/tests/test_options.py
 - /workspace/CHANGES.md

@@ -31,4 +31,3 @@ Before: I write two versions as "1.0RC1" and "1.0c1", sort them, and I get two d
 ## Hints
 
 - /workspace/packaging/version.py
-- /workspace/tests/test_version.py

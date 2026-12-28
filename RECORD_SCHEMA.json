@@ -14,6 +14,9 @@
     "model_families",
     "multi_call_empty_content_turns",
     "multi_call_turns",
+    "oracle_redacted",
+    "oracle_test_calls_removed",
+    "oracle_test_paths_scrubbed",
     "outcome",
     "plan_record",
     "provider_events_removed",
@@ -41,20 +44,6 @@
       "reason": "published baseline anonymous model label predates event-derived labels"
     }
   },
-  "message_rules": [
-    "first message is the user ticket",
-    "no system message is inserted",
-    "assistant calls use canonical tool names from contract/dataset_policy.json; true aliases are mapped only when the schema matches; calls keep id, type=function, function.name and function.arguments only",
-    "tool calls and tool results pair 1:1 by id",
-    "canonical tool names and canonical result names are enforced; unknown names are flagged",
-    "tool results have outcome worked or failed; malformed model calls keep arguments_raw and parse_status=error with a failed paired result and real failure text",
-    "tool output is capped at 8000 characters with head, tail, marker, truncated flag, original_chars, dropped_chars and original_sha256; no bare marker is allowed",
-    "plan_record exists on every record; has_plan_annotation matches plan_record.detected; no plan is invented",
-    "selection_records has one factual entry per tool call; no hidden thought is invented",
-    "reasoning_content is kept only from provider events; reasoning_source is honest",
-    "public home paths and secret patterns are scrubbed to stable placeholders",
-    "hidden harness notices and provider errors are not messages"
-  ],
   "message_fields": {
     "assistant": [
       "content",
@@ -78,6 +67,21 @@
       "role"
     ]
   },
+  "message_rules": [
+    "first message is the user ticket",
+    "no system message is inserted",
+    "assistant calls use canonical tool names from contract/dataset_policy.json; true aliases are mapped only when the schema matches; calls keep id, type=function, function.name and function.arguments only",
+    "tool calls and tool results pair 1:1 by id",
+    "canonical tool names and canonical result names are enforced; unknown names are flagged",
+    "tool results have outcome worked or failed; malformed model calls keep arguments_raw and parse_status=error with a failed paired result and real failure text",
+    "tool output is capped at 8000 characters with head, tail, marker, truncated flag, original_chars, dropped_chars and original_sha256; no bare marker is allowed",
+    "plan_record exists on every record; has_plan_annotation matches plan_record.detected; no plan is invented",
+    "selection_records has one factual entry per tool call; no hidden thought is invented",
+    "reasoning_content is kept only from provider events; reasoning_source is honest",
+    "public home paths and secret patterns are scrubbed to stable placeholders",
+    "hidden harness notices and provider errors are not messages",
+    "tool calls that read, search, list or run seeded test files are removed with their results before export; remaining test paths are replaced with <sealed-test>; audit.oracle_test_calls_removed and oracle_test_paths_scrubbed record the count"
+  ],
   "model_families": [
     [
       "deepseek",
@@ -92,7 +96,7 @@
       "codestral-latest"
     ]
   ],
-  "policy_version": "2026-12-24.1",
+  "policy_version": "2026-12-28.1",
   "pools": [
     "sft",
     "cpt",

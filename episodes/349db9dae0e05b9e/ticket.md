@@ -23,6 +23,4 @@ Before: I write an option that gives me a pathlib Path, and my editor says the r
 
 ## Hints
 - /workspace/src/click/types.py
-- /workspace/tests/test_types/test_Path.py
-- /workspace/tests/typing
 - /workspace/CHANGES.md

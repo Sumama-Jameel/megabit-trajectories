@@ -59,7 +59,6 @@ already have.
 
 - /workspace/httpie/__main__.py
 - /workspace/httpie/pretty.py
-- /workspace/tests/tests.py
 - /workspace/setup.py
 - /workspace/.travis.yml
 - /workspace/README.rst

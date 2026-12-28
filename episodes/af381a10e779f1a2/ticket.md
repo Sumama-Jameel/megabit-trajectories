@@ -23,4 +23,3 @@ Before: I ask for the ABI tags and the library builds the whole list before retu
 
 ## Hints
 - /workspace/src/packaging/tags.py
-- /workspace/tests/test_tags.py

@@ -31,5 +31,4 @@ Before: a user on Windows runs a command that pages its output, and the command 
 ## Hints
 
 - /workspace/src/click/_termui_impl.py
-- /workspace/tests/test_termui.py
 - /workspace/CHANGES.md
